@@ -87,19 +87,36 @@ shasum -a 256 "Dove-macOS.zip"
 
 ---
 
-## 真实界面与实拍画面精选
+## 在线 WebGL2 实时放映台与 AE 2027 真机界面
 
-面板采用 **Atelier 深石墨黑巧（`#0c0c0e → #141417 → #1b1b1f`）与焦糖暖金（`#e8bc82`）** 视觉分层：数字全部等宽对齐（`tabular-nums`），去掉花哨发光描边与强制开场动画，让剪辑画面本身成为最醒目的焦点。全部 CSS 严守 CEP Chromium 99 兼容底线（零 `:has()`、零 `@container`、零 `backdrop-filter`），从 `330 px` 窄边停靠到双栏宽屏均无裁切。
+`DoveRust (v3.4.0-5f5c1dd8)` 的界面遵循 `DoveRust/css/atelier.css` 的单一克制铁律——***"Only the wordmark, active tool, playhead and the movie carry colour."*** 全界面锁定冷冽的纯钛黑与拉丝石墨色阶（`--well: #101012` → `--back: #17171a` → `--card: #1d1d20` → `--panel: #222225`，发丝分隔线 `--hair: #353538`），冷银白读数（`#f1f0ee / #cfced1`）全部开启等宽数字对齐（`tabular-nums`）；香槟暖金（`--key: #e8bc82`）**仅**赋予原装手写体 `Dove` 字标、时间轴播放头、当前激活开关与剪辑画面本身。整套样式严守 CEP Chromium 99 兼容红线（零 `:has()`、零 `@container`、零 `backdrop-filter`），从 `330 px` 侧边窄停靠到双栏宽屏零溢出、零演示空壳。
 
-> **在线逐帧把玩**：前往 **[互动演示官网 ↗](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/)**，可直接体验 **121 款效果悬停 12 帧（共 1,452 帧 AE 2027 实拍）预览墙**、**同帧 `0% / 25% / 100%` 原片 A/B 擦除对比器**，以及 **C² 速度曲线 / 3D 震动方向球 / 零帧偏差音频锁拍** 三大实时交互实验室。
+> **免装 AE，浏览器即刻实操 60/120fps 实时着色器与 1:1 Atelier 面板**：打开 **[互动演示官网 ↗](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/)**，首屏直接搭载 **60/120fps WebGL2 GLSL 实时 GPU 放映台**（还原 `亮部先行`、`通透闪白`、`双 LIGHTEN 空间色散`、`7 通道渐变擦除 + EdgeFront 暖金前缘`、`时间切片`、`旋度液态流动`、`3D 冲击推镜`、`希区柯克深度视差变焦` 8 套物理着色器与 Motion-Tile 镜像补边）与 **1:1 可交互在线 Atelier 停靠面板**——拨动三轴震动 / C² 丝滑曲线 / 零帧锁拍真开关，拖动遵循 `m×r` 与 `r²` 首档微调定律的参数滑轨，按住瞬切纯净原片，同屏联动动态 SVG 物理机制解剖台、**AE 2027 同帧 `0% / 25% / 100%` 像素 A/B 擦除对比器**与 **121 款效果 1,452 帧实拍预览墙**。
 
-| Atelier 转场主库（104 款实时检索与实拍缩略图） | 精细参数调节、三轴立体方向球与锁拍尺 |
+<p align="center">
+  <a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/#compare">
+    <img width="100%" src="docs/media/ui/ae2027-live-workspace.png" alt="Adobe After Effects 2027 实机工作区与已连接态德芙 Dove Rust (5f5c1dd8) 停靠面板">
+  </a>
+</p>
+
+| AE 2027 实机时间轴与受管单步事务图层 | Atelier 转场主库（104 款实时检索 · `AE 2027 · 已连接`） |
 | :---: | :---: |
-| <img width="100%" src="docs/media/ui/ui-library.png" alt="Dove 德芙 Atelier 转场库界面"> | <img width="100%" src="docs/media/ui/ui-adjust.png" alt="Dove 德芙精细参数调节与三轴方向球"> |
-| **3D 摄像机空间运镜库（17 款景深与视差运镜）** | **C² 进度曲线与 AE 原生关键帧双向读写** |
-| <img width="100%" src="docs/media/ui/ui-camera.png" alt="Dove 德芙 3D 摄像机运镜库界面"> | <img width="100%" src="docs/media/ui/ui-curves.png" alt="Dove 德芙 C² 速度曲线与原生关键帧联动"> |
-| **AE 2027 实机：Rust 7 通道内容感知渐变擦除** | **AE 2027 实机：9:16 交互式 AI 主体抠像与轮廓发光** |
-| <img width="100%" src="docs/media/ui/ui-ae-gradwipe.png" alt="AE 2027 实机 7 通道渐变擦除验证"> | <img width="100%" src="docs/media/ui/ui-ae-roto.png" alt="AE 2027 实机交互式 AI 主体抠像验证"> |
+| <img width="100%" src="docs/media/ui/ae2027-live-timeline.png" alt="AE 2027 实机时间轴与德芙图层结构"> | <img width="100%" src="docs/media/ui/ui-library.png" alt="德芙 Dove Rust (5f5c1dd8) 已连接态转场主库"> |
+| **精细参数调节台、三轴立体方向球与锁拍尺** | **3D 摄像机空间运镜库（17 款景深与逆矩阵姿态运镜）** |
+| <img width="100%" src="docs/media/ui/ui-adjust.png" alt="德芙 Dove Rust 参数精调与三轴震动方向球"> | <img width="100%" src="docs/media/ui/ui-camera.png" alt="德芙 Dove Rust 3D 摄像机空间运镜库"> |
+| **C² 分段单调三次曲线与 AE 原生关键帧双向读写** | **宿主连接诊断与 `dove-headroom` 内存水位守卫** |
+| <img width="100%" src="docs/media/ui/ui-curves.png" alt="德芙 Dove Rust C² 速度曲线与原生关键帧联动"> | <img width="100%" src="docs/media/ui/ui-settings.png" alt="德芙 Dove Rust 宿主连接与内存守护设置页"> |
+
+<details>
+<summary><strong>展开查看 <code>330 px</code> AE 侧边窄停靠实机自适应布局（<code>ui-narrow-330.png</code>）</strong></summary>
+
+<br>
+
+<p align="center">
+  <img width="360" src="docs/media/ui/ui-narrow-330.png" alt="德芙 Dove Rust 330px 侧边窄停靠连接态面板">
+</p>
+
+</details>
 
 ---
 
@@ -114,6 +131,12 @@ shasum -a 256 "Dove-macOS.zip"
 - **节奏操控看齐 Flow**：直观的贝塞尔速度曲线编辑，并进一步打通自由多点包络（≤128 点、支持负值与超调回弹）以及 AE `timeRemap` 时间重映射曲线互读；
 - **程序化置换吸收 gl-transitions**：借鉴多通道归一化进度场思想，将其升级为由 Rust SIMD 离线生成的 7 通道内容感知梯度贴图；
 - **14 支顶级汽车与 MV 样片逐帧物理拆解**：我们对 14 支高完成度汽车与音乐剪辑参考片做了单次顺序解码，逐帧分析 **`8,894` 帧**、定位 **`157` 个真实切点**，输出了 157 张 ±10 帧接触表与三轨速度导数图。数据揭示了一个反常识的事实：**顶级丝滑剪辑的中位转场窗口只有 `133.3 ms`（60 fps 下约 8 帧），切点前后对称占比 `0.50`**——高手几乎不用重度湍流和鱼眼畸变，真正的丝滑感来自 **C² 连续速度导数 + 方向/径向动态模糊 + 柔和曝光呼吸 + 克制的高光边缘红青分离**。
+
+<p align="center">
+  <a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/#physics">
+    <img width="100%" src="docs/motion-principles.svg" alt="德芙四大动态物理机制：亮部先行高光波前 · 双 LIGHTEN 空间色彩分离 · C² 133.3ms 连续速度曲线与 m×r 首档微调 · 零帧偏差音频重拍锁拍">
+  </a>
+</p>
 
 ### 用 Rust 从底层重写并攻克的 8 大 AE 插件业界顽疾
 
@@ -156,7 +179,9 @@ AE 所有扩展共享同一个单线程 ExtendScript 引擎。过去连点三个
 ## 五层技术架构
 
 <p align="center">
-  <img width="100%" src="docs/architecture.svg" alt="极致丝滑的AE插件-Dove德芙 五层技术架构图">
+  <a href="ARCHITECTURE.md">
+    <img width="100%" src="docs/architecture.svg" alt="极致丝滑的AE插件-Dove德芙 五层动态脉冲技术架构图">
+  </a>
 </p>
 
 整套系统自上而下分为职责严格隔离的五层（详见 **[ARCHITECTURE.md](ARCHITECTURE.md)**）：

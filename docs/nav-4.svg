@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 42" width="168" height="42">
-  <defs>
-    <linearGradient id="n4-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1b1b1f"/>
-      <stop offset="100%" stop-color="#141417"/>
-    </linearGradient>
-  </defs>
-  <rect x="0.6" y="0.6" width="166.8" height="40.8" rx="20.4" fill="url(#n4-bg)" stroke="#32323a" stroke-width="1.2"/>
-  <g transform="translate(20 13)" fill="none" stroke="#e8bc82" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M14.5 9.8 A2.5 2.5 0 0 1 12 12.3 H5.5 L1.8 15 V4 A2.5 2.5 0 0 1 4.3 1.5 H12 A2.5 2.5 0 0 1 14.5 4 Z"/>
-      <line x1="5" y1="5.6" x2="11.2" y2="5.6" stroke="#b0b0b8"/>
-      <line x1="5" y1="8.8" x2="9.2" y2="8.8" stroke="#b0b0b8"/>
-    </g>
-  <text x="98" y="26" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="13.5" font-weight="600" fill="#f5f5f7">提交问题反馈</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 42" width="168" height="42"><defs><linearGradient id="n4-brushed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b4a4e"/><stop offset="1" stop-color="#403f43"/></linearGradient></defs><rect x="0.5" y="0.5" width="167" height="41" rx="20.5" fill="#222225" stroke="#353538"/><path d="M20 1.6H148" stroke="#ffffff" stroke-opacity="0.05" stroke-linecap="round"/><g transform="translate(20 13)" fill="none" stroke="#cfced1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 9.8a2.5 2.5 0 0 1-2.5 2.5H5.5L1.8 15V4a2.5 2.5 0 0 1 2.5-2.5H12A2.5 2.5 0 0 1 14.5 4Z"/><path d="M5 5.6h6.2M5 8.8h4.2"/></g><text x="98" y="26" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="13.5" font-weight="600" fill="#f1f0ee">提交问题反馈</text></svg>

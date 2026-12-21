@@ -16,6 +16,11 @@
     "srcBytes": 97335939,
     "srcSha256": "01b600f23695bf0b2b0427c38062d6d7a94f8b6d3b1c8a4d6a8144763fa605dc"
   },
+  "webglPlates": {
+    "plateA": "media/hero/plate-a.webp",
+    "plateB": "media/hero/plate-b.webp",
+    "depthMap": "media/hero/plate-depth.webp"
+  },
   "heroPresets": [
     {
       "id": "bright",
@@ -240,9 +245,25 @@
   },
   "uiScreens": [
     {
+      "id": "ae-workspace",
+      "label": "AE 2027 实机工作区",
+      "caption": "Adobe After Effects 2027 (27.0) 完整实机工作区：合成预览窗、原生时间轴与已连接态 德芙 Dove Rust (5f5c1dd8) 停靠面板同屏联动。",
+      "src": "media/ui/ae2027-live-workspace.png",
+      "width": 1920,
+      "height": 1048
+    },
+    {
+      "id": "ae-timeline",
+      "label": "AE 2027 时间轴实拍",
+      "caption": "Adobe After Effects 2027 原生时间轴实拍：德芙 · 亮部先行调整层、前后镜头连续剪切口与单步原生撤销结构。",
+      "src": "media/ui/ae2027-live-timeline.png",
+      "width": 1920,
+      "height": 504
+    },
+    {
       "id": "library",
-      "label": "转场库",
-      "caption": "DoveRust Atelier 转场库主界面：104 款转场 / 光效 / Roto / 故障卡片，分类筛选、快捷键搜索与 AE 2027 实拍缩略图网格。",
+      "label": "转场库（已连接）",
+      "caption": "DoveRust Atelier 钛黑石墨主面板（AE 2027 已连接 · Build 5f5c1dd8）：顶栏实时同步当前合成、全画面范围、指针帧号与丝滑态。",
       "src": "media/ui/ui-library.png",
       "width": 2200,
       "height": 1440
@@ -250,7 +271,7 @@
     {
       "id": "camera",
       "label": "3D 运镜库",
-      "caption": "独立 3D 摄像机运镜库：推近、拉远、冲击推镜、希区柯克变焦、环绕与 3D 手持等 17 款空间运镜。",
+      "caption": "独立 3D 摄像机运镜库（17 款空间运镜）：推近、拉远、冲击推镜、希区柯克变焦、环绕与 3D 手持，Rᵀ 逆解防露黑边。",
       "src": "media/ui/ui-camera.png",
       "width": 2200,
       "height": 1440
@@ -258,23 +279,23 @@
     {
       "id": "adjust",
       "label": "精细调节与三轴球",
-      "caption": "参数精调与三轴震动工作台：实时预览窗、主强度包络、灰度柔和度滑轨与 3D 摄像机三轴方向球联动。",
+      "caption": "参数精调与三轴震动工作台：AE 2027 合成实帧峰值检视、主强度包络、灰度引导滑轨与 3D 摄像机三轴方向球实时联动。",
       "src": "media/ui/ui-adjust.png",
       "width": 2200,
-      "height": 1720
+      "height": 1880
     },
     {
       "id": "curves",
       "label": "28 曲线与关键帧联动",
-      "caption": "C² 分段单调三次曲线编辑器：支持拖拽控制点、读取时间重映射，以及直接无损驱动 AE 原生属性关键帧。",
+      "caption": "C² 分段单调三次曲线编辑器：支持拖拽控制点、读取时间重映射，以及与 AE 原生属性关键帧双向无损联动。",
       "src": "media/ui/ui-curves.png",
       "width": 2200,
       "height": 1440
     },
     {
       "id": "settings",
-      "label": "内存诊断与设置",
-      "caption": "宿主连接与内存守护面板：每 2 秒监测可用内存与提交限额，空闲时自动清理图像缓存并保留完整撤销记录。",
+      "label": "内存守护与连接诊断",
+      "caption": "宿主连接与内存守护面板（Rust · 5f5c1dd8）：每 2 秒监测可用内存、CPU/GPU 视觉工作进程管理与自动清理图像缓存。",
       "src": "media/ui/ui-settings.png",
       "width": 2200,
       "height": 1440
@@ -282,26 +303,10 @@
     {
       "id": "narrow",
       "label": "330px 窄停靠",
-      "caption": "AE 侧边 330px 窄停靠模式：双列实拍缩略图、紧凑顶栏与底部快捷帧数步进条零溢出适配。",
+      "caption": "AE 侧边 330px 窄停靠模式（已连接态）：双列实拍缩略图、紧凑顶栏、底部快捷帧数步进条与五页图标栏零溢出适配。",
       "src": "media/ui/ui-narrow-330.png",
       "width": 720,
       "height": 1560
-    },
-    {
-      "id": "ae-gradwipe",
-      "label": "AE 2027 渐变擦除实拍",
-      "caption": "Adobe After Effects 2027 (27.0) 实机运行面板：7 通道渐变擦除与高光先融分类实拍。",
-      "src": "media/ui/ui-ae-gradwipe.png",
-      "width": 706,
-      "height": 798
-    },
-    {
-      "id": "ae-roto",
-      "label": "AE 2027 主体抠像实拍",
-      "caption": "Adobe After Effects 2027 实机 AI 主体抠像交互：左键保留、右键排除、IS-Net + DirectML 本地推理防白边。",
-      "src": "media/ui/ui-ae-roto.png",
-      "width": 706,
-      "height": 798
     }
   ],
   "curves": [
