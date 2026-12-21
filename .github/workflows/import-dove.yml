@@ -1,0 +1,351 @@
+name: Import Dove Site Docs & Frozen Source Tree
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/import-dove.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-dove-release-5f5c1dd8
+  cancel-in-progress: false
+
+env:
+  GH_REPO: j0912hq7-Labs/Dove-After-Effects-in-Rust
+  RELEASE_TAG: v3.4.0-5f5c1dd8
+  SITE_BUNDLE_SHA256: f1f41176d17df97a55f2c2778db813ebd241ab08326a6009becfd7a183a59bea
+  SOURCE_ARCHIVE_NAME: DoveRust-5f5c1dd8-.zip
+
+jobs:
+  import-dove:
+    name: 校验导入站点文档与 5f5c1dd8 冻结源码
+    runs-on: ubuntu-latest
+    if: github.repository == 'j0912hq7-Labs/Dove-After-Effects-in-Rust' && github.ref == 'refs/heads/main' && github.actor == 'j0912hq7-Labs'
+
+    steps:
+      - name: 检出仓库主分支
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 步骤 A · 检查并导入临时站点文档包 dove-site-docs.zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          RELEASE_JSON="${RUNNER_TEMP}/release-${RELEASE_TAG}.json"
+          gh api "repos/${GH_REPO}/releases/tags/${RELEASE_TAG}" > "${RELEASE_JSON}"
+
+          HAS_SITE_ZIP="$(python3 - "${RELEASE_JSON}" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1], "r", encoding="utf-8"))
+          names = {a.get("name") for a in data.get("assets", [])}
+          print("true" if "dove-site-docs.zip" in names else "false")
+          PY
+          )"
+
+          HAS_SITE_SHA="$(python3 - "${RELEASE_JSON}" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1], "r", encoding="utf-8"))
+          names = {a.get("name") for a in data.get("assets", [])}
+          print("true" if "dove-site-docs.sha256" in names else "false")
+          PY
+          )"
+
+          if [ "${HAS_SITE_ZIP}" != "true" ]; then
+            echo "Release ${RELEASE_TAG} 中不存在临时资产 dove-site-docs.zip，跳过步骤 A。"
+            exit 0
+          fi
+
+          SITE_TMP="${RUNNER_TEMP}/dove-site-import"
+          rm -rf "${SITE_TMP}"
+          mkdir -p "${SITE_TMP}"
+
+          echo "检测到临时传输包 dove-site-docs.zip，正在下载..."
+          gh release download "${RELEASE_TAG}" -p "dove-site-docs.zip" -D "${SITE_TMP}" --clobber
+
+          EXPECTED_SITE_SHA=""
+          if [[ "${SITE_BUNDLE_SHA256}" =~ ^[0-9a-fA-F]{64}$ ]]; then
+            EXPECTED_SITE_SHA="${SITE_BUNDLE_SHA256,,}"
+          fi
+
+          if [ "${HAS_SITE_SHA}" = "true" ]; then
+            gh release download "${RELEASE_TAG}" -p "dove-site-docs.sha256" -D "${SITE_TMP}" --clobber
+            FILE_SITE_SHA="$(python3 - "${SITE_TMP}/dove-site-docs.sha256" <<'PY'
+          import re, sys
+          raw = open(sys.argv[1], "r", encoding="utf-8").read().strip()
+          m = re.match(r"^([0-9a-fA-F]{64})\b", raw)
+          if not m:
+              raise SystemExit("dove-site-docs.sha256 未包含合法的 64 位 SHA-256 摘要")
+          print(m.group(1).lower())
+          PY
+            )"
+            if [ -n "${EXPECTED_SITE_SHA}" ] && [ "${EXPECTED_SITE_SHA}" != "${FILE_SITE_SHA}" ]; then
+              echo "::error::SITE_BUNDLE_SHA256 (${EXPECTED_SITE_SHA}) 与 dove-site-docs.sha256 (${FILE_SITE_SHA}) 不一致！"
+              exit 1
+            fi
+            EXPECTED_SITE_SHA="${FILE_SITE_SHA}"
+          fi
+
+          if [ -z "${EXPECTED_SITE_SHA}" ]; then
+            echo "::error::缺少有效的站点包 SHA-256（SITE_BUNDLE_SHA256 仍为占位符且未提供 dove-site-docs.sha256）！"
+            exit 1
+          fi
+
+          (
+            cd "${SITE_TMP}"
+            echo "${EXPECTED_SITE_SHA}  dove-site-docs.zip" | sha256sum --check
+          )
+
+          python3 - "${SITE_TMP}/dove-site-docs.zip" "${GITHUB_WORKSPACE}" <<'PY'
+          import os
+          import posixpath
+          import zipfile
+          import sys
+
+          zip_path = sys.argv[1]
+          workspace = os.path.abspath(sys.argv[2])
+
+          EXPECTED_CORE_FILES = {
+              "README.md",
+              "INSTALL.md",
+              "ARCHITECTURE.md",
+              "EFFECTS.md",
+              "NOTICE.md",
+              "SHA256SUMS.txt",
+              "verify.py",
+              ".github/ISSUE_TEMPLATE/zh.yml",
+          }
+
+          with zipfile.ZipFile(zip_path, "r") as zf:
+              infos = zf.infolist()
+              non_dirs = [i for i in infos if not i.is_dir()]
+              if not non_dirs:
+                  raise SystemExit("dove-site-docs.zip 为空压缩包")
+
+              # 若全部条目均包裹在顶层 repo/ 目录内则自动剥离该前缀
+              strip_repo_prefix = all(i.filename.startswith("repo/") for i in non_dirs)
+
+              planned = []
+              seen_norms = set()
+              for info in infos:
+                  unix_filetype = (info.external_attr >> 16) & 0o170000
+                  if unix_filetype == 0o120000:
+                      raise SystemExit(f"检测到禁止的符号链接条目: {info.filename}")
+
+                  rel = info.filename
+                  if strip_repo_prefix and rel.startswith("repo/"):
+                      rel = rel[len("repo/"):]
+                  rel = rel.lstrip("/")
+                  if not rel or info.is_dir() or rel.endswith("/"):
+                      continue
+
+                  norm = posixpath.normpath(rel)
+                  if (
+                      norm.startswith("../")
+                      or norm == ".."
+                      or "\\" in rel
+                      or ":" in norm.split("/")[0]
+                      or norm == ".git"
+                      or norm.startswith(".git/")
+                  ):
+                      raise SystemExit(f"检测到越界或非法路径条目: {info.filename}")
+
+                  # 保留当前正在执行的工作流文件自身（避免被打包前的占位符版本覆盖）
+                  if norm == ".github/workflows/import-dove.yml":
+                      continue
+
+                  dst = os.path.abspath(os.path.join(workspace, *norm.split("/")))
+                  if os.path.commonpath([workspace, dst]) != workspace:
+                      raise SystemExit(f"目标路径越出仓库根目录: {dst}")
+                  planned.append((info, dst, norm))
+                  seen_norms.add(norm)
+
+              for info, dst, norm in planned:
+                  os.makedirs(os.path.dirname(dst), exist_ok=True)
+                  if os.path.islink(dst):
+                      raise SystemExit(f"工作区目标路径为符号链接，拒绝写入: {dst}")
+                  with zf.open(info, "r") as src_fp, open(dst, "wb") as dst_fp:
+                      while True:
+                          buf = src_fp.read(1024 * 1024)
+                          if not buf:
+                              break
+                          dst_fp.write(buf)
+
+          for root, dirs, files in os.walk(workspace, followlinks=False):
+              if os.path.relpath(root, workspace).startswith(".git"):
+                  continue
+              for name in dirs + files:
+                  full = os.path.join(root, name)
+                  if os.path.islink(full):
+                      raise SystemExit(f"解压后工作区检测到符号链接: {full}")
+
+          covered_core = sorted(EXPECTED_CORE_FILES & seen_norms)
+          docs_count = sum(1 for p in seen_norms if p.startswith("docs/"))
+          print(
+              f"已安全校验并解压 {len(planned)} 份站点与仓库文档文件"
+              f"（核心根文档 {len(covered_core)} 份，docs/** {docs_count} 份，0 符号链接）。"
+          )
+          PY
+
+          echo "正在清理 Release ${RELEASE_TAG} 上的临时传输资产，确保公开 Release 仅保留 5 份正式交付物..."
+          gh release delete-asset v3.4.0-5f5c1dd8 dove-site-docs.zip -y
+          if [ "${HAS_SITE_SHA}" = "true" ]; then
+            gh release delete-asset v3.4.0-5f5c1dd8 dove-site-docs.sha256 -y
+          fi
+
+      - name: 步骤 B · 校验并导入 5f5c1dd8 冻结源码树至 source/
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p .git/info
+          ATTR_RULE="source/** -text -filter -ident -working-tree-encoding"
+          if [ ! -f .git/info/attributes ] || ! grep -Fqx "${ATTR_RULE}" .git/info/attributes; then
+            echo "${ATTR_RULE}" >> .git/info/attributes
+          fi
+
+          if [ -d "source" ]; then
+            echo "仓库已存在 source/ 目录，跳过源码包重复导入。"
+            exit 0
+          fi
+
+          SRC_TMP="${RUNNER_TEMP}/dove-source-import"
+          rm -rf "${SRC_TMP}"
+          mkdir -p "${SRC_TMP}"
+
+          echo "正在从 Release ${RELEASE_TAG} 下载 ${SOURCE_ARCHIVE_NAME}..."
+          gh release download "${RELEASE_TAG}" -p "${SOURCE_ARCHIVE_NAME}" -O "${SRC_TMP}/sources.zip" --clobber
+
+          (
+            cd "${SRC_TMP}"
+            echo '01b600f23695bf0b2b0427c38062d6d7a94f8b6d3b1c8a4d6a8144763fa605dc  sources.zip' | sha256sum --check
+          )
+
+          python3 - "${SRC_TMP}/sources.zip" "${GITHUB_WORKSPACE}/source" <<'PY'
+          import hashlib
+          import json
+          import os
+          import posixpath
+          import sys
+          import zipfile
+
+          zip_path = sys.argv[1]
+          source_root = os.path.abspath(sys.argv[2])
+
+          with zipfile.ZipFile(zip_path, "r") as zf:
+              infos = zf.infolist()
+              for info in infos:
+                  unix_filetype = (info.external_attr >> 16) & 0o170000
+                  if unix_filetype == 0o120000:
+                      raise SystemExit(f"源码压缩包内检测到符号链接: {info.filename}")
+                  norm = posixpath.normpath(info.filename.lstrip("/"))
+                  if norm.startswith("../") or norm == ".." or "\\" in info.filename:
+                      raise SystemExit(f"源码压缩包内检测到非法路径: {info.filename}")
+
+              os.makedirs(source_root, exist_ok=True)
+              for info in infos:
+                  if info.is_dir() or info.filename.endswith("/"):
+                      continue
+                  norm = posixpath.normpath(info.filename.lstrip("/"))
+                  dst = os.path.abspath(os.path.join(source_root, *norm.split("/")))
+                  if os.path.commonpath([source_root, dst]) != source_root:
+                      raise SystemExit(f"源码解压路径越界: {dst}")
+                  os.makedirs(os.path.dirname(dst), exist_ok=True)
+                  with zf.open(info, "r") as src_fp, open(dst, "wb") as dst_fp:
+                      while True:
+                          chunk = src_fp.read(1024 * 1024)
+                          if not chunk:
+                              break
+                          dst_fp.write(chunk)
+
+          # 1. 磁盘零符号链接校验
+          for root, dirs, files in os.walk(source_root, followlinks=False):
+              for name in dirs + files:
+                  full = os.path.join(root, name)
+                  if os.path.islink(full):
+                      raise SystemExit(f"source/ 目录内检测到符号链接: {full}")
+
+          # 2. 严格核对 source/proof/source-sha256.json 全部文件哈希
+          proof_path = os.path.join(source_root, "proof", "source-sha256.json")
+          if not os.path.isfile(proof_path):
+              raise SystemExit("缺少 source/proof/source-sha256.json")
+
+          with open(proof_path, "r", encoding="utf-8") as fp:
+              ledger = json.load(fp)
+          if not isinstance(ledger, dict) or not ledger:
+              raise SystemExit("source/proof/source-sha256.json 格式异常或为空")
+
+          rust_next_root = os.path.join(source_root, "rust-next")
+          base_root = rust_next_root if os.path.isdir(rust_next_root) else source_root
+
+          verified = 0
+          expected_paths = set()
+          for rel_key, exp_sha in ledger.items():
+              norm_rel = posixpath.normpath(rel_key.lstrip("/"))
+              if norm_rel.startswith("../") or norm_rel == "..":
+                  raise SystemExit(f"source-sha256.json 含非法相对路径: {rel_key}")
+              target_file = os.path.abspath(os.path.join(base_root, *norm_rel.split("/")))
+              if not os.path.isfile(target_file) or os.path.islink(target_file):
+                  raise SystemExit(f"源码文件缺失或为符号链接: {rel_key}")
+              h = hashlib.sha256()
+              with open(target_file, "rb") as tf:
+                  while True:
+                      buf = tf.read(1024 * 1024)
+                      if not buf:
+                          break
+                      h.update(buf)
+              got_sha = h.hexdigest()
+              if got_sha != exp_sha.lower():
+                  raise SystemExit(f"源码文件哈希不匹配: {rel_key} (预期 {exp_sha}, 实际 {got_sha})")
+              expected_paths.add(target_file)
+              verified += 1
+
+          actual_paths = set()
+          for root, _, files in os.walk(base_root, followlinks=False):
+              for fn in files:
+                  full = os.path.abspath(os.path.join(root, fn))
+                  if base_root == source_root and full.startswith(os.path.join(source_root, "proof") + os.sep):
+                      continue
+                  actual_paths.add(full)
+
+          unlisted = actual_paths - expected_paths
+          if unlisted:
+              raise SystemExit(f"存在未在 source-sha256.json 登记的额外源码文件: {sorted(unlisted)[:5]}")
+
+          print(f"已校验 source/ 零符号链接，且 source/proof/source-sha256.json 全部 {verified} 份文件哈希 100% 一致。")
+          PY
+
+      - name: 步骤 C · 提交并推送变更至 main 分支
+        run: |
+          set -euo pipefail
+
+          mkdir -p .git/info
+          ATTR_RULE="source/** -text -filter -ident -working-tree-encoding"
+          if [ ! -f .git/info/attributes ] || ! grep -Fqx "${ATTR_RULE}" .git/info/attributes; then
+            echo "${ATTR_RULE}" >> .git/info/attributes
+          fi
+
+          git config core.autocrlf false
+
+          if [ -d "source" ]; then
+            git add -f source
+          fi
+          git add -A
+
+          if git diff --cached --quiet; then
+            echo "工作区无新增或变更内容，无需提交。"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(release): 同步 v3.4.0-5f5c1dd8 站点文档与冻结源码树"
+          git push origin HEAD:main
