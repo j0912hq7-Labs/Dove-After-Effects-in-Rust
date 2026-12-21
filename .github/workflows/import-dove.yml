@@ -18,7 +18,7 @@ concurrency:
 env:
   GH_REPO: j0912hq7-Labs/Dove-After-Effects-in-Rust
   RELEASE_TAG: v3.4.0-5f5c1dd8
-  SITE_BUNDLE_SHA256: f1f41176d17df97a55f2c2778db813ebd241ab08326a6009becfd7a183a59bea
+  SITE_BUNDLE_SHA256: 8b3358165ab7a13c19071dc1fc50c0c8051f5f1ea320e9667f83b69183342740
   SOURCE_ARCHIVE_NAME: DoveRust-5f5c1dd8-.zip
 
 jobs:
@@ -106,8 +106,9 @@ jobs:
           python3 - "${SITE_TMP}/dove-site-docs.zip" "${GITHUB_WORKSPACE}" <<'PY'
           import os
           import posixpath
-          import zipfile
+          import shutil
           import sys
+          import zipfile
 
           zip_path = sys.argv[1]
           workspace = os.path.abspath(sys.argv[2])
@@ -154,8 +155,10 @@ jobs:
                       or ":" in norm.split("/")[0]
                       or norm == ".git"
                       or norm.startswith(".git/")
+                      or norm == "source"
+                      or norm.startswith("source/")
                   ):
-                      raise SystemExit(f"检测到越界或非法路径条目: {info.filename}")
+                      raise SystemExit(f"检测到越界或受保护目录条目: {info.filename}")
 
                   # 保留当前正在执行的工作流文件自身（避免被打包前的占位符版本覆盖）
                   if norm == ".github/workflows/import-dove.yml":
@@ -166,6 +169,27 @@ jobs:
                       raise SystemExit(f"目标路径越出仓库根目录: {dst}")
                   planned.append((info, dst, norm))
                   seen_norms.add(norm)
+
+              if not any(p.startswith("docs/") for p in seen_norms):
+                  raise SystemExit("dove-site-docs.zip 缺少 docs/ 站点目录载荷，拒绝执行覆盖")
+
+              # 正式写入前安全清空现有 docs/（彻底清除历史版本遗留旧图，严禁触碰 source/ 与 .github/）
+              purged_docs_files = 0
+              docs_dir = os.path.abspath(os.path.join(workspace, "docs"))
+              if os.path.commonpath([workspace, docs_dir]) != workspace or docs_dir == workspace:
+                  raise SystemExit(f"docs 目录路径异常: {docs_dir}")
+              if os.path.islink(docs_dir):
+                  raise SystemExit(f"工作区 docs 为符号链接，拒绝清理: {docs_dir}")
+              if os.path.exists(docs_dir):
+                  if not os.path.isdir(docs_dir):
+                      raise SystemExit(f"工作区 docs 不是目录，拒绝清理: {docs_dir}")
+                  for r_dir, d_names, f_names in os.walk(docs_dir, followlinks=False):
+                      for entry_name in d_names + f_names:
+                          full_entry = os.path.join(r_dir, entry_name)
+                          if os.path.islink(full_entry):
+                              raise SystemExit(f"现有 docs/ 内检测到符号链接，拒绝清理: {full_entry}")
+                      purged_docs_files += len(f_names)
+                  shutil.rmtree(docs_dir)
 
               for info, dst, norm in planned:
                   os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -189,8 +213,8 @@ jobs:
           covered_core = sorted(EXPECTED_CORE_FILES & seen_norms)
           docs_count = sum(1 for p in seen_norms if p.startswith("docs/"))
           print(
-              f"已安全校验并解压 {len(planned)} 份站点与仓库文档文件"
-              f"（核心根文档 {len(covered_core)} 份，docs/** {docs_count} 份，0 符号链接）。"
+              f"已安全清空旧 docs/ 文件 {purged_docs_files} 份，并校验写入新站点与仓库文档 {len(planned)} 份"
+              f"（核心根文档 {len(covered_core)} 份，docs/** {docs_count} 份，0 符号链接，source/ 与 .github/ 保持完好）。"
           )
           PY
 
