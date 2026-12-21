@@ -1,0 +1,272 @@
+#target aftereffects
+/* Dove field kit. The editor explicitly runs one numbered file at a time. ES3 only. */
+(function (cfg) {
+    var out = new Folder(cfg.out), step = cfg.step, names = ["01-Panel","02-Before","03-After"];
+    var prefix = names[step - 1], terminal, intent, armed = false;
+    var token = "0", comp = 0, left = 0, right = 0, layer = 0, cut = 0, frames = 0;
+    var stamp = "DoveField-" + cfg.content + "-" + cfg.id;
+    var version = String(app.version), versionDigits = version.replace(/[^0-9.].*$/, "");
+    var failed = "OTHER";
+    var notes = {
+        FORMAT:"本项需要 8 或 16 bpc 的新测试工程，主合成使用完整分辨率。不改动当前工程设置。",
+        CANCEL:"已取消。", PANEL:"找不到同版面板、宿主注册项或安装位置。请先打开“德芙 Dove Rust”。",
+        DIAGNOSTIC:"粘贴内容与当前面板、会话、安装目录或版本不一致。",
+        AE:"系统或 AE 版本不在本工具范围内。", PROJECT:"请先手动新建空白项目，关闭其他项目。工具不切换项目。",
+        SESSION:"面板或宿主会话已变化，不能继续。", OUTPUT:"无法安全写入本轮记录，或此步已有记录。不要重复执行。",
+        WRONG_FILE:"当前工程位置或名称不对。只能使用本轮目录里的 DoveCheck.aep。",
+        SCOPE:"当前合成、项目素材或队列与本轮不符。", LAYERS:"未识别到唯一的普通闪白、双侧预合成和手动 12 帧。",
+        SEQUENCE:"先前步骤缺少成功回执。", FRAME:"PNG 未保存完整。保留当前记录，不要重复执行。",
+        OTHER:"当前步骤中断，请保留现场。"
+    };
+    function ensure(test, code) { if (!test) { failed = code; throw Error(code); } }
+    function tidy(x) { var s = String(x).replace(/\\/g,"/"); return cfg.platform === "win" ? s.toLowerCase() : s; }
+    function equal(a,b) { return tidy(a.fsName) === tidy(b.fsName); }
+    function safeDirectory(dir) {
+        var current = dir, i = 0;
+        while (current && i++ < 80) {
+            ensure(current.exists && !current.alias, "OUTPUT");
+            current = current.parent;
+        }
+        ensure(!current, "OUTPUT");
+    }
+    function file(leaf) {
+        var f = new File(out.fsName + "/" + leaf);
+        ensure(equal(f.parent, out) && !f.alias, "OUTPUT");
+        return f;
+    }
+    function unused(f) {
+        return !f.exists && !f.alias && !(new Folder(f.fsName)).exists;
+    }
+    function line(f, value) {
+        safeDirectory(out);
+        ensure(unused(f), "OUTPUT");
+        f.encoding = "UTF-8";
+        ensure(f.open("w"), "OUTPUT");
+        try { f.write(value); } finally { f.close(); }
+        ensure(f.exists && f.length >= value.length && f.length <= 512 && f.open("r"), "OUTPUT");
+        try { ensure(f.read().replace(/^\uFEFF/,"") === value,"OUTPUT"); } finally { f.close(); }
+    }
+    function earlier(index) {
+        var f = file(names[index - 1] + ".txt"), data;
+        ensure(f.exists && f.length > 0 && f.length <= 512, "SEQUENCE");
+        f.encoding = "UTF-8";
+        ensure(f.open("r"), "SEQUENCE");
+        try { data = f.read().replace(/^\uFEFF/,"").split("|"); } finally { f.close(); }
+        ensure(data.length === 13 && data[0] === "D1" && data[1] === cfg.id && data[2] === cfg.content &&
+          data[3] === String(index) && data[4] === (index === 1 ? "OK" : "SENT"), "SEQUENCE");
+        ensure(data[5] === versionDigits && data[6] === token, "SESSION");
+        return data;
+    }
+    function result(code) {
+        line(terminal,["D1",cfg.id,cfg.content,step,code,versionDigits,token,comp,left,right,layer,cut,frames].join("|"));
+    }
+    function sessionKey(s) {
+        var h = 2166136261, i;
+        s = cfg.id + "|" + s;
+        for (i = 0; i < s.length; i++) {
+            h ^= s.charCodeAt(i);
+            h = (h + (h<<1) + (h<<4) + (h<<7) + (h<<8) + (h<<24)) >>> 0;
+        }
+        var x = h.toString(16); while (x.length < 8) x = "0" + x; return x;
+    }
+    function registry() {
+        var builds = $.global.__DoveBuilds, g = builds && builds[cfg.build];
+        var expected = new Folder(Folder.userData.fsName + "/Adobe/CEP/extensions/DoveRust");
+        ensure(g && g.DoveBuild === cfg.build && g.DoveContent === cfg.content && g.DoveBridge &&
+          g.DoveBridge.version === cfg.version && g.DoveCEP21 && g.DoveCEP21.build === cfg.build &&
+          g.DoveSession && typeof g.DoveSession === "string" && typeof g.DoveExtensionRoot === "string", "PANEL");
+        ensure(expected.exists && !expected.alias && equal(expected,new Folder(cfg.root)) &&
+          equal(expected,new Folder(g.DoveExtensionRoot)), "PANEL");
+        if (token === "0") token = sessionKey(g.DoveSession);
+        ensure(token === sessionKey(g.DoveSession), "SESSION");
+        return g;
+    }
+    function blank(saved) {
+        var p = app.project;
+        ensure(p && !p.activeItem && p.numItems === 0 && p.renderQueue &&
+           p.renderQueue.numItems === 0 && !p.renderQueue.rendering, "PROJECT");
+        if (saved) {
+            projectHere();
+            ensure(p.dirty !== true, "PROJECT");
+        } else ensure(!p.file && unused(file("DoveCheck.aep")), "PROJECT");
+    }
+    function projectHere() {
+        var p = app.project, f = file("DoveCheck.aep");
+        ensure(p && p.file && f.exists && f.length > 0 && !p.file.alias && equal(p.file,f), "WRONG_FILE");
+        ensure(!p.renderQueue.rendering && p.renderQueue.numItems === 0, "SCOPE");
+        ensure(p.bitsPerChannel === 8 || p.bitsPerChannel === 16, "FORMAT");
+    }
+    function unescapePath(s) {
+        return s.replace(/\\(u[0-9a-fA-F]{4}|["\\\/])/g,function (all,key) {
+            return key.charAt(0) === "u" ? String.fromCharCode(parseInt(key.substring(1),16)) : key;
+        });
+    }
+    function checkDiagnostic(text, g) {
+        ensure(text.length > 0 && text.length < 200000, "DIAGNOSTIC");
+        var ver = /^\s*\{\s*"dove"\s*:\s*"([0-9.]+)"\s*,\s*"build"\s*:\s*"([A-Za-z.0-9\/_-]+)"/.exec(text);
+        var ae = /"ae"\s*:\s*"([A-Za-z0-9._ -]+)"\s*,/.exec(text);
+        var engine = /"engine"\s*:\s*\{\s*"content"\s*:\s*"([0-9a-f]{8})"\s*,\s*"root"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"session"\s*:\s*"([a-zA-Z0-9_-]{1,96})"\s*\}\s*,\s*"timings"\s*:/.exec(text);
+        ensure(ver && ver[1] === cfg.version && ver[2] === cfg.build && ae && ae[1] === version && engine &&
+          engine[1] === cfg.content && tidy(unescapePath(engine[2])) === tidy(g.DoveExtensionRoot) &&
+          engine[3] === g.DoveSession, "DIAGNOSTIC");
+    }
+    function probe() {
+        blank(false); registry();
+        var w = new Window("dialog","只读核对 · 德芙 Dove Rust " + cfg.content);
+        w.orientation = "column"; w.alignChildren = "fill";
+        w.add("statictext",undefined,"粘贴当前面板“设置 → 复制诊断信息”的全文。工具不保存原文。");
+        var box = w.add("edittext",undefined,"",{multiline:true,scrolling:true});
+        box.preferredSize = [415,145]; box.active = true;
+        var buttons = w.add("group");
+        buttons.add("button",undefined,"核对",{name:"ok"});
+        buttons.add("button",undefined,"取消",{name:"cancel"});
+        ensure(w.show() === 1, "CANCEL");
+        try { checkDiagnostic(String(box.text),registry()); } finally { box.text = ""; }
+        blank(false);
+    }
+    function targetFolder(name) {
+        var d = new Folder(out.fsName + "/" + name);
+        safeDirectory(d);
+        ensure(equal(d.parent,out) && d.getFiles().length === 0, "OUTPUT");
+        return d;
+    }
+    function beforeReady() {
+        var d = new Folder(out.fsName + "/Before"), i, f, tail;
+        safeDirectory(d);
+        ensure(equal(d.parent,out), "OUTPUT");
+        for (i = 0; i < cfg.frames.length; i++) {
+            f = new File(d.fsName + "/" + cfg.frames[i] + ".png");
+            if (!f.exists || f.alias || !equal(f.parent,d) || f.length < 64 || f.length > 4194304) return false;
+            f.encoding = "BINARY";
+            if (!f.open("r")) return false;
+            try {
+                f.seek(f.length - 12,0);
+                tail = f.read(12);
+            } finally { f.close(); }
+            if (tail !== "\x00\x00\x00\x00IEND\xae\x42\x60\x82") return false;
+        }
+        return true;
+    }
+    function render(c, target) {
+        var i, f, n;
+        ensure(c.resolutionFactor[0] === 1 && c.resolutionFactor[1] === 1, "FORMAT");
+        for (i = 0; i < cfg.frames.length; i++) {
+            n = cfg.frames[i]; f = new File(target.fsName + "/" + n + ".png");
+            ensure(unused(f) && equal(f.parent,target), "OUTPUT");
+            c.saveFrameToPng(n * c.frameDuration,f);
+            // The host may flush the image asynchronously. Only the collector validates the PNG.
+        }
+    }
+    function shot(name, bg, fg, y, reverse) {
+        var s = app.project.items.addComp(stamp + "-" + name,640,360,1,4,30);
+        s.comment = stamp + "-" + name;
+        s.layers.addSolid(bg,"Field " + name + " background",640,360,1,4);
+        var l = s.layers.addSolid(fg,"Field " + name + " moving square",72,72,1,4);
+        var p = l.property("ADBE Transform Group").property("ADBE Position");
+        p.setValueAtTime(0,[reverse ? 567 : 73,y]); p.setValueAtTime(4,[reverse ? 73 : 567,y]);
+        return s;
+    }
+    function make() {
+        earlier(1); blank(true);
+        var dest = targetFolder("Before");
+        ensure(confirm("只在本轮空白 DoveCheck.aep 中建立两个运动色块预合成和一个 4 秒主合成，并取 7 张 PNG。\n不保存、不关闭工程。确认继续？",true,"德芙 · 本轮测试"),"CANCEL");
+        registry(); earlier(1); blank(true); dest = targetFolder("Before");
+        app.beginUndoGroup("Dove field " + cfg.content);
+        var c;
+        try {
+            var a = shot("A",[.055,.21,.42],[.93,.68,.12],103,false);
+            var b = shot("B",[.41,.11,.14],[.28,.88,.66],257,true);
+            c = app.project.items.addComp(stamp,640,360,1,4,30);
+            c.comment = stamp; comp = c.id;
+            var l = c.layers.add(a), r = c.layers.add(b);
+            l.inPoint = 0; l.outPoint = 2; r.inPoint = 2; r.outPoint = 4;
+            left = l.id; right = r.id;
+            l.selected = false; r.selected = false;
+            c.time = 60 * c.frameDuration; c.openInViewer(); c.resolutionFactor = [1,1];
+        } finally { app.endUndoGroup(); }
+        projectHere(); ensure(app.project.activeItem && app.project.activeItem.id === comp,"SCOPE");
+        render(c,dest);
+    }
+
+    function expectedSource(l,side) {
+        var s=l.source, i;
+        ensure(s && s instanceof CompItem && s.comment === stamp+"-"+side && s.numLayers === 2 &&
+          s.width === 640 && s.height === 360 && !s.useProxy,"SCOPE");
+        for (i=1;i<=2;i++) {
+            var src=s.layer(i).source;
+            ensure(src && src instanceof FootageItem && src.mainSource instanceof SolidSource && !src.useProxy,"SCOPE");
+        }
+    }
+    function collect() {
+        earlier(1);
+        var old = earlier(2), p=app.project, g=registry();
+        projectHere();
+        var c = p.activeItem, i, l, m, fx, a, b, helper, count=0;
+        comp = Number(old[7]); left=Number(old[8]); right=Number(old[9]);
+        ensure(comp > 0 && left > 0 && right > 0 && left !== right && c && c instanceof CompItem &&
+          c.id === comp && c.comment === stamp && c.name === stamp && !c.useProxy && c.width === 640 &&
+          c.height === 360 && Math.abs(c.duration-4)<.0001 && Math.abs(c.frameDuration-1/30)<.000001 &&
+          (c.numLayers===3 || c.numLayers===4),"SCOPE");
+        for (i=1;i<=p.numItems;i++) {
+            var item=p.item(i);
+            if (item instanceof FootageItem) {
+                ensure(!item.useProxy && (item.mainSource instanceof SolidSource ||
+                  (item.file && /\.png$/i.test(item.file.name) && String(item.comment).indexOf("DOVE_ASSET_V1|") === 0)), "SCOPE");
+            }
+        }
+        for (i=1;i<=c.numLayers;i++) {
+            l=c.layer(i);
+            if (l.id === left) a=l;
+            else if (l.id === right) b=l;
+            else if (g.DoveBridge.metadata(l)) { fx=l; count++; }
+            else helper=l;
+        }
+        ensure(a && b && count===1 && fx && fx.enabled,"LAYERS");
+        expectedSource(a,"A");expectedSource(b,"B");
+        m=g.DoveBridge.metadata(fx);
+        ensure(m && m.uid && m.preset==="flash" && m.created===cfg.version && m.build===cfg.build &&
+          m.engine==="live" && m.picture==="stills" && !m.rawSequence && m.kind==="bridge" &&
+          m.scope && m.scope.mode==="full" && m.aId===left && m.bId===right && m.window && m.window.length===2 &&
+          typeof m.cut==="number" && !(m.timing && m.timing.synced) &&
+          (!helper || (m.assets && m.assets.clear===helper.id)),"LAYERS");
+        layer=fx.id; cut=Math.round(m.cut/c.frameDuration);
+        frames=Math.round((m.window[1]-m.window[0])/c.frameDuration)+1;
+        ensure(cut===60 && frames===12 && (typeof m.anchor!=="number" || Math.round(m.anchor/c.frameDuration)===60) &&
+          Math.round(a.outPoint/c.frameDuration)===60 && Math.round(b.inPoint/c.frameDuration)===60,"LAYERS");
+        var dest=targetFolder("After");
+        ensure(confirm("确认面板已经完成，当前工程只含本轮测试内容。保存 7 张对照图？",true,"德芙 · 原生取帧"),"CANCEL");
+        registry(); projectHere();
+        ensure(p.activeItem && p.activeItem.id===comp && fx.id===layer,"SCOPE");
+        render(c,dest);
+    }
+    try {
+        ensure(step>=1 && step<=3 && /^[0-9]{14}-[0-9a-f]{12}$/.test(cfg.id) && out.name===cfg.id, "OUTPUT");
+        safeDirectory(out);
+        ensure(equal(new File($.fileName),file(prefix+".jsx")), "OUTPUT");
+        terminal = file(prefix+".txt"); intent = file(prefix+".intent");
+        ensure(unused(terminal) && unused(intent), "OUTPUT");
+        if (step === 3 && !beforeReady()) {
+            alert("前置图片尚未齐全，脚本没有发送后置请求。请等 Before 中七张图片保存完整后再运行 03-After。若始终缺图，请保留本轮到整理步骤。");
+            return;
+        }
+        line(intent,["D1",cfg.id,cfg.content,step].join("|")); armed = true;
+        ensure(/^[0-9.]{1,24}$/.test(versionDigits) && parseFloat(versionDigits)>=22 &&
+          (cfg.platform==="win" ? File.fs==="Windows" : File.fs==="Macintosh"), "AE");
+        registry();
+        if (step===1) probe();
+        else if (step===2) make();
+        else collect();
+        result(step===1 ? "OK" : "SENT"); armed=false;
+        var next = step===1 ? "当前面板与宿主匹配。请手动将这个新空工程另存为\n"+file("DoveCheck.aep").fsName+"\n再运行同目录的 02-Before.jsx。" :
+            (step===2 ? "已发出前置取帧请求。等 Before 中七张 PNG 可查看后，在当前合成第 60 帧使用普通模式、全画面、手动 12 帧的“闪白”。等待完成再运行 03-After.jsx。" :
+             "已发出后置取帧请求。等待 After 中七张图保存完整，完成手工检查后运行 02-Collect。");
+        alert("德芙 Dove Rust · "+cfg.content+"\n"+next);
+    } catch (e) {
+        var code=failed;
+        if (armed && terminal && !terminal.exists) {
+            try { result(code); } catch (ignore) {}
+        }
+        alert("德芙 · "+cfg.content+" · "+prefix+" · "+code+"\n"+(notes[code]||notes.OTHER)+
+              "\n保留本轮记录。若要重新验证，请从 01-Start 新开一轮，不要重复发送。");
+    }
+})(/*FIELD_INPUT*/null);

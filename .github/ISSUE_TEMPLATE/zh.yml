@@ -1,0 +1,121 @@
+name: 问题反馈与实机验收报告（Dove 德芙）
+description: 针对 j0912hq7-Labs/Dove-After-Effects-in-Rust 提交安装、画面、时间线、性能或 macOS 实机反馈
+title: "[反馈] "
+labels: ["用户反馈"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢为 **极致丝滑的AE插件-Dove德芙**（`j0912hq7-Labs/Dove-After-Effects-in-Rust`）提交工程反馈！
+        为便于快速定位每一帧的时间网格、宿主脚本或原生 AI 推理状态，请尽量完整填写以下信息：
+        - 提交前建议先在下载目录运行 `python verify.py`（或包内双击 `校验文件.cmd` / `校验文件.command`）确认安装包字节未损坏；
+        - **隐私提醒**：请勿在公开 Issue 中上传包含未公开商业素材的 `.aep` 原工程、个人路径密钥或敏感客户画面。
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 反馈类型
+      description: 请选择最接近的问题或反馈归类
+      options:
+        - 画面或时间轴异常（重影 / 卡帧 / 曝光 / 边缘裁切）
+        - 安装、升级、回退或系统权限问题（0755 / CEP 面板未显示）
+        - AI 视觉与音频模块问题（主体 Roto / 深度视差 / 音频重拍锁拍）
+        - 性能与内存占用反馈
+        - macOS 物理真机签收报告
+        - 效果参数或新功能建议
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 系统平台
+      description: 请选择运行 After Effects 的操作系统与处理器架构
+      options:
+        - Windows x64
+        - macOS Apple Silicon
+        - macOS Intel
+    validations:
+      required: true
+
+  - type: input
+    id: os_gpu_detail
+    attributes:
+      label: 操作系统小版本与显卡型号
+      description: Windows DirectML 与 macOS Apple Vision / Core ML 依赖具体系统版本（macOS Roto 与深度估计需 macOS 14.0+）
+      placeholder: "例如：Windows 11 24H2 (RTX 4070) 或 macOS 15.3 Sequoia (M3 Max 36GB)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: ae_version
+    attributes:
+      label: After Effects 版本
+      description: 请选择宿主 After Effects 版本（支持 2022–2027，CEP 11/12）
+      options:
+        - After Effects 2027 (27.x)
+        - After Effects 2026 (26.x)
+        - After Effects 2025 (25.x)
+        - After Effects 2024 (24.x)
+        - After Effects 2023 (23.x)
+        - After Effects 2022 (22.x)
+        - 其他构建版本（请在下方复现步骤中注明精确版本号）
+    validations:
+      required: true
+
+  - type: input
+    id: content_id
+    attributes:
+      label: 构建内容号
+      description: 可在面板顶栏徽章、运行“查看状态.cmd / 查看状态.command”输出或 Release 标签中查看（当前正式冻结号为 5f5c1dd8）
+      value: "5f5c1dd8"
+      placeholder: "5f5c1dd8（对应 v3.4.0-5f5c1dd8）"
+    validations:
+      required: true
+
+  - type: input
+    id: effect_name
+    attributes:
+      label: 涉及的效果名称或功能模块
+      description: 请填写具体卡片中文名 / 英文 ID（共 121 款效果），或填写“安装器 / 音频锁拍 / 曲线面板”
+      placeholder: "例如：亮部先行 (bright) / 时间切片 (timeslice) / AI 主体抠像 (roto-cutout) / 冲击推镜 (impact)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: 合成参数与详细复现步骤
+      description: 请说明合成分辨率、帧率、色彩深度（8 / 16 / 32-bit float）、选中图层是否开启了时间重映射/倒放/变速，以及逐帧复现动作
+      placeholder: |
+        1. 合成设置：1920×1080，30 fps，32-bit float（线性工作空间：否）
+        2. 图层状态：上下两段实拍素材在 00:00:03:15 处对齐剪口（其中下层含 80% 变速或倒放）
+        3. 操作步骤：选中剪口双层 -> 在 Dove 德芙面板点击「亮部先行 (bright)」-> 将强度调至 25%
+        4. 预期结果：剪口前后连续运动、边缘无重影
+        5. 实际现象：在第 X 帧出现……
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs_and_screenshots
+    attributes:
+      label: 校验日志与截屏说明
+      description: |
+        请粘贴以下任一诊断输出，并直接将截屏拖拽至编辑框上传：
+        1. 运行 `python verify.py` 或双击 `查看状态.cmd` / `查看状态.command`、`校验文件.cmd` / `校验文件.command` 的终端文本；
+        2. Dove 德芙面板「设置」页内的内存与诊断状态摘要（macOS 用户请一并注明 `.command`、`PeiBaoFlowRoto`、`node` 是否保持 `0755` 可执行权限）；
+        3. 发生问题时的 **AE 时间线图层展开截屏**（需能看清剪口位置与关键帧）及 **合成预览视口截屏**。
+      placeholder: |
+        [在此粘贴查看状态 / verify.py 输出日志，并将 AE 时间线与面板截屏拖拽上传至此处]
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前自检确认
+      options:
+        - label: 我已使用 `python verify.py` 或包内 `校验文件` 脚本核对过安装包 SHA-256 完整无损
+          required: true
+        - label: 我上传的日志与截屏已隐去个人隐私路径及未获授权的第三方商业素材
+          required: true

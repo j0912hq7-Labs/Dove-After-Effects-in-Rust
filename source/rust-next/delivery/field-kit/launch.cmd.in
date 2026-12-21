@@ -1,0 +1,29 @@
+@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 >nul
+title Dove Rust - @CONTENT@
+set "NODE_OPTIONS="
+set "NODE_DEBUG="
+set "NODE_PATH="
+set "NODE_EXTRA_CA_CERTS="
+set "NODE_COMPILE_CACHE="
+set "NODE_V8_COVERAGE="
+set "NODE_REPL_EXTERNAL_MODULE="
+set "OPENSSL_CONF="
+set "DOVE_FIELD=%~dp0"
+set "DOVE_NODE=%APPDATA%\Adobe\CEP\extensions\DoveRust\bin\win\node\node.exe"
+if not defined APPDATA goto bad
+if not exist "%DOVE_NODE%" goto bad
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop';function Get-DoveFieldHash([string]$file){$i=New-Object IO.FileInfo($file);if(!$i.Exists -or ($i.Attributes -band [IO.FileAttributes]::ReparsePoint)){throw 'file'};$d=$i.Directory;while($d){if($d.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'link'};$d=$d.Parent};$h=[Security.Cryptography.SHA256]::Create();$s=[IO.File]::OpenRead($i.FullName);try{return [BitConverter]::ToString($h.ComputeHash($s)).Replace('-','')}finally{$s.Dispose();$h.Dispose()}};try{if($env:APPDATA -notmatch '^[A-Za-z]:\\' -or $env:DOVE_FIELD -notmatch '^[A-Za-z]:\\'){exit 40};if((Get-DoveFieldHash $env:DOVE_NODE) -ne '@X64@'){exit 41};if((Get-DoveFieldHash ([IO.Path]::Combine($env:DOVE_FIELD,'field.cjs'))) -ne '@SCRIPT@'){exit 42};if((Get-DoveFieldHash ([IO.Path]::Combine($env:DOVE_FIELD,'binding.json'))) -ne '@TABLE@'){exit 43};exit 0}catch{exit 44}"
+if errorlevel 1 goto bad
+if not errorlevel 0 goto bad
+"%DOVE_NODE%" "%DOVE_FIELD%field.cjs" @ACTION@ @TABLE@
+set "result=%errorlevel%"
+goto finish
+:bad
+echo 无法确认本机安装的 Node 或验收工具，请核对内容号 @CONTENT@、完整解压目录与权限后重试。
+echo 不要更改系统安全设置。可记录本屏文字，交回未通过的步骤。
+set "result=3"
+:finish
+if not defined DOVE_FIELD_QUIET pause
+endlocal & exit /b %result%

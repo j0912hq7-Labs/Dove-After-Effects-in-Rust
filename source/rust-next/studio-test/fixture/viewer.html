@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两段跟拍 · 德芙原始测试序列</title>
+<style>
+*{box-sizing:border-box}body{background:#161719;color:#eeefef;font:14px/1.65 system-ui,sans-serif;margin:auto;max-width:1360px;padding:clamp(12px,4vw,42px)}
+header,nav,main{display:flex;gap:15px;align-items:center}header{justify-content:space-between}
+header span,output{font-variant-numeric:tabular-nums;color:#eec992}h1{font-size:22px;line-height:1.25}
+main{align-items:start}figure{margin:0;flex:1}img{width:100%;aspect-ratio:16/9;display:block;border-radius:9px;background:#101113}
+figcaption{padding-top:8px}p{color:#b7b8be}nav{margin-top:20px;padding:14px;background:#25262a;border-radius:10px;gap:8px}
+input{flex:1;min-width:48px;accent-color:#dfb37f}button{background:#36383e;border:1px solid #4d4f55;color:inherit;padding:6px 10px;border-radius:5px}
+button:focus-visible,input:focus-visible{outline:2px solid #dfb37f}button:hover:not(:disabled){background:#47494f}button:disabled{opacity:.5}
+@media(max-width:680px){main{display:block}figure{margin-bottom:14px}nav{flex-wrap:wrap}input{order:1;flex:100%}header{display:block}}
+</style></head>
+<body>
+<header><h1>两段跟拍</h1><span>640 × 360　30 fps　每镜 36 帧</span></header>
+<p>两台跟拍相机在相同帧号下的原画面。两段输入由独立 Rust 程序生成，未叠加德芙效果。</p>
+<main><figure><img id="a" src="A/A_0000.png" width="640" alt="红色双门车与暖色拱廊"><figcaption>A　石拱廊 · 前侧跟拍</figcaption></figure>
+<figure><img id="b" src="B/B_0000.png" width="640" alt="红色双门车与玻璃展馆"><figcaption>B　玻璃展馆 · 后侧跟拍</figcaption></figure></main>
+<nav aria-label="同步查帧"><button id="prev" disabled>上一帧</button><button id="play" disabled>播放</button><button id="next" disabled>下一帧</button>
+<input type="range" id="frame" min="0" max="35" value="0" aria-label="相对帧" disabled>
+<output id="counter" for="frame">00 / 35</output></nav>
+<p id="note" role="status">正在检查 72 张本地图片…</p>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const groups=['A','B'].map(id=>Array.from({length:36},(_,i)=>{
+ const first=el(id.toLowerCase());if(!i)return first;
+ const im=new Image();im.src=id+'/'+id+'_'+String(i).padStart(4,'0')+'.png';
+ im.width=640;im.id=first.id;im.alt=first.alt;return im;
+}));
+let n=0,loop=null,origin=0;
+function show(frame){
+ n=(frame+36)%36;
+ for(const group of groups){const image=group[n],prior=el(image.id);if(prior!==image)prior.replaceWith(image);}
+ el('frame').value=n;el('counter').textContent=String(n).padStart(2,'0')+' / 35';
+}
+function pause(){if(loop!==null)cancelAnimationFrame(loop);loop=null;el('play').textContent='播放'}
+function tick(t){
+ const q=Math.floor((t-origin)*30/1000)%36;
+ if(q!==n)show(q);
+ loop=requestAnimationFrame(tick);
+}
+el('play').onclick=()=>{if(loop!==null){pause();return}
+ origin=performance.now()-n*1000/30;el('play').textContent='暂停';loop=requestAnimationFrame(tick);};
+el('prev').onclick=()=>{pause();show(n-1);};el('next').onclick=()=>{pause();show(n+1);};
+el('frame').oninput=e=>{pause();show(+e.target.value)};
+document.onvisibilitychange=()=>{if(document.hidden)pause()};
+document.onkeydown=e=>{if(el('play').disabled||e.target.matches('input'))return;
+ if(e.key===' '&&!e.target.matches('button')){e.preventDefault();el('play').click();}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pause();show(n+(e.key==='ArrowLeft'?-1:1));}};
+Promise.all(groups.flat().map(i=>i.decode())).then(()=>{
+ el('note').textContent='空格播放或暂停，左右键逐帧。画面以原帧号同步展示。';
+ for(const id of ['prev','play','next','frame'])el(id).disabled=false;
+}).catch(()=>{el('note').textContent='图片读取失败。请保留 A 和 B 两个完整序列目录。'});
+</script>
+</body></html>

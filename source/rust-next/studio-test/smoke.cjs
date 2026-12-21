@@ -1,0 +1,24 @@
+'use strict';
+require('./edge.cjs').run(async p => {
+  const {js,shot,wait,click,until,errors,size} = p;
+  await wait(2100);
+  console.log('start',p.browserVersion,errors,await js('({locked:DoveKernel.locked(),webgl:DovePreview.supported(),count:document.querySelectorAll("[data-card]").length,headers:document.querySelector(".brandbar").innerText})'));
+  await shot('first-620');
+  await click('[data-card="flash"]');
+  await wait(1150);
+  console.log('clicked',await js('({page:DovePanelInfo().page,err:document.querySelector("#errorBar").innerText,adjust:document.querySelector("#groups").innerText.slice(0,200),bound:DovePanelInfo().bound,progress:DovePanelInfo().progress})'),errors);
+  if (await js('DovePanelInfo().page!=="adjust"')) await click('[data-page="adjust"]');
+  await wait(1200);
+  await shot('flash-620');
+  await size(330,670);
+  await shot('flash-330');
+  await click('[data-page="library"]');
+  await wait(200);
+  await shot('first-330');
+  await size(900,800);
+  await shot('first-900');
+  await click('[data-page="camera"]');
+  await wait(1800);
+  await shot('camera-900');
+  console.log('finished',await js('DoveKernel.locked()'),errors);
+}).catch(e=>{console.error(e);process.exitCode=1;});

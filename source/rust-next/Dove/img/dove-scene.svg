@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+<defs><linearGradient id="b" x2="0" y2="1"><stop stop-color="#1b0e09"/><stop offset=".62" stop-color="#472817"/><stop offset="1" stop-color="#160b07"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a96b3c"/><stop offset=".25" stop-color="#4e2916"/><stop offset=".48" stop-color="#d1a16b"/><stop offset=".57" stop-color="#61351d"/><stop offset="1" stop-color="#201008"/></linearGradient><radialGradient id="g"><stop stop-color="#e4b47f" stop-opacity=".3"/><stop offset="1" stop-color="#9a5e31" stop-opacity="0"/></radialGradient><linearGradient id="p" x2="0" y2="1"><stop stop-color="#ba854d"/><stop offset=".2" stop-color="#56311c"/><stop offset="1" stop-color="#25130a"/></linearGradient></defs>
+<rect width="480" height="270" fill="url(#b)"/><ellipse cx="250" cy="115" rx="220" ry="150" fill="url(#g)"/>
+<path d="M-50 40C85 162 148-76 302 40S458 134 545 18V184C442 285 337 86 200 163S35 241-50 145Z" fill="url(#s)" opacity=".55"/>
+<path d="M-30 64C85 173 153-53 299 54S463 155 520 60" fill="none" stroke="#e3bc88" stroke-opacity=".3" stroke-width="1.5"/>
+<path d="M0 223C136 198 210 254 480 192V270H0Z" fill="#241209"/><path d="M0 222C136 197 210 253 480 191" fill="none" stroke="#93643c" stroke-opacity=".45"/>
+<ellipse cx="225" cy="224" rx="106" ry="16" fill="#130906" opacity=".75"/><path d="M127 194V209C127 229 322 229 322 209V194" fill="url(#p)"/><ellipse cx="224.5" cy="194" rx="97.5" ry="17" fill="#70462a"/><ellipse cx="224.5" cy="194" rx="94" ry="14" fill="#825533" stroke="#b58651" stroke-opacity=".5"/>
+<g fill="#edc494"><circle cx="58" cy="77" r="1.2" opacity=".45"/><circle cx="386" cy="56" r="1.8" opacity=".5"/><circle cx="425" cy="149" r="1" opacity=".7"/><circle cx="106" cy="140" r="1" opacity=".4"/><circle cx="363" cy="184" r="1.2" opacity=".4"/></g>
+<text x="20" y="246" fill="#c49968" font-size="11" font-family="Georgia,serif" font-style="italic" letter-spacing="2">Dove</text><path d="M72 242h26" stroke="#b3895e" stroke-opacity=".5"/>
+</svg>

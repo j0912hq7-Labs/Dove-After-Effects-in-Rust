@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self' file:; img-src 'self' data:; connect-src 'none'">
+<title>德芙 · 同帧放映室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141516;color:#e6e7e7;font:14px/1.58 -apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+header,main{width:min(1160px,96%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}strong{font-size:17px;font-weight:600}header>strong{letter-spacing:.05em}i{color:#d1ac74;font-style:normal}main{display:grid;grid-template-columns:minmax(250px,2fr) minmax(300px,1fr);gap:22px}
+section,aside{min-width:0}h1{font-size:23px;line-height:1.35;font-weight:550;margin:8px 0 12px}p{margin:6px 0 12px}small,.dim{color:#b1b4b8;font-size:12px}nav,.row,footer{display:flex;gap:6px;align-items:center;flex-wrap:wrap}nav{margin:8px 0 12px}
+button,select{font:inherit;line-height:1.2;color:inherit;border-radius:7px;padding:8px 11px;background:#2b2d30;border:1px solid #393b3e;cursor:pointer}button:hover,select:hover{background:#393b3e}button[aria-pressed=true],.primary{background:#e8cc9d;color:#1b1815;border-color:#e8cc9d}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:2px solid #e5c592;outline-offset:2px}
+.frame{display:flex;align-items:center;justify-content:center;background:#0c0d0e;height:max(310px,calc(100vh - 204px));border-radius:10px;position:relative;overflow:hidden}canvas{display:block;max-width:100%;max-height:100%;object-fit:contain;touch-action:none;cursor:ew-resize}.frame span{position:absolute;left:12px;top:12px;background:#19191bd9;border-radius:5px;padding:3px 9px;font-size:12px}
+.timeline{display:flex;align-items:center;gap:13px;margin:10px 0}.track{flex:1;position:relative;display:flex;align-items:center}.track:before{content:'';position:absolute;left:var(--peak);width:2px;height:16px;background:#edc282;pointer-events:none}input{width:100%;accent-color:#d6ae72;cursor:pointer}output{min-width:5em}footer{justify-content:space-between}
+.box{background:#1f2023;border:1px solid #303235;border-radius:10px;padding:14px;margin-bottom:14px}.box>strong{display:block;margin:0 0 8px;font-size:14px}.line{padding-top:12px;border-top:1px solid #383a3e;margin-top:13px}.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(42px,1fr));gap:6px}.list button{padding:7px}.list button.done::after{content:'·';margin-left:2px}.list button.active{border-color:#d9b782;color:#efcc91}
+#map{white-space:pre-line;overflow-wrap:anywhere}#msg{min-height:1.8em;color:#e7c48e}#tech{margin:9px 0}#wipe{max-width:100px}[hidden]{display:none!important}
+@media(max-width:740px){main{display:block}.frame{height:58vh}aside{margin-top:24px}header{padding:11px 0}.row{margin:3px 0}button{padding:8px}header small{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><strong>德芙 <i>·</i> 同帧放映室</strong><small>本地盲看　/　不联网，不收集评分</small></header>
+<main><section><div class="frame" id="frame">
+<video id="v" playsinline preload="auto" muted hidden></video>
+<canvas id="cv" width="720" height="1280" aria-label="片段预览，拖动可以移动对照线"></canvas><span id="badge">A</span></div>
+<div class="timeline"><output id="tc">第 — 帧</output><div class="track" id="track"><input id="seek" type="range" min="0" max="36" step="1" value="0" aria-label="按相对合成帧定位"></div><button id="peak">到目标帧</button></div>
+<footer><div class="row"><button id="play" class="primary">播放</button><button id="prev" aria-label="前一帧">‹</button><button id="next" aria-label="后一帧">›</button>
+<select id="rate" aria-label="播放速度"><option value="1">常速</option><option value="0.5">半速</option><option value="0.25">1/4 速</option></select></div>
+<div class="row"><button class="view" data-mode="a" aria-pressed="true">A</button><button class="view" data-mode="b" aria-pressed="false">B</button><button class="view" data-mode="ab" aria-pressed="false">划线</button><input type="range" id="wipe" min="0" max="100" value="50" aria-label="分界位置" hidden></div></footer>
+<p id="tech" class="dim"></p></section>
+<aside><div class="dim" id="serial"></div><h1 id="title">同一镜头，两种处理</h1>
+<div class="box"><strong>先常速看 A 和 B</strong><p>留意车身有没有顿一下，光落在哪里，切过去以后轮廓是否干净。分不出差别时可以选「相当」。</p>
+<div class="row" id="votes"><button data-vote="a">A 更好</button><button data-vote="b">B 更好</button><button data-vote="same">相当</button><button data-vote="bad">都不合适</button></div>
+<p id="msg" role="status"></p><div class="row"><button id="reveal">揭晓版本</button><button id="advance">下一组 →</button></div><div id="key" hidden><p class="line" id="map"></p><p id="about" class="dim"></p></div></div>
+<div class="box"><strong>片段</strong><div id="list" class="list"></div><nav><button id="shuffle">新一轮随机盲看</button><button id="export">保存本轮记录</button></nav><small id="tally"></small></div>
+<p class="dim">空格播放或暂停，← → 逐帧，1 和 2 切换版本，3 拖动划线，P 对准目标。按住 A 临时看 A，松开回到原视图。</p>
+<p class="dim">两幅画面合在同一条视频中，切换时共用时间轴。常速和慢放均无补帧。此处为无声看片代理，起止留白使用同一镜头的原片。像素验收以同目录记录中的 AE 原始帧为准。</p>
+</aside></main>
+<script>
+'use strict';
+const items=/*CATALOG*/null;
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const v=$('v'),c=$('cv'),ctx=c.getContext('2d',{alpha:false});
+let list=[],index=0,mode='a',entry,card,frame=0,stamp=0,was=null,token=0,cb=0,dirty=false,start;
+const rand=n=>{let r,s=2**32-(2**32%n);do{r=crypto.getRandomValues(new Uint32Array(1))[0]}while(r>=s);return r%n};
+function reset(){
+ list=items.map((card,i)=>({key:card.key,i,a:rand(2),vote:null,shown:false,events:[]}));
+ for(let i=list.length-1;i>0;i--){const k=rand(i+1);[list[k],list[i]]=[list[i],list[k]]}
+ start=new Date().toISOString();dirty=false;choose(0)
+}
+function log(kind,detail){entry.events.push({kind,at:new Date().toISOString(),mode,frame,rate:v.playbackRate,detail})}
+function tally(){$('tally').textContent='已评 '+list.filter(x=>x.vote).length+' / '+list.length+' 组。本轮记录只在当前页保留。';
+ all('#list button').forEach((x,j)=>{x.classList.toggle('active',j===index);x.classList.toggle('done',!!list[j].vote);x.setAttribute('aria-current',j===index?'true':'false')})}
+function describe(){
+ const reveal=entry.shown;$('key').hidden=!reveal;$('title').textContent=reveal?card.title:'同一镜头，两种处理';
+ $('reveal').textContent=reveal?'收起版本':'揭晓版本';$('map').textContent='';$('about').textContent='';
+ if(reveal){$('map').textContent=['A','B'].map((s,i)=>{const k=card.origins[(entry.a+i)%2];return s+'  ·  '+k.label+'　'+k.version}).join('\n');$('about').textContent=card.about}
+ all('#votes button').forEach(b=>b.setAttribute('aria-pressed',String(entry.vote===b.dataset.vote)));
+ $('msg').textContent=entry.vote?(entry.blind?'盲评已记录':'已记录，评分前看过版本'):(entry.ever?'本组已揭晓':'');tally()
+}
+const fps=()=>{const [a,b]=card.rate.split('/').map(Number);return a/b};
+function seek(n){
+ v.pause();n=Math.max(card.first,Math.min(card.last,n));frame=n;v.currentTime=(n-card.first+.12)/fps();status();log('seek')
+}
+function status(){
+ $('play').textContent=v.paused?'播放':'暂停';$('seek').value=frame;$('tc').value='第 '+frame+' 帧';
+ const q=v.getVideoPlaybackQuality&&v.getVideoPlaybackQuality();
+ $('tech').textContent=card.width+' × '+card.height+'　'+Number(fps().toFixed(3))+' fps　'+card.first+'–'+card.last+' 帧　目标 '+card.peak+(q?'　浏览器累计丢帧 '+q.droppedVideoFrames:'')
+}
+function draw(t){
+ if(!card||v.readyState<2||v.seeking||!v.videoWidth)return;
+ if(v.videoWidth!==card.width*2||v.videoHeight!==card.height)return;
+ const w=c.width,h=c.height,x=Math.round(w*Number($('wipe').value)/100),ai=entry.a,bi=1-ai;
+ const paint=(i,x,l)=>{if(l>0)ctx.drawImage(v,i*w+x,0,l,h,x,0,l,h)};
+ if(mode==='ab'){paint(ai,0,x);paint(bi,x,w-x);ctx.fillStyle='#f1cd8d';ctx.fillRect(x,0,Math.max(1,w/400),h)}
+ else paint(mode==='a'?ai:bi,0,w);
+ if(typeof t==='number')frame=Math.min(card.last,card.first+Math.floor(t*fps()+.001));status()
+}
+function select(s){mode=s;$('wipe').hidden=s!=='ab';$('badge').textContent=s==='ab'?'A  /  B':s.toUpperCase();all('.view').forEach(b=>b.setAttribute('aria-pressed',String(s===b.dataset.mode)));draw();log('view')}
+function choose(i){
+ v.pause();token++;const seq=token;index=i;entry=list[i];card=items[entry.i];was=null;frame=card.first;
+ c.width=card.width;c.height=card.height;
+ $('serial').textContent='第 '+(index+1)+' 组　/　'+list.length+' 组';
+ $('list').replaceChildren(...list.map((k,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0');b.onclick=()=>choose(i);return b}));
+ $('seek').min=card.first;$('seek').max=card.last;$('track').style.setProperty('--peak',100*(card.peak-card.first)/(card.last-card.first)+'%');
+ v.src=card.clip;v.loop=true;v.defaultPlaybackRate=Number($('rate').value);v.playbackRate=v.defaultPlaybackRate;
+ v.onloadeddata=()=>{if(seq!==token)return;draw(0)};
+ if(v.requestVideoFrameCallback){if(cb)v.cancelVideoFrameCallback(cb);const tick=(now,meta)=>{if(seq!==token)return;draw(meta.mediaTime);cb=v.requestVideoFrameCallback(tick)};cb=v.requestVideoFrameCallback(tick)}
+ v.load();select('a');describe();status()
+}
+function toggle(){if(v.paused)v.play().catch(e=>{$('msg').textContent='无法播放，请用支持 H.264 的浏览器打开。'});else v.pause()}
+v.onplay=()=>{log('play');status()};v.onpause=()=>{if(entry){log('pause');status()}};v.onerror=()=>{$('msg').textContent='片段未载入，请将网页和视频放在同一目录。'};
+v.onseeked=()=>draw(v.currentTime);v.ontimeupdate=()=>{if(!v.requestVideoFrameCallback)draw(v.currentTime)};
+if(!v.requestVideoFrameCallback){const tick=()=>{if(!v.paused)draw(v.currentTime);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+$('play').onclick=toggle;$('prev').onclick=()=>seek(frame-1);$('next').onclick=()=>seek(frame+1);$('peak').onclick=()=>seek(card.peak);
+$('seek').oninput=e=>seek(+e.target.value);$('rate').onchange=e=>{v.playbackRate=+e.target.value;log('speed')};
+$('wipe').oninput=()=>draw();c.onpointerdown=e=>{select('ab');c.setPointerCapture(e.pointerId);wipe(e)};
+const wipe=e=>{const r=c.getBoundingClientRect();$('wipe').value=100*(e.clientX-r.left)/r.width;draw()};
+c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))wipe(e)};
+all('.view').forEach(b=>b.onclick=()=>select(b.dataset.mode));
+all('#votes button').forEach(b=>b.onclick=()=>{entry.vote=b.dataset.vote;entry.blind=!entry.ever;dirty=true;log('vote',entry.vote);describe()});
+$('reveal').onclick=()=>{entry.shown=!entry.shown;entry.ever=true;log('reveal',entry.shown);describe()};
+$('advance').onclick=()=>choose((index+1)%list.length);
+$('shuffle').onclick=()=>{if(!dirty||confirm('当前评分还没有保存。确定开始新一轮吗？'))reset()};
+$('export').onclick=()=>{const a=document.createElement('a');a.download='Dove-review-'+Date.now()+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({start,entries:list.map(({i,...x})=>({...x,clip:items[i].clip,sha:items[i].sha,versions:items[i].origins}))},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);dirty=false};
+function release(){if(was!==null){const s=was;was=null;select(s)}}
+window.addEventListener('blur',release);
+window.addEventListener('keyup',e=>{if(e.code==='KeyA')release()});
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey||e.isComposing||e.target.matches('input,select'))return;
+ const actions={ArrowLeft:()=>seek(frame-1),ArrowRight:()=>seek(frame+1),Space:toggle,Digit1:()=>select('a'),Digit2:()=>select('b'),Digit3:()=>select('ab'),KeyP:()=>seek(card.peak),KeyA:()=>{if(was===null){was=mode;select('a')}}};
+ if(actions[e.code]){e.preventDefault();if(!e.repeat||e.code.startsWith('Arrow'))actions[e.code]()}
+});
+reset();
+</script></body></html>

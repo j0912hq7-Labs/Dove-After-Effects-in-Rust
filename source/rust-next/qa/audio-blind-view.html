@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' file:;media-src 'self' file:;script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'">
+<title>踩在哪一帧 · 德芙 Dove 实机卡点复核</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;--paper:#16191e;--text:#f2f4f6;--dim:#bac1ca;--beat:#f9ba77;--mark:#88dfcb;--line:#38404b}body{margin:0;background:#101216;color:var(--text);font:15px/1.6 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:34px clamp(14px,3.4vw,46px)}h1,h2,p,figure{margin:0}h1{font-size:clamp(26px,4.2vw,45px);letter-spacing:-.04em;font-weight:650;line-height:1.2}h2{font-size:18px;font-weight:550}header>span,footer,p,.fine{color:var(--dim)}header>span{display:block;font-size:12px;letter-spacing:.12em;margin-bottom:12px}header p{margin-top:12px;max-width:766px}a{color:#a0cafa}strong{font-weight:600}
+.top{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:24px 0 28px}
+.top>div{padding:14px 18px;background:var(--paper);display:flex;align-items:center;gap:16px;color:var(--dim)}
+.top b{color:var(--text);font-size:clamp(20px,3vw,29px);white-space:nowrap;font-weight:550}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:12px 0 16px}
+button{background:#232931;color:var(--text);border:1px solid var(--line);font:inherit;cursor:pointer;border-radius:9px;padding:7px 13px;line-height:1.55}
+button:focus-visible,a:focus-visible{outline:3px solid #a2b5ff;outline-offset:2px}button:hover{background:#343c48}button[aria-pressed=true]{background:var(--text);border-color:var(--text);color:#15171b}nav button{padding:9px 2px}button small{display:block;font-size:12px;opacity:.8}section{border:1px solid var(--line);border-radius:14px;padding:clamp(11px,2.2vw,23px);background:var(--paper);margin:16px 0}
+.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.fine,figcaption,footer{font-size:13px}.green{color:var(--mark)}.amber{color:var(--beat)}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}canvas{display:block;width:100%;height:138px;margin:12px 0;background:#101318;border-radius:7px}
+audio{width:min(100%,470px);height:39px}#reading{margin-top:12px}.clip{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.clip button{font-size:14px}.total{font-size:14px;border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+.chart{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:15px 0}.chart button{position:relative;padding:10px 3px 11px;overflow:hidden;text-align:center;isolation:isolate;font-size:14px}
+.chart button i{position:absolute;bottom:0;left:0;right:0;background:#477094;z-index:-1;opacity:.32}.chart button[aria-pressed=true] i{background:#66aa9b}.chart b{font-size:clamp(13px,2vw,18px);font-weight:550}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{min-width:0}img{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#11151a;border:1px solid #414955}figcaption{margin:5px 0 0;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right;margin:12px 0;white-space:nowrap}td,th{padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:500}td:first-child,th:first-child{text-align:left;padding-left:2px}.scroll{overflow:auto}.sub{font-size:14px;line-height:1.8;color:var(--dim)}footer{margin-top:22px}footer>p{margin:9px 0}.center{font-size:13px;color:#cfd6de}
+@media(max-width:750px){.top>div{display:block;font-size:12px;padding:10px}.top b{display:block}nav{grid-template-columns:repeat(4,1fr)}.pair{grid-template-columns:1fr}.chart{gap:3px}.chart button{font-size:12px}.row{gap:8px}.legend{gap:9px}canvas{height:128px}main{padding-top:22px}}
+</style>
+<main><header><span>德芙 DOVE　/　AE 2027　·　WINDOWS x64　·　4719e730</span>
+<h1>选中的鼓点，落在哪一帧？</h1>
+<p>用 8 段独立标注的鼓乐，把指针停在第 120 帧，选择最近可靠拍。先看选中了哪一下，再看闪白是否真的在目标帧最亮。</p></header>
+<div class="top"><div><b id="same">—</b>默认与专家同帧</div><div><b id="any">—</b>候选中有专家帧</div><div><b id="visual">—</b>闪白对准所选目标</div></div>
+<h2>选一段鼓乐</h2><nav id="clips" aria-label="录音片段"></nav>
+<section>
+<div class="row"><h2 id="title"></h2><div class="legend"><span>│ 指针 120</span><span class="green">│ 专家拍</span><span class="amber">│ AE 起音</span></div></div>
+<canvas id="wave" role="img" aria-label="显示指针附近 1.6 秒的录音波形、专家拍与 AE 起音"></canvas>
+<div class="row"><audio id="song" controls preload="metadata" aria-label="播放原片段"></audio><button id="loop">试听指针前后各 0.8 秒</button></div>
+<p id="reading" aria-live="polite"></p><p id="extra" class="fine"></p>
+</section>
+<section>
+<div class="row"><h2>同帧闪白对照</h2><div class="clip" id="offset" aria-label="音频偏移"><span class="fine">偏移</span></div></div>
+<div id="caption" class="sub"></div>
+<div class="chart" id="bars" aria-label="增亮量及帧号"></div>
+<div class="pair"><figure><a id="beforeLink" target="_blank" rel="noopener"><img id="before" alt="同帧原始运动图"></a><figcaption id="left"></figcaption></figure><figure><a id="afterLink" target="_blank" rel="noopener"><img id="after" alt="AE 闪白的成图"></a><figcaption id="right"></figcaption></figure></div>
+<p class="fine">点击上方五帧切换。每个数值是同一帧成图减原图的平均亮度，按 0 至 255 计。蓝灰条越长，增亮越多。画面采用持续运动的色块，便于分辨剪口两侧的变化。</p>
+</section>
+<section><h2>逐段读数</h2><div class="scroll"><table><thead><tr><th>片段</th><th>专家帧</th><th>选中帧</th><th>选拍差</th><th>采样差 ms</th><th>量化 ms</th><th>有同帧候选</th><th>三档实拍峰值</th></tr></thead><tbody id="log"></tbody></table></div>
+<p class="sub">采样差按 AE 起音时间减去专家节拍时间计算。量化误差按选中帧的时刻减去该起音时间计算。30 fps 下，边界两侧的声音即便只差几毫秒，也可能落入相邻帧。最近起音未必就是带动动作的那一拍。</p></section>
+<footer><p>8 秒原片段均取自各录音 12–20 秒，44.1 kHz 双声道 PCM。AE 实测混音导出为 48 kHz。指针与原剪口保持在 4 秒，效果时长 12 帧，分别在 −1、0、+1 帧偏移下新建。标注未用于调参。这里只统计本批片段和运动夹具。</p>
+<p>Martín Rocamora、Luis Jure · <a href="https://doi.org/10.60895/redata/AY9CGZ">Uruguayan candombe drumming – beat and downbeat tracking data set</a> V1，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，原录音经截取及解码。本地试听材料未随插件分发。</p>
+<a href="README.md">核验说明</a>　<a href="measurements.json">逐帧数据</a>　<a href="../blind-03b9e0b5/AE-plan.md">预先封存的选择</a></footer></main>
+<script>
+const d=/*SCORE*/null,$=id=>document.getElementById(id),song=$('song'),canvas=$('wave'),defaults=d.ledger.filter(v=>v.offset===0).sort((x,y)=>x.key.localeCompare(y.key));
+let key,offset=0,frame=0,segment=false;
+const fmt=(x,n=2)=>(x>0?'+':'')+x.toFixed(n),text=(id,v)=>$(id).textContent=v;
+const card=()=>d.ledger.find(v=>v.key===key&&v.offset===offset);
+function button(host,title,detail,onClick,pressed){
+ const b=document.createElement('button');b.type='button';b.textContent=title;
+ if(detail){const e=document.createElement('small');e.textContent=detail;b.append(e);}
+ b.onclick=onClick;b.setAttribute('aria-pressed',String(pressed));$(host).append(b);return b;
+}
+function wave(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,s=window.devicePixelRatio||1,r=card(),a=d.waveforms[key],ctx=canvas.getContext('2d');
+ canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.scale(s,s);
+ const tx=t=>(t-3.2)/1.6*w;
+ ctx.fillStyle='#536b84';
+ for(let i=0;i<w;i+=1.7){
+  const l=Math.floor((3.2+i/w*1.6)*a.length/8),end=Math.ceil((3.2+(i+1.7)/w*1.6)*a.length/8);
+  const y=Math.max(1,Math.pow(Math.max(...a.slice(l,Math.max(l+1,end)))/255,.67)*(h*.36));
+  ctx.fillRect(i,h*.5-y,1.1,2*y);
+ }
+ ctx.font='12px system-ui';
+ function line(t,color,label,bottom,dash){
+  const x=tx(t);ctx.strokeStyle=color;ctx.fillStyle=color;ctx.setLineDash(dash?[3,4]:[]);
+  ctx.beginPath();ctx.moveTo(x,bottom?1:17);ctx.lineTo(x,bottom?h-17:h);ctx.stroke();
+  if(label){ctx.textAlign='center';ctx.fillText(label,Math.max(49,Math.min(w-49,x)),bottom?h-4:12);}
+ }
+ line(4,'#cdd3dc','',false,true);
+ line(r.expert.seconds,'#88dfcb',(r.expert.seconds*1000).toFixed(1)+' ms',false);
+ line(r.observedSeconds,'#f9ba77',(r.observedSeconds*1000).toFixed(1)+' ms',true);
+ if(!song.paused&&song.currentTime>=3.2&&song.currentTime<=4.8)line(song.currentTime,'white','',false);
+}
+function pickFrame(i){
+ const r=card(),m=r.frames[i];frame=i;
+ for(const [n,b]of Array.from($('bars').children).entries())b.setAttribute('aria-pressed',String(n===i));
+ for(const side of ['before','after']){
+  const src='../../ae501/audio-blind/'+d.total.version+'/'+r.label+'/'+m[side].file;
+  $(side+'Link').href=src;$(side).src=src;
+ }
+ text('left','第 '+m.frame+' 帧　原始画面　·　平均亮度 '+m.before.luma.toFixed(2));
+ text('right','第 '+m.frame+' 帧　闪白　·　平均亮度 '+m.after.luma.toFixed(2));
+}
+function applyOffset(n){
+ offset=n;
+ const r=card();for(const [i,b] of Array.from($('offset').querySelectorAll('button')).entries())b.setAttribute('aria-pressed',String(i===n+1));
+ text('caption','选中 '+r.selection+' 帧，目标 '+r.target+' 帧。实拍在第 '+r.visual+' 帧最亮，偏差 '+r.visualError+' 帧。');
+ $('bars').replaceChildren();const scale=Math.max(1,...r.frames.map(f=>f.lift));
+ r.frames.forEach((f,i)=>{
+  const b=button('bars','第 '+f.frame+' 帧',null,()=>pickFrame(i),false);
+  b.append(document.createElement('br'));const number=document.createElement('b');number.textContent=fmt(f.lift,1);b.append(number);
+  const bar=document.createElement('i');bar.style.height=(Math.max(0,f.lift)/scale*94)+'%';b.append(bar);
+ });
+ pickFrame(2);wave();
+}
+function choose(k){
+ segment=false;song.pause();key=k;
+ const r=defaults.find(z=>z.key===k);
+ for(const [i,b]of Array.from($('clips').children).entries())b.setAttribute('aria-pressed',String(defaults[i].key===k));
+ song.src='../blind-03b9e0b5/ae/'+k+'.wav';text('title',key+'　·　'+(r.frameError===0?'同帧':('选中帧比专家拍'+(r.frameError<0?'早 ':'晚 ')+Math.abs(r.frameError)+' 帧')));
+ text('reading','专家拍在第 '+r.expert.frame+' 帧。AE 选中第 '+r.selection+' 帧，相差 '+fmt(r.sampleDiffMs,3)+' ms。'+(r.available?'可选列表里有专家帧。':'可选列表里也没有专家帧。'));
+ text('extra',r.stamp+(r.weakHint?'。展开提示后可见同帧弱拍，默认选择没有改变。':''));
+ applyOffset(0);
+}
+text('same',d.total.expert+'/8');text('any',d.total.possible+'/8');text('visual',d.total.aligned+'/24');
+for(const n of [-1,0,1])button('offset',fmt(n,0)+' 帧',null,()=>applyOffset(n),false);
+for(const r of defaults){
+ button('clips',r.key,r.frameError===0?'同帧':(r.frameError>0?'晚 ':'早 ')+Math.abs(r.frameError)+' 帧',()=>choose(r.key),false);
+ const tr=document.createElement('tr');
+ for(const v of [r.key,r.expert.frame,r.selection,fmt(r.frameError,0),fmt(r.sampleDiffMs),fmt(r.quantizationMs),r.available?'有':'无',d.ledger.filter(v=>v.key===r.key).sort((a,b)=>a.offset-b.offset).map(v=>v.visual).join(' / ')]){
+ const td=document.createElement('td');td.textContent=v;tr.append(td);}
+ $('log').append(tr);
+}
+$('loop').onclick=async()=>{if(!song.paused){song.pause();segment=false;return;}song.currentTime=3.2;segment=true;try{await song.play();}catch(e){segment=false;text('extra','请使用原生音频控件试听。');}};
+song.addEventListener('pause',()=>{segment=false;text('loop','试听指针前后各 0.8 秒');wave();});
+song.addEventListener('play',()=>{text('loop','暂停试听');function tick(){if(song.paused)return;if(segment&&song.currentTime>=4.8){song.pause();return;}wave();requestAnimationFrame(tick);}tick();});
+window.addEventListener('resize',wave);choose('C06');
+</script></html>

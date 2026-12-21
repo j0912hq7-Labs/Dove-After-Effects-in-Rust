@@ -1,0 +1,10 @@
+[package]
+name = "dove-heritage"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Dove native recipe and per-channel control planner"
+
+[dependencies]
+serde_json = "1"
+

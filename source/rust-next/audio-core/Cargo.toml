@@ -1,0 +1,25 @@
+[package]
+name = "dove-audio"
+version = "1.0.0"
+edition = "2024"
+publish = false
+description = "Dove PCM onset detection and sample-clock analysis"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "audio-replay"
+path = "src/replay.rs"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[workspace]

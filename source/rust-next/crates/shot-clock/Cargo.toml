@@ -1,0 +1,11 @@
+[package]
+name = "dove-shot-clock"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Independent source sampling checks for the Dove AE fixtures"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

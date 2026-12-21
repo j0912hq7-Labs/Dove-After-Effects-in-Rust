@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>德芙 Dove Rust · __PLATFORM__ 安装与恢复</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3ed;color:#232428;font:16px/1.72 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}body,code{overflow-wrap:anywhere}main,header{width:min(100% - 42px,980px);margin:auto}header{padding:28px 0 37px}section{padding:24px 0;border-top:1px solid #cfcac0}h1,h2,p{margin:.3em 0 .6em}h1{font-size:clamp(30px,5.3vw,53px);line-height:1.24;font-weight:720;letter-spacing:-.025em}h2{font-size:24px;line-height:1.45}a{color:#704115;text-underline-offset:3px}code{font: .92em/1.5 Consolas,monospace}nav{display:flex;flex-wrap:wrap;gap:7px 19px;font-size:14px;margin:18px 0 0}nav a{color:#eec48d}small{font-size:14px}.top{background:#202125;color:#f5f4f0}.top span{color:#ebc595}.top p{color:#dedee2;max-width:880px}.meta{display:flex;flex-wrap:wrap;gap:0 15px;font-size:14px}.top em{font-style:normal;white-space:nowrap}p,aside,li,dd{text-wrap:pretty}.count{font-variant-numeric:tabular-nums;letter-spacing:.08em}ol{padding:0;margin:15px 0 0;list-style:none;counter-reset:num}li{position:relative;padding:9px 0 14px 50px;counter-increment:num}li:before{content:counter(num,decimal-leading-zero);position:absolute;left:0;color:#835329;font-size:19px;font-weight:660}li strong{display:block;font-size:18px}dl{margin:0}dl div{display:grid;grid-template-columns:218px auto;border-bottom:1px solid #dfdbd4;padding:12px 0;align-items:baseline}dt{color:#633d1b;font-weight:bold}dd{margin:0}aside{padding:14px 18px;background:#ffeaca;border-left:4px solid #9e571a;margin:18px 0;color:#482400}footer{padding:8px 0 44px;color:#56565f}.dim{color:#515158;font-size:14px}p{max-width:55em}@media(max-width:640px){dl div{display:block}li{padding-left:38px}header{padding:22px 0}main,header{width:calc(100% - 32px)}section{padding:18px 0}dt{margin-bottom:3px}h2{font-size:21px}}@media print{nav{display:none}.top,.top p,.top span{color:#111;background:#fff}section{break-inside:avoid}body{background:white;font-size:12pt}}
+</style>
+</head>
+<body>
+<div class="top"><header>
+<span class="count">DOVE RUST　/　<em>__PLATFORM__</em></span>
+<h1>安装、升级与恢复</h1>
+<p class="meta"><em>本地候选包</em><em>内容号 <code>__CONTENT__</code></em><em>兼容号 3.4.0</em></p>
+<p>本包为当前用户单独安装“德芙 Dove Rust”。保留原德芙和 Dove Next。无需另装 Node 或下载模型。请先使用工程副本验证。</p>
+<nav aria-label="页内导航"><a href="#first">开始安装</a><a href="#versions">管理版本</a><a href="#help">故障处理</a><a href="#scope">适用范围</a></nav>
+</header></div>
+<main>
+<section id="first">
+<h2>首次安装</h2>
+<aside><strong>先保存工程，完全退出 After Effects 和后台渲染。</strong> 变更版本前也请这样做。若安装提示程序仍在运行，请正常退出并稍后再试。不要强制结束任务。</aside>
+<ol>
+<li><strong>完整解压压缩包</strong>__UNPACK__ 保留整个解压目录，之后仍需从这里运行版本管理工具。不要直接把 DoveRust 复制进扩展目录。</li>
+<li><strong>运行“校验文件.__EXT__”</strong>核对来源及由提供方另行给出的 ZIP 校验值，再核对解压内容。包中有 __COMMON__ 个共享文件、__BINS__ 个运行文件。这个操作不写入扩展。</li>
+<li><strong>运行“安装或升级.__EXT__”</strong>请预留至少 <code>__SPACE__</code> 可用空间。确认内容号为 <code>__CONTENT__</code>，等待复制与核验完成。升级时会保留旧版。</li>
+<li><strong>重新启动 AE</strong>在“窗口 → 扩展”中打开“德芙 Dove Rust”。首次试用请复制工程，在普通模式做一次短转场，调回零值并保存副本。旧面板可能同时存在，请确认打开的是 Rust 版。</li>
+</ol>
+<p class="dim">安装位置　<code>__LOCATION__</code><br>版本记录与备份　<code>__STORAGE__</code></p>
+</section>
+<section id="versions">
+<h2>版本管理</h2>
+<dl>
+<div><dt>查看状态.__EXT__</dt><dd>核对使用中、已停用和可回退的内容号。记录与备份不符时会给出提示。此操作不安装。</dd></div>
+<div><dt>安装或升级.__EXT__</dt><dd>同一内容再次安装只核对已有文件。遇到与当前包完全一致的未登记副本，可登记为受管版本。升级只接管受管的 Rust 版本，不迁移旧版工程或改写偏好。</dd></div>
+<div><dt>停用.__EXT__</dt><dd>将完整的当前版本移到扫描目录之外。旧工程中的效果不会自动删除。需要继续修改时先恢复插件。</dd></div>
+<div><dt>恢复.__EXT__</dt><dd>按管理记录恢复上次停用的内容。若准备安装另一个版本，先恢复，再从目标包运行安装。</dd></div>
+<div><dt>回退.__EXT__</dt><dd>与上一个受管版本交换，再运行一次可撤销这次回退。回退插件不会还原项目文档。若要换回更早的版本，可运行对应原包的安装入口。</dd></div>
+</dl>
+<p>每个保留的版本都会占用磁盘。请勿编辑 <code>index.json</code>、删除 <code>versions</code> 中的备份，或同时运行两项管理操作。</p>
+</section>
+<section id="help">
+<h2>遇到问题</h2>
+<p><strong>安装目录不同或出现未知文件</strong>　安装器会停止。请保留现有目录，核实是否有手动安装的测试版本、调试配置、同标识面板或链接。只在已确认来源并完整备份后处理冲突。请勿把旧版、未知目录改名冒充受管版本。</p>
+<p><strong>操作被意外中断</strong>　请先停止重复操作并确认没有其他安装任务。保留完整安装目录、版本目录、原包和报错。使用当时的原包运行“查看状态”。若显示版本已写入或可以恢复，请确认上次安装和 AE 均已退出，再手动运行“恢复”。若版本切换已提交，工具只核验并收尾。否则会恢复上次操作前的版本。不会重新执行被打断的请求。若状态仍无法确认，不要删除 <code>Pending</code>，保留现场交由维护者核实。</p>
+<p><strong>找不到面板或系统拦截</strong>　确认已完整解压并重启 AE，再核对“查看状态”的内容号。候选扩展未提供正式的 CEP 签名。环境不允许加载时请交由管理员确认可用的部署方式。安装器不会更改安全设置。__HELP__</p>
+</section>
+<section id="scope">
+<h2>适用范围与待验项</h2>
+<p>__RUNTIME__</p>
+<p>本机已有的 Windows AE 2027 测试只覆盖部分构建和场景。请以随交付记录列出的内容号为准。macOS 两种架构仍需分别完成实际安装、AE 加载、模型推理及画面验收。__EXTRA__</p>
+<p>自动卡点可能偏离听感，建议先试听相邻候选并核对选中帧。使用 Roto、深度或丝滑增强前，先看模型可用性及预览效果。请保留原工程和外部资源。</p>
+</section>
+<footer><small>扩展标识 <code>com.local.dove.rust</code>　·　<a href="Notices/README.md">第三方依赖与许可</a>　·　<a href="SHA256SUMS.txt">文件校验表</a><br>部分继承模型和二进制的分发依据尚待核实。本包用于本地验证。</small></footer>
+</main>
+</body></html>

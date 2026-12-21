@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:;">
+<title>三张卡，重开之后 · 德芙 Dove</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111213;color:#f4f4f1;font:15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1380px;margin:auto;padding:18px clamp(14px,3vw,50px) 36px}h1,p,figure{margin:0}header,.top,.line,.row,.bar{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;border-bottom:1px solid #343636;min-height:46px;padding-bottom:12px}
+header b{font-size:17px;letter-spacing:1px}header small,.foot,aside p,.hint{font-size:13px;color:#b2b6b9}header small{text-align:right}
+header b span,.lit{color:#bcead7}header b{white-space:nowrap}
+h1{font-size:clamp(22px,2vw,30px);letter-spacing:-.02em;font-weight:600}
+.top{margin:17px 0;justify-content:space-between;flex-wrap:wrap}
+main>section{display:grid;grid-template-columns:minmax(310px,1fr) minmax(288px,328px);gap:clamp(16px,2.5vw,40px);align-items:start}
+figure{min-width:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;justify-content:center;background:#080808;border-radius:9px;overflow:hidden}
+.view{position:relative;display:flex;justify-content:center;overflow:hidden;min-width:0;cursor:zoom-in;touch-action:pan-y}
+img{display:block;object-fit:contain;width:100%;height:min(65vh,54vw,790px);user-select:none;-webkit-user-drag:none}
+figure.zoom .view{cursor:zoom-out}
+figure.zoom img{object-fit:cover;transform:scale(2.8);transform-origin:var(--x,50%) var(--y,50%);object-position:var(--x,50%) var(--y,50%)}
+figcaption{padding:9px 0;font-size:13px;justify-content:space-between;flex-wrap:wrap}
+.label{position:absolute;top:12px;left:12px;font-size:12px;letter-spacing:.02em;background:#101112e3;border:1px solid #ffffff33;border-radius:5px;padding:4px 9px;color:#f2f2ef}
+button,select{font:inherit;line-height:1.4;border:1px solid #3d4043;color:inherit;background:#222427;border-radius:7px;padding:8px 12px;cursor:pointer;min-height:38px}
+button:hover,select:hover{background:#35373b}button[aria-pressed=true]{background:#c4eedf;color:#11241e;border-color:#c4eedf}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #efb05c;outline-offset:3px}
+.row{gap:5px;flex-wrap:wrap}.cards button{white-space:nowrap}
+aside{display:grid;gap:18px}.stage{display:grid;gap:7px}.stage .row>*{flex:1}.bar{justify-content:space-between}
+h2{font-size:14px;margin:0;font-weight:600}.bar span{font-size:12px;color:#a6afa9}
+#line{display:grid;gap:5px}.matrix{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px}
+.matrix button{border:none;background:transparent;border-radius:3px;font-size:14px;color:#bcead7;text-align:left;padding:5px 3px;min-height:31px}
+.matrix button:hover{background:#222b29}.matrix code{color:#a9b2af;font-size:13px}
+#measure{font-size:24px;font-weight:500;display:block;letter-spacing:-.02em;line-height:1.35;color:#d8eee8}
+#diff{padding:15px 0;border-block:1px solid #363838;display:grid;gap:5px}
+#compare{font-size:13px;color:#bcead7}#compare.changed{color:#ffd195}
+a{color:#bcead7;text-underline-offset:3px}.foot{border-top:1px solid #343636;padding-top:15px;margin-top:18px;line-height:1.8}
+#note{color:#f8bc88}
+@media(max-width:820px){main>section{grid-template-columns:1fr}.top{margin:12px 0;gap:9px}.cards{width:100%}.cards button{flex:auto;padding:8px 6px;font-size:14px}img{height:min(61vh,81vw)}aside{grid-template-columns:1fr 1fr;gap:12px}#line,#diff{grid-column:1/-1}select{max-width:100%;width:0}figcaption{gap:6px}.label{top:5px;left:5px;padding:3px 5px}.hint{font-size:12px}}
+@media(max-width:545px){aside{grid-template-columns:1fr}.cards button{font-size:13px}button{padding:7px}.top{justify-content:start}header small{font-size:11px}.foot{font-size:12px}}
+</style>
+<main>
+<header><b>德芙 <span>Dove</span></b><small id="version"></small></header>
+<div class="top"><h1>三张卡，重开之后</h1><div class="cards row" id="cards" role="group" aria-label="卡片"></div></div>
+<section>
+<figure>
+<div class="pair">
+<div class="view"><img id="left" draggable="false" alt="左侧实拍"><span class="label" id="a"></span></div>
+<div class="view"><img id="right" draggable="false" alt="右侧实拍"><span class="label" id="b"></span></div>
+</div>
+<figcaption class="line"><span id="compare" aria-live="polite"></span><span class="hint">点画面同步放大 · ← → 逐帧对照</span></figcaption>
+<p id="note" role="alert"></p>
+</figure>
+<aside>
+<div class="stage"><div class="bar"><h2>取样帧</h2><span>指针在第 61 帧</span></div><div id="frames" class="row" role="group" aria-label="取样帧"></div></div>
+<div class="stage"><h2>左侧和右侧</h2><div class="row"><select id="sideA" aria-label="左侧画面"></select><select id="sideB" aria-label="右侧画面"></select></div>
+<div class="row"><button id="raw">原片对效果</button><button id="zoom" aria-pressed="false">放大细看</button></div></div>
+<div id="diff"><h2>效果与原片有多少不同</h2><strong id="measure"></strong><p id="error"></p></div>
+<div id="line"><h2>点选一组查看同帧实拍</h2><div id="matrix" class="matrix"></div><p>相同表示两张 PNG 的完整 SHA-256 一致。表中为摘要前 8 位。</p></div>
+</aside>
+</section>
+<div class="foot" id="foot"></div>
+</main>
+<script>
+'use strict';
+const data=/*REPORT*/,get=k=>document.getElementById(k),stages={first:'保存前',opened:'重开后',zero:'归零',restored:'调回',source:'移除后原片'};
+if(data.cold)Object.assign(stages,{coldopened:'重启后',coldzero:'重启归零',coldrestored:'重启调回',coldsource:'重启移除'});
+const select=get('sideA'),right=get('sideB'),figure=document.querySelector('figure');
+for(const s of [select,right])for(const [k,v] of Object.entries(stages))s.add(new Option(v,k));
+let card=0,frame=1;
+function choice(node,text,action){
+ const b=document.createElement('button');b.textContent=text;b.onclick=action;node.appendChild(b);return b;
+}
+function pair(a,b){select.value=a;right.value=b;paint();}
+data.cases.forEach((row,j)=>choice(get('cards'),row.title+' '+row.val+'%',()=>{card=j;paint()}));
+[59,61,63].forEach((f,j)=>choice(get('frames'),'F'+f,()=>{frame=j;paint()}));
+const tests=[['保存前与重开','first','opened'],['归零与原片','zero','source'],['保存前与调回','first','restored']];
+if(data.cold)tests.push(['保存前与重启','first','coldopened'],['重启后归零与原片','coldzero','coldsource'],['重启后调回','first','coldrestored']);
+for(const [text,a,b] of tests){
+ choice(get('matrix'),text,()=>pair(a,b));
+ get('matrix').appendChild(document.createElement('code'));
+}
+get('raw').onclick=()=>pair('source','first');
+function zoom(on){figure.classList.toggle('zoom',on);get('zoom').setAttribute('aria-pressed',on);get('zoom').textContent=on?'退出放大':'放大细看'}
+function locate(x,y){figure.style.setProperty('--x',x+'%');figure.style.setProperty('--y',y+'%')}
+get('zoom').onclick=()=>{locate(50,50);zoom(!figure.classList.contains('zoom'))};
+for(const e of document.querySelectorAll('.view')){
+ e.onclick=ev=>{
+  const b=e.getBoundingClientRect(),w=Math.min(b.width,b.height*9/16),h=w*16/9;
+  locate(50+100*(ev.clientX-b.left-b.width/2)/w,50+100*(ev.clientY-b.top-b.height/2)/h);
+  zoom(!figure.classList.contains('zoom'));
+ };
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){zoom(false);return}
+ if(e.target.nodeName==='SELECT'||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+ e.preventDefault();frame=(frame+(e.key==='ArrowRight'?1:2))%3;paint();
+});
+get('version').textContent='AE 2027 · Windows · '+data.v;
+get('foot').textContent='2160 × 3840  ·  29.97 fps  ·  8 位  ·  12 帧窗口　'+(data.cold?'已退出并重新启动 AE，复验同一份测试工程。':'本组在同一 AE 进程内关闭并重开测试工程。')+'共 '+data.frames+' 张原尺寸 PNG，'+data.tickets+' 组操作与回执。键盘左右键切换三个取样时刻。 ';
+const link=document.createElement('a');link.href='check.json';link.textContent='查看完整校验记录';get('foot').appendChild(link);
+function paint(){
+ const x=data.cases[card].moments[frame],s=x.stages,A=select.value,B=right.value;
+ for(const [id,key] of [['left',A],['right',B]]){
+  const el=get(id);el.alt=data.cases[card].title+' · '+x.f+' 帧 · '+stages[key];
+  el.onerror=()=>{get('note').textContent='图片加载失败，请保持本页与实拍目录的相对位置。'};
+  el.src=s[key].pic;
+ }
+ get('a').textContent=stages[A];get('b').textContent=stages[B];
+ for(const [key,i] of [['cards',card],['frames',frame]])Array.from(get(key).children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
+ const match=s[A].sha===s[B].sha;
+ get('compare').textContent='F'+x.f+'　'+(A===B?'两侧选中了同一张图':match?'两张实拍文件完全相同':'两张实拍有差异');
+ get('compare').className=match?'':'changed';
+ const m=x.m;
+ get('measure').textContent=(m.n*100/(2160*3840)).toFixed(2)+'% 像素改变';
+ get('error').textContent='RGB 通道平均绝对差 '+m.mae.toFixed(4)+' / 255，最大差 '+m.max+' 级。透明度变化 '+m.alpha+' 像素。';
+ [...get('matrix').querySelectorAll('code')].forEach((el,j)=>{const [,a,b]=tests[j];el.textContent=(s[a].sha===s[b].sha?'相同 ':'不同 ')+s[a].sha.slice(0,8)});
+}
+select.onchange=right.onchange=paint;pair('source','first');
+</script>
+</html>

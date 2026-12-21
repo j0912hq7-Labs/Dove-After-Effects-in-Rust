@@ -1,0 +1,51 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+unset NODE_OPTIONS NODE_PATH NODE_V8_COVERAGE NODE_COMPILE_CACHE NODE_DEBUG NODE_EXTRA_CA_CERTS ENV BASH_ENV
+umask 077
+fail() {
+    printf 'Dove @CONTENT@ · %s\n' "$1" >&2
+    printf '请记录失败步骤，保留原件。无需修改安全设置。\n' >&2
+    exit 1
+}
+check_path() {
+    p=$1
+    case "$p" in /*) ;; *) fail '路径无效。';; esac
+    while [ "$p" != "/" ]; do
+        [ ! -L "$p" ] || fail '检测到路径链接，请改用本地实目录。'
+        p="$(dirname "$p")"
+    done
+}
+verify() {
+    check_path "$1"
+    [ -f "$1" ] || fail "缺少 $3。"
+    actual="$(/usr/bin/shasum -a 256 <"$1")" || fail "无法读取 $3。"
+    [ "$(printf '%s\n' "$actual" | cut -d ' ' -f 1)" = "$2" ] || fail "$3 摘要不一致。"
+}
+[ "$(uname -s)" = Darwin ] || fail '仅适用于 macOS。'
+[ "$(id -u)" -ne 0 ] || fail '请使用安装面板的普通用户身份。'
+cd -P "$(dirname "$0")"
+here="$(pwd -P)"
+case "$HOME" in /*) ;; *) fail '用户目录不可用。';; esac
+machine="$(uname -m)"
+translated="$(sysctl -n sysctl.proc_translated 2>/dev/null || printf unknown)"
+arm="$(sysctl -n hw.optional.arm64 2>/dev/null || printf unknown)"
+case "$machine" in arm64|x86_64) ;; *) fail '不支持当前处理器。';; esac
+if [ "$machine" = arm64 ] || [ "$arm" = 1 ] || [ "$translated" = 1 ]; then
+    target=arm64
+    node_hash=@ARM@
+else
+    target=x64
+    node_hash=@X64@
+fi
+exe="$HOME/Library/Application Support/Adobe/CEP/extensions/DoveRust/bin/mac/node/$target/node"
+verify "$exe" "$node_hash" '已装的同版 Node'
+verify "$here/field.cjs" @SCRIPT@ '验收脚本'
+verify "$here/binding.json" @TABLE@ '核验清单'
+[ -x "$exe" ] || fail 'Node 不可执行。请核对原包的 Verify-Mac.command。'
+/usr/bin/codesign --verify --strict --all-architectures "$exe" || fail 'Node 未通过系统签名核验。'
+result=0
+/usr/bin/env -i PATH="$PATH" HOME="$HOME" LANG=en_US.UTF-8 "$exe" "$here/field.cjs" @ACTION@ @TABLE@ "$machine" "$translated" "$arm" || result=$?
+if [ -t 0 ]; then printf '\n按回车关闭…'; IFS= read -r answer || true; fi
+exit "$result"

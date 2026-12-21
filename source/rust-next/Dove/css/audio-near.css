@@ -1,0 +1,63 @@
+/* Keep the measured nearest events on the existing audition row. */
+#audioHearRow {
+  display:flex;
+  align-items:center;
+  flex-wrap:nowrap;
+  min-width:0;
+  gap:3px;
+}
+#audioHearRow > .chip-btn, #audioNear .chip-btn {
+  flex:0 1 auto;
+  min-width:0;
+  padding:0 5px;
+  border-radius:5px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  transition:background-color .12s ease,border-color .12s ease,color .12s ease;
+}
+#audioNear {
+  flex:1 1 100px;
+  min-width:0;
+  display:flex;
+  flex-wrap:nowrap;
+  justify-content:flex-end;
+  align-items:center;
+  gap:3px;
+}
+#audioNearLabel {
+  color:var(--dim,#bbbcc4);
+  font-size:11px;
+  white-space:nowrap;
+  padding:0 1px;
+}
+#audioHearRow[data-room="wide"] #audioNearLabel::before {content:"▶";font-size:8px;margin-right:3px;vertical-align:1px}
+#audioNear .chip-btn {
+  flex:1 1 32px;
+  max-width:56px;
+  padding:0 1px;
+  font-size:11px;
+}
+#audioNear .chip-btn.is-weak {border-style:dashed}
+#audioNear .chip-btn[aria-pressed="true"] {
+  background:#3e362b;
+  border-color:#9c7d58;
+  color:var(--gold-1,#f3d5a7);
+}
+#audioNear .chip-btn.is-locked {box-shadow:inset 0 -2px 0 #efc88f}
+#audioNear .chip-btn.is-preview {
+  background:#253a47;
+  border-color:#6a98b3;
+  color:#d4eeff;
+}
+#audioHearRow .chip-btn:focus-visible {outline:1px solid var(--key,#efc88f);outline-offset:1px}
+#audioHearRow[data-room="compact"] > .chip-btn,
+#audioHearRow[data-room="tight"] > .chip-btn {padding:0 3px}
+#audioHearRow:not([data-room="wide"]) > #audioHearBefore,
+#audioHearRow:not([data-room="wide"]) > #audioHearAfter {font-size:0}
+#audioHearRow:not([data-room="wide"]) > #audioHearBefore::after {content:"前一";font-size:11px}
+#audioHearRow:not([data-room="wide"]) > #audioHearAfter::after {content:"后一";font-size:11px}
+#audioHearRow[data-room="tight"] > #audioHearBefore::after {content:"前"}
+#audioHearRow[data-room="tight"] > #audioHearAfter::after {content:"后"}
+#audioHearRow[data-room="tight"] #audioNearLabel {display:none}
+#audioHearRow[data-room="tight"] #audioNear {border-left:1px solid var(--lift,#494a50);padding-left:3px}
+#audioHearRow[data-room="tight"] #audioNear .chip-btn {font-size:10.5px}

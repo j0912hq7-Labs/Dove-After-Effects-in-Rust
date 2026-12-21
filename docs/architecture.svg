@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 490" width="1200" height="490">
+  <defs>
+    <linearGradient id="ar-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141417"/>
+      <stop offset="50%" stop-color="#0c0c0e"/>
+      <stop offset="100%" stop-color="#131110"/>
+    </linearGradient>
+    <linearGradient id="ar-l2-bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#241c17"/>
+      <stop offset="55%" stop-color="#1a1614"/>
+      <stop offset="100%" stop-color="#161414"/>
+    </linearGradient>
+    <pattern id="ar-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#f5f5f7" stroke-opacity="0.022" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer Dark Obsidian Blueprint Frame -->
+  <rect width="1200" height="490" rx="18" fill="url(#ar-bg)"/>
+  <rect width="1200" height="490" rx="18" fill="url(#ar-grid)"/>
+  <rect x="0.5" y="0.5" width="1199" height="489" rx="17.5" fill="none" stroke="#2a2520" stroke-width="1"/>
+
+  <!-- Top Blueprint Header -->
+  <polygon points="42,24 47,29 42,34 37,29" fill="#e8bc82"/>
+  <text x="56" y="33.5" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.5" fill="#e8bc82">DOVE ARCHITECTURE  <tspan fill="#787882">·  FIVE-LAYER DETERMINISTIC PIPELINE</tspan></text>
+  <text x="1164" y="33.5" text-anchor="end" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.5" fill="#b0b0b8">极致丝滑的AE插件-Dove德芙  ·  <tspan fill="#f5d7a8">v3.4.0-5f5c1dd8</tspan></text>
+  <line x1="36" y1="45" x2="1164" y2="45" stroke="#242226" stroke-width="1"/>
+
+  <!-- ==================== L1 ==================== -->
+  <rect x="36" y="56" width="1128" height="64" rx="11" fill="#141417" stroke="#28282f" stroke-width="1"/>
+  <rect x="52" y="68.0" width="38" height="22" rx="5" fill="#241c17" stroke="#b88b58" stroke-opacity="0.65" stroke-width="1"/>  <text x="71" y="83.0" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#e8bc82">L1</text>  <text x="100" y="84.0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700" fill="#f5f5f7">Atelier 交互面板</text>  <text x="52" y="104.0" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.2" fill="#b0b0b8">CEP 11/12 · Chromium 99 安全</text>
+  <g transform="translate(408.0 65.0)"><rect width="178.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="89.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">104 转场/光效/Roto/故障</text><text x="89.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">6 大实拍效果矩阵</text></g>  <g transform="translate(594.0 65.0)"><rect width="126.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="63.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">17 款 3D 运镜</text><text x="63.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">真实摄像机空间</text></g>  <g transform="translate(728.0 65.0)"><rect width="134.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="67.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">三轴震动球</text><text x="67.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">XYZ 轨迹球交互</text></g>  <g transform="translate(870.0 65.0)"><rect width="134.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="67.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">28 速度曲线</text><text x="67.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">实时包络与导数</text></g>  <g transform="translate(1012.0 65.0)"><rect width="138.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="69.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">音频锁拍尺</text><text x="69.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">重音检出与微偏</text></g>
+  <!-- Data Flow L1 <-> L2 -->
+  <g stroke="#e8bc82" stroke-width="1.4" fill="#e8bc82">
+    <line x1="340" y1="120" x2="340" y2="131"/><polygon points="336.5,129 343.5,129 340,134"/>
+    <line x1="775" y1="120" x2="775" y2="131"/><polygon points="771.5,129 778.5,129 775,134"/>
+  </g>
+  <g stroke="#787882" stroke-width="1.2" fill="#787882">
+    <line x1="920" y1="134" x2="920" y2="123"/><polygon points="916.8,125 923.2,125 920,120"/>
+  </g>
+
+  <!-- ==================== L2 (Rust WASM Core) ==================== -->
+  <rect x="36" y="134" width="1128" height="70" rx="11" fill="url(#ar-l2-bg)" stroke="#b88b58" stroke-opacity="0.72" stroke-width="1.2"/>
+  <rect x="52" y="149.0" width="38" height="22" rx="5" fill="#e8bc82" stroke="#f5d7a8" stroke-opacity="0.65" stroke-width="1"/>  <text x="71" y="164.0" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#0c0c0e">L2</text>  <text x="100" y="165.0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700" fill="#f5f5f7">Rust 确定性计算内核</text>  <text x="52" y="185.0" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.2" fill="#e8bc82">6 Crates → 4 WASM · 零浮点漂移</text>  <g transform="translate(408.0 146.0)"><rect width="118.0" height="46.0" rx="7" fill="#241c17" stroke="#b88b58" stroke-opacity="0.7" stroke-width="1"/><text x="59.0" y="20" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="12.2" font-weight="600" fill="#f5d7a8">engine.wasm</text><text x="59.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#e8bc82">401 KB · 核心运动</text></g>  <g transform="translate(532.0 146.0)"><rect width="116.0" height="46.0" rx="7" fill="#241c17" stroke="#b88b58" stroke-opacity="0.7" stroke-width="1"/><text x="58.0" y="20" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="12.2" font-weight="600" fill="#f5d7a8">vision.wasm</text><text x="58.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#e8bc82">108 KB · 视觉贴图</text></g>  <g transform="translate(654.0 146.0)"><rect width="112.0" height="46.0" rx="7" fill="#241c17" stroke="#b88b58" stroke-opacity="0.7" stroke-width="1"/><text x="56.0" y="20" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="12.2" font-weight="600" fill="#f5d7a8">audio.wasm</text><text x="56.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#e8bc82">87 KB · 波形能量</text></g>  <g transform="translate(772.0 146.0)"><rect width="134.0" height="46.0" rx="7" fill="#241c17" stroke="#b88b58" stroke-opacity="0.7" stroke-width="1"/><text x="67.0" y="20" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="12.2" font-weight="600" fill="#f5d7a8">audio-hints.wasm</text><text x="67.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#e8bc82">37 KB · 拍点推理</text></g>  <g transform="translate(912.0 146.0)"><rect width="130.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="65.0" y="20" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="12.2" font-weight="600" fill="#f5f5f7">shot-clock</text><text x="65.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">30,000 边界零误判</text></g>  <g transform="translate(1048.0 146.0)"><rect width="102.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="51.0" y="20" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="12.2" font-weight="600" fill="#f5f5f7">preview-size</text><text x="51.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">视口帧规约</text></g>
+  <!-- Data Flow L2 -> L3 Dual Wings -->
+  <g stroke="#e8bc82" stroke-width="1.4" fill="#e8bc82">
+    <line x1="560" y1="204" x2="560" y2="215"/><polygon points="556.5,213 563.5,213 560,218"/>
+    <line x1="966" y1="204" x2="966" y2="215"/><polygon points="962.5,213 969.5,213 966,218"/>
+    <line x1="210" y1="204" x2="210" y2="215"/><polygon points="206.5,213 213.5,213 210,218"/>
+  </g>
+
+  <!-- ==================== L3 (Dual-Platform Native AI Daemons) ==================== -->
+  <rect x="36" y="218" width="1128" height="92" rx="11" fill="#141417" stroke="#2a282c" stroke-width="1"/>
+  <rect x="52" y="244.0" width="38" height="22" rx="5" fill="#241c17" stroke="#b88b58" stroke-opacity="0.65" stroke-width="1"/>  <text x="71" y="259.0" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#e8bc82">L3</text>  <text x="100" y="260.0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700" fill="#f5f5f7">双平台原生 AI 推理守护进程</text>  <text x="52" y="280.0" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.2" fill="#b0b0b8">按需驻留推理 · 零 5s 心跳抢占预览</text>
+  <!-- L3 Left Wing: Windows x64 -->
+  <g transform="translate(390 227)">
+    <rect width="374" height="74" rx="8" fill="#1b1b1f" stroke="#332d28" stroke-width="1"/>
+    <rect x="10" y="9" width="96" height="20" rx="4" fill="#241c17" stroke="#b88b58" stroke-opacity="0.6" stroke-width="1"/>
+    <text x="58" y="23" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.8" font-weight="700" fill="#e8bc82">Windows x64</text>
+    <text x="116" y="23" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" fill="#f5f5f7">dove-headroom.exe</text>
+    <text x="362" y="23" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10.5" fill="#787882">左翼原生守护</text>
+    <line x1="10" y1="36" x2="364" y2="36" stroke="#28282e" stroke-width="1"/>
+    <text x="12" y="57" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.2" font-weight="600" fill="#b0b0b8"><tspan fill="#f5d7a8">ONNX Runtime DirectML</tspan> · IS-Net · Depth Anything V2</text>
+  </g>
+
+  <!-- L3 Right Wing: macOS arm64 & x64 -->
+  <g transform="translate(776 227)">
+    <rect width="374" height="74" rx="8" fill="#1b1b1f" stroke="#332d28" stroke-width="1"/>
+    <rect x="10" y="9" width="128" height="20" rx="4" fill="#241c17" stroke="#b88b58" stroke-opacity="0.6" stroke-width="1"/>
+    <text x="74" y="23" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.8" font-weight="700" fill="#f5d7a8">macOS arm64 &amp; x64</text>
+    <text x="148" y="23" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" fill="#f5f5f7">PeiBaoFlowRoto</text>
+    <text x="362" y="23" text-anchor="end" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10.5" fill="#787882">右翼双架构守护</text>
+    <line x1="10" y1="36" x2="364" y2="36" stroke="#28282e" stroke-width="1"/>
+    <text x="12" y="57" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.2" font-weight="600" fill="#b0b0b8"><tspan fill="#f5d7a8">Apple Vision</tspan> · Core ML DepthAnythingV2SmallF16</text>
+  </g>
+
+  <!-- Data Flow L3 -> L4 Convergence -->
+  <g stroke="#e8bc82" stroke-width="1.4" fill="#e8bc82">
+    <line x1="210" y1="310" x2="210" y2="321"/><polygon points="206.5,319 213.5,319 210,324"/>
+    <line x1="560" y1="310" x2="560" y2="321"/><polygon points="556.5,319 563.5,319 560,324"/>
+    <line x1="966" y1="310" x2="966" y2="321"/><polygon points="962.5,319 969.5,319 966,324"/>
+  </g>
+
+  <!-- ==================== L4 ==================== -->
+  <rect x="36" y="324" width="1128" height="64" rx="11" fill="#141417" stroke="#2a2725" stroke-width="1"/>
+  <rect x="52" y="336.0" width="38" height="22" rx="5" fill="#241c17" stroke="#b88b58" stroke-opacity="0.65" stroke-width="1"/>  <text x="71" y="351.0" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#e8bc82">L4</text>  <text x="100" y="352.0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700" fill="#f5f5f7">双端共享数学与票据协议</text>  <text x="52" y="372.0" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.2" fill="#b0b0b8">跨宿主一致几何 · 实例防越权串改</text>  <g transform="translate(408.0 333.0)"><rect width="156.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="78.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">C² 速度曲线</text><text x="78.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">133.3 ms 连续二阶导</text></g>  <g transform="translate(572.0 333.0)"><rect width="170.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="85.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">R<tspan dy="-4" font-size="9.5">T</tspan><tspan dy="4"> 3D 摄像机逆解</tspan></text><text x="85.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">子帧镜像防露边几何</text></g>  <g transform="translate(750.0 333.0)"><rect width="184.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="92.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">m×r / r² 首档微调精度</text><text x="92.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">1% 克制介入零突跳</text></g>  <g transform="translate(942.0 333.0)"><rect width="208.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="104.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">工程世代号与实例 UID 防串改</text><text x="104.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">票据幂等校验 · 零误改他层</text></g>
+  <!-- Data Flow L4 <-> L5 -->
+  <g stroke="#e8bc82" stroke-width="1.4" fill="#e8bc82">
+    <line x1="490" y1="388" x2="490" y2="399"/><polygon points="486.5,397 493.5,397 490,402"/>
+    <line x1="860" y1="388" x2="860" y2="399"/><polygon points="856.5,397 863.5,397 860,402"/>
+  </g>
+  <g stroke="#787882" stroke-width="1.2" fill="#787882">
+    <line x1="680" y1="402" x2="680" y2="391"/><polygon points="676.8,393 683.2,393 680,388"/>
+  </g>
+
+  <!-- ==================== L5 ==================== -->
+  <rect x="36" y="402" width="1128" height="66" rx="11" fill="#141417" stroke="#28282f" stroke-width="1"/>
+  <rect x="52" y="415.0" width="38" height="22" rx="5" fill="#241c17" stroke="#b88b58" stroke-opacity="0.65" stroke-width="1"/>  <text x="71" y="430.0" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#e8bc82">L5</text>  <text x="100" y="431.0" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="15.5" font-weight="700" fill="#f5f5f7">Adobe After Effects 2022–2027</text>  <text x="52" y="451.0" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11.2" fill="#b0b0b8">ES3 薄桥宿主 · 98.6× 批量写键</text>  <g transform="translate(408.0 412.0)"><rect width="186.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="93.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">20 个严格 ES3 .jsx 模块</text><text x="93.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">零现代语法宿主越界</text></g>  <g transform="translate(602.0 412.0)"><rect width="172.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="86.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">单操作人独占锁</text><text x="86.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">防并发重入与断帧</text></g>  <g transform="translate(782.0 412.0)"><rect width="188.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="94.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">32-bit HDR 原色保护</text><text x="94.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">RGB 误差 &lt; 2.38e-7</text></g>  <g transform="translate(978.0 412.0)"><rect width="172.0" height="46.0" rx="7" fill="#1b1b1f" stroke="#2b2b32" stroke-opacity="1" stroke-width="1"/><text x="86.0" y="20" text-anchor="middle" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.2" font-weight="600" fill="#f5f5f7">单步原生 Undo</text><text x="86.0" y="37" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.2" fill="#787882">Ctrl/Cmd+Z 一次撤净</text></g>
+</svg>

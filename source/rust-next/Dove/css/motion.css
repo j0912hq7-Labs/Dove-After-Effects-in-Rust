@@ -1,0 +1,34 @@
+.dove-motion-line {
+  display:flex; align-items:center; flex-wrap:wrap; gap:5px;
+  min-width:0; margin:7px 0;
+}
+.dove-motion-line > .seg {
+  min-width:0; flex:1 1 118px; margin:0;
+}
+.dove-motion-line .chip-btn { min-height:24px; margin:0; }
+.dove-motion-line .seg > .chip-btn { min-width:19px; flex:1; padding:2px 4px; }
+.dove-motion-line .seg > .chip-btn:first-child { flex:1.4; white-space:nowrap; }
+.dove-motion-line .chip-btn[aria-pressed=true] {
+  background:#244c57; border-color:#4a96a3; color:#d1fcfa;
+}
+.dove-motion-line button:focus-visible,.dove-pose-face:focus-visible { outline:2px solid #9fe7ff; outline-offset:2px; }
+.dove-pose { display:flex; align-items:center; gap:12px; margin:7px 4px 10px; }
+.dove-pose-face {
+  flex:0 0 68px; width:68px; height:68px; border-radius:50%; position:relative;
+  border:1px solid #658592; background:radial-gradient(at 32% 24%,#415261,#213342 48%,#10171e);
+  cursor:grab; user-select:none;
+}
+.dove-pose-face:active { cursor:grabbing; }
+.dove-pose-face::before,.dove-pose-face::after {
+  content:""; position:absolute; background:#8aafba; opacity:.68;
+  transform:rotate(var(--bank,0deg));
+}
+.dove-pose-face::before { left:4%; width:92%; top:50%; height:1px; }
+.dove-pose-face::after { top:4%; height:92%; left:50%; width:1px; }
+.dove-pose-orbit { position:absolute; inset:0; border-radius:50%; }
+.dove-pose-point {
+  position:absolute; z-index:1; width:9px; height:9px; transform:translate(-50%,-50%);
+  border:1px solid #17333b; border-radius:50%; background:#8affeb; box-shadow:0 0 7px #55d0c788;
+}
+.dove-pose-info { display:flex; flex-wrap:wrap; gap:6px; align-items:center; min-width:0; }
+.dove-pose-values { font-size:11px; line-height:1.6; font-variant-numeric:tabular-nums; }

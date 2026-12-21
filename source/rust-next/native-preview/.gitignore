@@ -1,0 +1,7 @@
+/target/
+*.aex
+*.dll
+*.dylib
+*.rsrc
+*.plugin/
+*.rgba

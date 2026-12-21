@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 480" width="1280" height="480">
+  <defs>
+    <linearGradient id="cv-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141417"/>
+      <stop offset="45%" stop-color="#0c0c0e"/>
+      <stop offset="100%" stop-color="#141110"/>
+    </linearGradient>
+    <radialGradient id="cv-cocoa" cx="76%" cy="38%" r="54%">
+      <stop offset="0%" stop-color="#241c17" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0c0c0e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cv-card-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b88b58" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#2a272a" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#241c17" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="cv-gold-text" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0%" stop-color="#f5d7a8"/>
+      <stop offset="52%" stop-color="#e8bc82"/>
+      <stop offset="100%" stop-color="#b88b58"/>
+    </linearGradient>
+    <pattern id="cv-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#f5f5f7" stroke-opacity="0.022" stroke-width="1"/>
+    </pattern>
+    
+    <radialGradient id="cv-stage-glow" cx="62%" cy="32%" r="60%">
+      <stop offset="0%" stop-color="#e8bc82" stop-opacity="0.13"/>
+      <stop offset="48%" stop-color="#241c17" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0c0c0e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cv-area-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8bc82" stop-opacity="0.22"/>
+      <stop offset="68%" stop-color="#241c17" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0c0c0e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cv-silk-stroke" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#b88b58" stop-opacity="0.65"/>
+      <stop offset="38%" stop-color="#e8bc82"/>
+      <stop offset="62%" stop-color="#f5d7a8"/>
+      <stop offset="82%" stop-color="#e8bc82"/>
+      <stop offset="100%" stop-color="#b88b58" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="cv-silk-2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#787882" stop-opacity="0.55"/>
+      <stop offset="56%" stop-color="#e8bc82" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#f5d7a8" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Self-contained Dark Obsidian-Chocolate Rounded Canvas Card -->
+  <rect width="1280" height="480" rx="20" fill="url(#cv-bg)"/>
+  <rect width="1280" height="480" rx="20" fill="url(#cv-cocoa)"/>
+  <rect width="1280" height="480" rx="20" fill="url(#cv-grid)"/>
+  <rect x="0.5" y="0.5" width="1279" height="479" rx="19.5" fill="none" stroke="url(#cv-card-rim)" stroke-width="1"/>
+
+  <!-- Left Flagship Typography & Hard Engineering Metrics -->
+  <g transform="translate(56.0 42.0) scale(0.4375)">
+    <rect x="2" y="2" width="60" height="60" rx="15" fill="#1b1b1f" stroke="#b88b58" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="6" y="6" width="52" height="52" rx="12" fill="#141417"/>
+    <path d="M10 45.5 C19 47.8, 23.5 38.2, 30 30.2 C36.6 21.8, 43 13.6, 54.4 16 C55 16.2, 54.9 17.6, 54 17.8 C44.4 17, 39.2 25.5, 33.8 33.4 C27.8 42, 21.2 50.8, 10.2 47.5 Z" fill="#e8bc82"/>
+    <path d="M32 21.2 L42.8 32 L32 42.8 L21.2 32 Z" fill="#0c0c0e"/>
+    <path d="M32 23.4 L40.6 32 L32 40.6 L23.4 32 Z" fill="#f5d7a8"/>
+    <path d="M32 27.6 L36.4 32 L32 36.4 L27.6 32 Z" fill="#141417"/>
+    <path d="M32 29.8 L34.2 32 L32 34.2 L29.8 32 Z" fill="#e8bc82"/>
+  </g>
+  <text x="94" y="61" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#b0b0b8">
+    <tspan fill="#e8bc82">DOVE</tspan> · RUST + WEBASSEMBLY · AFTER EFFECTS 2022–2027
+  </text>
+
+  <text x="54" y="146" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="58" font-weight="700" letter-spacing="-1.2" fill="#f5f5f7">极致丝滑的AE插件</text>
+  <text x="54" y="218" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="60" font-weight="700" letter-spacing="-1" fill="url(#cv-gold-text)">Dove 德芙</text>
+
+  <!-- Subtle Release Build Capsule next to Dove 德芙 -->
+  <g transform="translate(358 186)">
+    <rect width="154" height="26" rx="13" fill="#1b1b1f" stroke="#b88b58" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="14" cy="13" r="3" fill="#e8bc82"/>
+    <text x="24" y="17" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" fill="#f5d7a8">v3.4.0 · 5f5c1dd8</text>
+  </g>
+
+  <!-- Refined 2-line Engineering Subtitle -->
+  <text x="56" y="272" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="17.5" font-weight="500" fill="#b0b0b8">
+    用 <tspan fill="#f5f5f7" font-weight="600">Rust</tspan> 与 <tspan fill="#f5f5f7" font-weight="600">WebAssembly</tspan> 从零重构 · <tspan fill="#f5d7a8" font-weight="600">121 款</tspan>实机逐帧效果
+  </text>
+  <text x="56" y="302" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="17.5" font-weight="500" fill="#b0b0b8">
+    零掉帧连续运动与零帧偏差锁拍 · <tspan fill="#787882" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="14.5">98.6× KEYFRAME · 1,003 TESTS</tspan>
+  </text>
+
+  <line x1="56" y1="336" x2="658" y2="336" stroke="#282422" stroke-width="1"/>
+
+  <!-- 4 Micro Hard-Metric Badges (2x2 Precision Grid) -->
+  <g transform="translate(56 358)"><rect width="296" height="34" rx="8" fill="#141417" stroke="#2a2726" stroke-width="1"/><polygon points="15,13 19,17 15,21 11,17" fill="#e8bc82"/><text x="27" y="21.5" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">121 款转场与 3D 运镜</text><text x="284" y="21" text-anchor="end" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#787882">104 FX + 17 CAM</text></g>
+  <g transform="translate(364 358)"><rect width="296" height="34" rx="8" fill="#141417" stroke="#2a2726" stroke-width="1"/><polygon points="15,13 19,17 15,21 11,17" fill="#e8bc82"/><text x="27" y="21.5" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">6 Rust Crates → 4 WASM</text><text x="284" y="21" text-anchor="end" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#787882">633 KB KERNEL</text></g>
+  <g transform="translate(56 400)"><rect width="296" height="34" rx="8" fill="#141417" stroke="#2a2726" stroke-width="1"/><polygon points="15,13 19,17 15,21 11,17" fill="#e8bc82"/><text x="27" y="21.5" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">DirectML &amp; Core ML</text><text x="284" y="21" text-anchor="end" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#787882">DUAL-AI DAEMON</text></g>
+  <g transform="translate(364 400)"><rect width="296" height="34" rx="8" fill="#141417" stroke="#2a2726" stroke-width="1"/><polygon points="15,13 19,17 15,21 11,17" fill="#e8bc82"/><text x="27" y="21.5" font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="12.5" font-weight="600" fill="#f5f5f7">Win x64 &amp; macOS</text><text x="284" y="21" text-anchor="end" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10" fill="#787882">AE 2022–2027</text></g>
+
+  <!-- Right Cinematic C2 Silk Ribbon & AE Timeline Visual -->
+<clipPath id="cv-stage-clip"><rect x="697" y="68.0" width="534" height="266.0"/></clipPath>
+<g id="cv-stage">
+  <rect x="696" y="34" width="536" height="412" rx="14" fill="#0c0c0e" stroke="#2a241f" stroke-width="1.1"/>
+  <rect x="697" y="35" width="534" height="410" rx="13" fill="url(#cv-stage-glow)"/>
+  <g clip-path="url(#cv-stage-clip)">
+    <line x1="729.3" y1="68.0" x2="729.3" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="772.0" y1="68.0" x2="772.0" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="814.7" y1="68.0" x2="814.7" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="857.3" y1="68.0" x2="857.3" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="900.0" y1="68.0" x2="900.0" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="942.7" y1="68.0" x2="942.7" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="985.3" y1="68.0" x2="985.3" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="1028.0" y1="68.0" x2="1028.0" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.07" stroke-width="1"/>
+    <line x1="1070.7" y1="68.0" x2="1070.7" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="1113.3" y1="68.0" x2="1113.3" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="1156.0" y1="68.0" x2="1156.0" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="1198.7" y1="68.0" x2="1198.7" y2="334.0" stroke="#f5f5f7" stroke-opacity="0.026" stroke-width="1"/>
+    <line x1="696.0" y1="126.5" x2="1232.0" y2="126.5" stroke="#f5f5f7" stroke-opacity="0.03" stroke-width="1"/>
+    <line x1="696.0" y1="195.7" x2="1232.0" y2="195.7" stroke="#f5f5f7" stroke-opacity="0.03" stroke-width="1"/>
+    <line x1="696.0" y1="264.8" x2="1232.0" y2="264.8" stroke="#f5f5f7" stroke-opacity="0.03" stroke-width="1"/>
+    <line x1="714.0" y1="112.0" x2="1214.0" y2="112.0" stroke="#e8bc82" stroke-opacity="0.18" stroke-dasharray="3 5" stroke-width="1"/>
+    <text x="716.0" y="106.0" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#787882">100% · PEAK</text>
+    <line x1="714.0" y1="316.0" x2="1214.0" y2="316.0" stroke="#787882" stroke-opacity="0.22" stroke-width="1"/>
+    <text x="1212.0" y="328.0" text-anchor="end" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#787882">0% · RAW BASELINE</text>
+    <path d="M 714.0 316.0 C 864.7 316.0, 952.6 112.0, 1028.0 112.0 C 1074.5 112.0, 1130.3 316.0, 1214.0 316.0 Z" fill="url(#cv-area-grad)"/>
+    <path d="M 714.0 316.0 C 820.8 316.0, 921.2 112.0, 1028.0 112.0 C 1061.5 112.0, 1117.3 209.6, 1214.0 209.6" fill="none" stroke="#e8bc82" stroke-opacity="0.065" stroke-width="0.85"/>
+    <path d="M 714.0 309.1 C 825.6 309.1, 924.2 112.0, 1028.0 112.0 C 1063.4 112.0, 1119.7 215.9, 1214.0 215.9" fill="none" stroke="#b88b58" stroke-opacity="0.094" stroke-width="0.85"/>
+    <path d="M 714.0 302.2 C 830.4 302.2, 927.2 112.0, 1028.0 112.0 C 1065.4 112.0, 1122.1 222.1, 1214.0 222.1" fill="none" stroke="#e8bc82" stroke-opacity="0.123" stroke-width="0.85"/>
+    <path d="M 714.0 295.3 C 835.2 295.3, 930.1 112.0, 1028.0 112.0 C 1067.4 112.0, 1124.5 228.4, 1214.0 228.4" fill="none" stroke="#b88b58" stroke-opacity="0.149" stroke-width="0.85"/>
+    <path d="M 714.0 288.5 C 840.0 288.5, 933.1 112.0, 1028.0 112.0 C 1069.4 112.0, 1126.9 234.6, 1214.0 234.6" fill="none" stroke="#e8bc82" stroke-opacity="0.173" stroke-width="0.85"/>
+    <path d="M 714.0 281.6 C 844.8 281.6, 936.0 112.0, 1028.0 112.0 C 1071.3 112.0, 1129.3 240.9, 1214.0 240.9" fill="none" stroke="#b88b58" stroke-opacity="0.193" stroke-width="0.85"/>
+    <path d="M 714.0 274.7 C 849.6 274.7, 939.0 112.0, 1028.0 112.0 C 1073.3 112.0, 1131.7 247.2, 1214.0 247.2" fill="none" stroke="#e8bc82" stroke-opacity="0.208" stroke-width="0.85"/>
+    <path d="M 714.0 267.8 C 854.4 267.8, 941.9 112.0, 1028.0 112.0 C 1075.3 112.0, 1134.1 253.4, 1214.0 253.4" fill="none" stroke="#b88b58" stroke-opacity="0.219" stroke-width="0.85"/>
+    <path d="M 714.0 260.9 C 859.2 260.9, 944.9 112.0, 1028.0 112.0 C 1077.2 112.0, 1136.5 259.7, 1214.0 259.7" fill="none" stroke="#e8bc82" stroke-opacity="0.224" stroke-width="0.85"/>
+    <path d="M 714.0 254.0 C 864.0 254.0, 947.8 112.0, 1028.0 112.0 C 1079.2 112.0, 1138.9 265.9, 1214.0 265.9" fill="none" stroke="#b88b58" stroke-opacity="0.224" stroke-width="0.85"/>
+    <path d="M 714.0 247.2 C 868.8 247.2, 950.8 112.0, 1028.0 112.0 C 1081.2 112.0, 1141.4 272.2, 1214.0 272.2" fill="none" stroke="#e8bc82" stroke-opacity="0.219" stroke-width="0.85"/>
+    <path d="M 714.0 240.3 C 873.6 240.3, 953.7 112.0, 1028.0 112.0 C 1083.1 112.0, 1143.8 278.4, 1214.0 278.4" fill="none" stroke="#b88b58" stroke-opacity="0.208" stroke-width="0.85"/>
+    <path d="M 714.0 233.4 C 878.4 233.4, 956.7 112.0, 1028.0 112.0 C 1085.1 112.0, 1146.2 284.7, 1214.0 284.7" fill="none" stroke="#e8bc82" stroke-opacity="0.193" stroke-width="0.85"/>
+    <path d="M 714.0 226.5 C 883.2 226.5, 959.7 112.0, 1028.0 112.0 C 1087.1 112.0, 1148.6 291.0, 1214.0 291.0" fill="none" stroke="#b88b58" stroke-opacity="0.173" stroke-width="0.85"/>
+    <path d="M 714.0 219.6 C 888.0 219.6, 962.6 112.0, 1028.0 112.0 C 1089.1 112.0, 1151.0 297.2, 1214.0 297.2" fill="none" stroke="#e8bc82" stroke-opacity="0.149" stroke-width="0.85"/>
+    <path d="M 714.0 212.7 C 892.8 212.7, 965.6 112.0, 1028.0 112.0 C 1091.0 112.0, 1153.4 303.5, 1214.0 303.5" fill="none" stroke="#b88b58" stroke-opacity="0.123" stroke-width="0.85"/>
+    <path d="M 714.0 205.8 C 897.6 205.8, 968.5 112.0, 1028.0 112.0 C 1093.0 112.0, 1155.8 309.7, 1214.0 309.7" fill="none" stroke="#e8bc82" stroke-opacity="0.094" stroke-width="0.85"/>
+    <path d="M 714.0 199.0 C 902.4 199.0, 971.5 112.0, 1028.0 112.0 C 1095.0 112.0, 1158.2 316.0, 1214.0 316.0" fill="none" stroke="#b88b58" stroke-opacity="0.065" stroke-width="0.85"/>
+    <path d="M 714.0 246.8 C 820.8 264.8, 933.8 112.0, 1028.0 112.0 C 1083.8 112.0, 1147.0 276.8, 1214.0 262.8" fill="none" stroke="#b0b0b8" stroke-opacity="0.68" stroke-width="1.55" stroke-dasharray="5 3"/>
+    <path d="M 714.0 311.0 C 896.1 309.0, 921.2 112.0, 1028.0 112.0 C 1095.0 112.0, 1150.8 127.0, 1214.0 127.0" fill="none" stroke="url(#cv-silk-2)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M 714.0 316.0 C 864.7 316.0, 952.6 112.0, 1028.0 112.0 C 1074.5 112.0, 1130.3 316.0, 1214.0 316.0" fill="none" stroke="url(#cv-silk-stroke)" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="996.0" y1="112.0" x2="1060.0" y2="112.0" stroke="#f5d7a8" stroke-opacity="0.72" stroke-width="1.05"/>
+    <circle cx="996.0" cy="112.0" r="2.2" fill="#f5d7a8"/>
+    <circle cx="1060.0" cy="112.0" r="2.2" fill="#f5d7a8"/>
+    <g font-family="'SF Pro Display', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei UI', sans-serif" font-size="10.5">
+      <line x1="716.0" y1="83.5" x2="729.0" y2="83.5" stroke="#f5d7a8" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="734.0" y="87.0" fill="#f5f5f7">C² 速度丝带</text>
+      <line x1="800.0" y1="83.5" x2="813.0" y2="83.5" stroke="#e8bc82" stroke-width="2" stroke-linecap="round"/>
+      <text x="818.0" y="87.0" fill="#b0b0b8">单调进度 P(t)</text>
+      <line x1="894.0" y1="83.5" x2="907.0" y2="83.5" stroke="#b0b0b8" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="912.0" y="87.0" fill="#787882">Rᵀ 逆解包络</text>
+    </g>
+  </g>
+  <path d="M710 34.5 H1218 A13.5 13.5 0 0 1 1231.5 48 V68.0 H696.5 V48 A13.5 13.5 0 0 1 710 34.5 Z" fill="#141417"/>
+  <line x1="696" y1="68.0" x2="1232" y2="68.0" stroke="#262322" stroke-width="1"/>
+  <circle cx="714" cy="51" r="3.2" fill="#b88b58" fill-opacity="0.7"/>
+  <circle cx="725" cy="51" r="3.2" fill="#2c2b30"/>
+  <circle cx="736" cy="51" r="3.2" fill="#2c2b30"/>
+  <text x="750" y="55" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#b0b0b8" letter-spacing="0.8">ATELIER CURVE · 133.3ms MEDIAN</text>
+  <text x="1217" y="55" text-anchor="end" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="10.5" fill="#e8bc82" font-weight="600">32-BIT FLOAT · 0f DRIFT</text>
+  <rect x="697" y="334.0" width="534" height="62.0" fill="#141417"/>
+  <line x1="696" y1="334.0" x2="1232" y2="334.0" stroke="#262322" stroke-width="1"/>
+  <text x="710" y="355.0" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#b0b0b8">01  DOVE_RUST_FX</text>
+  <rect x="846.0" y="343.0" width="370.0" height="18" rx="4" fill="#1b1b1f" stroke="#28282e" stroke-width="1"/>
+  <rect x="950.0" y="343.0" width="150.0" height="18" rx="4" fill="#241c17" stroke="#b88b58" stroke-opacity="0.8" stroke-width="1"/>
+  <polygon points="959.0,348.2 962.8,352.0 959.0,355.8 955.2,352.0" fill="#e8bc82"/>
+  <polygon points="1028.0,348.2 1031.8,352.0 1028.0,355.8 1024.2,352.0" fill="#e8bc82"/>
+  <polygon points="1091.0,348.2 1094.8,352.0 1091.0,355.8 1087.2,352.0" fill="#e8bc82"/>
+  <text x="710" y="380.0" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" fill="#787882">02  BEAT_LOCK · C²</text>
+  <rect x="846.0" y="368.0" width="370.0" height="18" rx="4" fill="#18181c" stroke="#25252b" stroke-width="1"/>
+  <line x1="854.0" y1="374.6" x2="854.0" y2="379.4" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="864.1" y1="375.4" x2="864.1" y2="378.6" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="874.2" y1="375.4" x2="874.2" y2="378.6" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="884.3" y1="375.4" x2="884.3" y2="378.6" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="894.5" y1="374.6" x2="894.5" y2="379.4" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="904.6" y1="375.3" x2="904.6" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="914.7" y1="375.3" x2="914.7" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="924.8" y1="375.3" x2="924.8" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="934.9" y1="374.6" x2="934.9" y2="379.4" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="945.0" y1="375.3" x2="945.0" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="955.1" y1="375.3" x2="955.1" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="965.3" y1="375.3" x2="965.3" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="975.4" y1="374.6" x2="975.4" y2="379.4" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="985.5" y1="375.2" x2="985.5" y2="378.8" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="995.6" y1="374.7" x2="995.6" y2="379.3" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1005.7" y1="373.3" x2="1005.7" y2="380.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1015.8" y1="370.6" x2="1015.8" y2="383.4" stroke="#e8bc82" stroke-opacity="0.95" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1025.9" y1="370.2" x2="1025.9" y2="383.8" stroke="#f5d7a8" stroke-opacity="0.95" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1036.1" y1="370.6" x2="1036.1" y2="383.4" stroke="#e8bc82" stroke-opacity="0.95" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1046.2" y1="372.5" x2="1046.2" y2="381.5" stroke="#e8bc82" stroke-opacity="0.95" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1056.3" y1="373.5" x2="1056.3" y2="380.5" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1066.4" y1="375.0" x2="1066.4" y2="379.0" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1076.5" y1="375.3" x2="1076.5" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1086.6" y1="375.3" x2="1086.6" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1096.7" y1="374.6" x2="1096.7" y2="379.4" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1106.9" y1="375.3" x2="1106.9" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1117.0" y1="375.3" x2="1117.0" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1127.1" y1="375.3" x2="1127.1" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1137.2" y1="374.6" x2="1137.2" y2="379.4" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1147.3" y1="375.3" x2="1147.3" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1157.4" y1="375.3" x2="1157.4" y2="378.7" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1167.5" y1="375.4" x2="1167.5" y2="378.6" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1177.7" y1="374.6" x2="1177.7" y2="379.4" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1187.8" y1="375.4" x2="1187.8" y2="378.6" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1197.9" y1="375.4" x2="1197.9" y2="378.6" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="1208.0" y1="375.4" x2="1208.0" y2="378.6" stroke="#787882" stroke-opacity="0.36" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M696.5 396.0 H1231.5 V432 A13.5 13.5 0 0 1 1218 445.5 H710 A13.5 13.5 0 0 1 696.5 432 Z" fill="#111114"/>
+  <line x1="696" y1="396.0" x2="1232" y2="396.0" stroke="#262322" stroke-width="1"/>
+  <line x1="710.0" y1="396.0" x2="710.0" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="720.6" y1="396.0" x2="720.6" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="731.2" y1="396.0" x2="731.2" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="741.8" y1="396.0" x2="741.8" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="752.3" y1="396.0" x2="752.3" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="762.9" y1="396.0" x2="762.9" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="773.5" y1="396.0" x2="773.5" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="784.1" y1="396.0" x2="784.1" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="794.7" y1="396.0" x2="794.7" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="805.2" y1="396.0" x2="805.2" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="815.8" y1="396.0" x2="815.8" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="826.4" y1="396.0" x2="826.4" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="837.0" y1="396.0" x2="837.0" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="847.6" y1="396.0" x2="847.6" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="858.2" y1="396.0" x2="858.2" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="868.8" y1="396.0" x2="868.8" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="879.3" y1="396.0" x2="879.3" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="889.9" y1="396.0" x2="889.9" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="900.5" y1="396.0" x2="900.5" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="911.1" y1="396.0" x2="911.1" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="921.7" y1="396.0" x2="921.7" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="932.2" y1="396.0" x2="932.2" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="942.8" y1="396.0" x2="942.8" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="953.4" y1="396.0" x2="953.4" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="964.0" y1="396.0" x2="964.0" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="974.6" y1="396.0" x2="974.6" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="985.2" y1="396.0" x2="985.2" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="995.8" y1="396.0" x2="995.8" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1006.3" y1="396.0" x2="1006.3" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="1016.9" y1="396.0" x2="1016.9" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1027.5" y1="396.0" x2="1027.5" y2="398.8" stroke="#e8bc82" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1038.1" y1="396.0" x2="1038.1" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1048.7" y1="396.0" x2="1048.7" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="1059.2" y1="396.0" x2="1059.2" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1069.8" y1="396.0" x2="1069.8" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1080.4" y1="396.0" x2="1080.4" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1091.0" y1="396.0" x2="1091.0" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="1101.6" y1="396.0" x2="1101.6" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1112.2" y1="396.0" x2="1112.2" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1122.8" y1="396.0" x2="1122.8" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1133.3" y1="396.0" x2="1133.3" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="1143.9" y1="396.0" x2="1143.9" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1154.5" y1="396.0" x2="1154.5" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1165.1" y1="396.0" x2="1165.1" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1175.7" y1="396.0" x2="1175.7" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <line x1="1186.2" y1="396.0" x2="1186.2" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1196.8" y1="396.0" x2="1196.8" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1207.4" y1="396.0" x2="1207.4" y2="398.8" stroke="#787882" stroke-opacity="0.34" stroke-width="1"/>
+  <line x1="1218.0" y1="396.0" x2="1218.0" y2="401.5" stroke="#787882" stroke-opacity="0.85" stroke-width="1"/>
+  <rect x="710.0" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="714.0" y="428.5" width="4.0" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.20"/>
+  <text x="729.3" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F54</text>
+  <rect x="752.7" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="756.7" y="428.5" width="4.0" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.20"/>
+  <text x="772.0" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F55</text>
+  <rect x="795.3" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="799.3" y="428.5" width="4.0" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.21"/>
+  <text x="814.7" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F56</text>
+  <rect x="838.0" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="842.0" y="428.5" width="4.0" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.23"/>
+  <text x="857.3" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F57</text>
+  <rect x="880.7" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="884.7" y="428.5" width="5.1" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.33"/>
+  <text x="900.0" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F58</text>
+  <rect x="923.3" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="927.3" y="428.5" width="13.8" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.55"/>
+  <text x="942.7" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F59</text>
+  <rect x="966.0" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="970.0" y="428.5" width="25.1" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.84"/>
+  <text x="985.3" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F60</text>
+  <rect x="1008.7" y="406.0" width="38.7" height="28.0" rx="4" fill="#241c17" stroke="#e8bc82" stroke-width="1.4"/>
+  <rect x="1012.7" y="428.5" width="30.7" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.98"/>
+  <text x="1028.0" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="700" fill="#f5d7a8">F61</text>
+  <rect x="1051.3" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="1055.3" y="428.5" width="25.1" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.84"/>
+  <text x="1070.7" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F62</text>
+  <rect x="1094.0" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="1098.0" y="428.5" width="13.8" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.55"/>
+  <text x="1113.3" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F63</text>
+  <rect x="1136.7" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="1140.7" y="428.5" width="5.1" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.33"/>
+  <text x="1156.0" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F64</text>
+  <rect x="1179.3" y="406.0" width="38.7" height="28.0" rx="4" fill="#16161a" stroke="#28282e" stroke-width="1"/>
+  <rect x="1183.3" y="428.5" width="4.0" height="2.2" rx="1.1" fill="#e8bc82" fill-opacity="0.23"/>
+  <text x="1198.7" y="421.5" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="9.5" font-weight="500" fill="#787882">F65</text>
+  <line x1="1028.0" y1="81.0" x2="1028.0" y2="437.0" stroke="#e8bc82" stroke-opacity="0.88" stroke-width="1.4"/>
+  <polygon points="1022.5,70.0 1033.5,70.0 1033.5,76.5 1028.0,82.0 1022.5,76.5" fill="#e8bc82"/>
+  <polygon points="1028.0,104.8 1035.2,112.0 1028.0,119.2 1020.8,112.0" fill="#0c0c0e"/>
+  <polygon points="1028.0,106.4 1033.6,112.0 1028.0,117.6 1022.4,112.0" fill="#f5d7a8"/>
+  <polygon points="1028.0,109.6 1030.4,112.0 1028.0,114.4 1025.6,112.0" fill="#241c17"/>
+  <rect x="1040.0" y="86.0" width="84" height="22" rx="6" fill="#241c17" stroke="#e8bc82" stroke-opacity="0.85" stroke-width="1"/>
+  <text x="1082.0" y="101.0" text-anchor="middle" font-family="'SF Mono', 'Cascadia Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#f5d7a8">F61 · 100%</text>
+</g>
+
+</svg>

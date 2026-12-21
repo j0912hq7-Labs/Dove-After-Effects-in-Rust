@@ -1,0 +1,33 @@
+--- a/Dove/js/panel.js
++++ b/Dove/js/panel.js
+@@ -338,3 +338,10 @@
+       if(state.projectKey && st.projectKey && state.projectKey!==st.projectKey){ if(window.DoveRawView)window.DoveRawView.clear(); clearPeak(); unbind(); state.revision++; state.seenDoveId=null; state.beatResult=null; state.audioComp=null; }
+-      state.viewport=st.compId?{width:st.width,height:st.height,bpc:st.bpc,factor:st.factor}:null;
++      var profileChanged=state.compId===st.compId&&state.viewport&&
++        JSON.stringify(state.viewport.displayProfile||null)!==JSON.stringify(st.displayProfile||null);
++      state.viewport=st.compId?{width:st.width,height:st.height,bpc:st.bpc,factor:st.factor,displayProfile:st.displayProfile||null}:null;
++      if(profileChanged){
++        if(window.DoveRawView)window.DoveRawView.clear();
++        var showing=!!followPeak;
++        clearPeak(); if(showing)startProof();
++      }
+       state.projectKey=st.projectKey || ''; state.frameDuration=st.frameDuration || (st.fps?1/st.fps:0);
+@@ -1474,3 +1481,3 @@
+     return {session:hostSession(),projectKey:state.projectKey||'',revision:state.revision,frameDuration:fd,frameCount:state.frameCount,
+-      compId:state.compId,compName:state.compName,selection:state.selection,frame:state.compId?Math.round(state.time/fd):null,
++      displayProfile:state.viewport&&state.viewport.displayProfile,compId:state.compId,compName:state.compName,selection:state.selection,frame:state.compId?Math.round(state.time/fd):null,
+       cutA:state.cut&&state.cut.aName,cutB:state.cut&&state.cut.bName,headName:state.head&&state.head.name,outside:!!state.outside,
+@@ -1613,3 +1620,3 @@
+       frame=data;
+-      return nodeFrame.read(token);
++      return nodeFrame.read(token,{profile:data.displayProfile,expected:state.viewport&&state.viewport.displayProfile,current:current});
+     }).then(function(picture){
+@@ -1637,3 +1644,7 @@
+         img.alt='AE 第 '+frame.display+' 帧'+(frame.active?'':'，效果已停用');
+-        button.title=picture.w+' × '+picture.h+' · 合成相对帧 '+frame.frame+(frame.active?'':' · 效果已停用')+' · 双击画面放大';
++        button.title=picture.w+' × '+picture.h+' · 合成相对帧 '+frame.frame+(frame.active?'':' · 效果已停用')+' · 双击画面放大';
++        if(picture.display&&picture.display.note){
++          button.title+=' · '+picture.display.note;
++          img.alt+='，'+picture.display.note;
++        }
+       };

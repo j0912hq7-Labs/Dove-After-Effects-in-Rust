@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>德芙 · 画中画透明度复验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17181a;color:#ededed;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1380px;margin:auto;padding:32px 35px 60px}
+b,strong{font-weight:600}a{color:#f1cf94;text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(26px,3vw,39px);line-height:1.27;font-weight:570;margin:8px 0}
+nav,.cap,.stats{display:flex;justify-content:space-between;align-items:center;gap:14px}
+nav{font-size:13px;padding-bottom:14px;border-bottom:1px solid #ffffff20;margin-bottom:19px}nav strong{letter-spacing:.055em;color:#eaca92}
+p{margin:5px 0 15px;color:#bfc0c4}section{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}button{background:#2a2b2f;border:1px solid #ffffff17;color:#eee;border-radius:6px;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer}button:hover{background:#3d3d41}button[aria-pressed=true]{background:#f2cd92;color:#302413;border-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#steps{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 12px}figure{margin:0;background:#212225;border:1px solid #ffffff14;border-radius:9px;overflow:hidden}
+.cap,.stats{padding:10px 15px;font-size:13px}.cap strong{font-size:16px}
+.frame{position:relative;background-color:#24262a;background-image:conic-gradient(#393b42 25%,transparent 0 50%,#393b42 0 75%,transparent 0);background-size:24px 24px}
+img{width:100%;height:auto;aspect-ratio:640/360;display:block}
+.pin{position:absolute;top:51.53%;left:9.45%;width:17px;height:17px;transform:translate(-50%,-50%);border:1.5px solid white;box-shadow:0 0 0 1px #161616c7;border-radius:50%;pointer-events:none}
+.stats>div{display:flex;flex-direction:column;color:#b9bac0}.stats b{color:#f3f3f3;font-size:18px;font-weight:520}.stats b.small{font-size:15px}#detail{border-left:3px solid #eaca92;padding:5px 14px;color:#ebebeb;margin:17px 0}
+footer{margin-top:24px;border-top:1px solid #ffffff19;padding-top:15px;font-size:13px;color:#b8babe}footer p{margin:3px 0}code{font-family:ui-monospace,Consolas,monospace;color:#c6c6cb}small{font-size:13px;color:#babac3}#sw{font-size:12px}
+@media(max-width:760px){main{padding:19px 14px}section{grid-template-columns:1fr}.stats b{font-size:16px}.stats{gap:8px}button{padding:7px}.stats b.small{font-size:13px}}
+</style>
+</head>
+<body><main>
+<nav><strong>德芙 DOVE　/　实拍复验</strong><span>AE 27.0　·　Windows　·　8 bpc</span></nav>
+<h1>画中画的窗外还保留多少画面</h1>
+<p>主强度 50% 时，红蓝两层各应贡献 64。修前蓝层只余 32，窗外变淡。修后取样点的总 Alpha 保持 128。</p>
+<div id="steps" role="group" aria-label="选择强度或帧号"></div>
+<div class="cap" style="padding:0"><b id="focus"></b><button id="sw" type="button" aria-pressed="true">取样标记</button></div>
+<section>
+<figure id="old"><div class="cap"><strong>修前</strong><code>bca35d06　av1</code><a target="_blank" rel="noopener">原图 ↗</a></div><div class="frame"><img alt="修前 AE 原始 PNG" width="640" height="360"><span class="pin"></span></div>
+<div class="stats"><div>采样 Alpha<b class="alpha"></b></div><div>低于下限的像素<b class="miss"></b></div><div>原始 RGBA<b class="rgba small"></b></div></div></figure>
+<figure id="now"><div class="cap"><strong>修后</strong><code>ecb82ae2　av2</code><a target="_blank" rel="noopener">原图 ↗</a></div><div class="frame"><img alt="修后 AE 原始 PNG" width="640" height="360"><span class="pin"></span></div>
+<div class="stats"><div>采样 Alpha<b class="alpha"></b></div><div>低于下限的像素<b class="miss"></b></div><div>原始 RGBA<b class="rgba small"></b></div></div></figure>
+</section>
+<p id="detail" aria-live="polite"></p>
+<small>圆圈标出原图坐标 (60, 185)。棋盘格只用于预览，浏览器对 PNG 的显示可能与 AE 的预乘解释不同。下方数值来自原文件直接解码。</small>
+<footer>
+<p>采用自制红蓝色卡，640 × 360，剪口位于相对第 18 帧。两侧都有半透明区和实色区，最低 Alpha 为 128。逐像素统计低于 127 的点，留出一档舍入误差。窗内图形的移动可以改变局部覆盖。</p>
+<p>每版共 93 张 PNG，包括 88 条图层条件记录。修前触发 5 条警示，修后 0 条。这里展示 11 对同帧原图。结果只适用于这两次开发版色卡试验，32 位浮点、高光色散和真实剪辑独立验证。</p>
+<a href="audit.json">逐帧数据和 SHA-256 ↗</a>
+</footer></main>
+<script>
+const rows=/*DATA*/,el=id=>document.getElementById(id),buttons=[];
+function number(v){return v.toLocaleString('zh-CN')}
+function title(r){return r.name==='restored'?'调回 100%':r.frame===18?r.value+'%':'F'+r.frame+' · '+r.value+'%'}
+function paint(i){
+ const r=rows[i];
+ el('focus').textContent='相对第 '+r.frame+' 帧　·　主强度 '+r.value+'%';
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i?'true':'false'));
+ for(const key of ['old','now']){
+  const q=r[key],panel=el(key),node=s=>panel.querySelector(s);
+  node('img').src=q.file;node('a').href=q.file;
+  node('.alpha').textContent=q.spot[3]+' / 255';
+  node('.miss').textContent=number(q.missing);
+  node('.rgba').textContent=q.spot.join(' · ');
+ }
+ el('detail').textContent=(r.old.missing?'低于下限的像素从 '+number(r.old.missing)+' 降到 '+number(r.now.missing)+'。':'两版均未出现低于下限的像素。')+
+  '全图最低 Alpha 从 '+r.old.min+' 到 '+r.now.min+'。'+(r.old.sha256===r.now.sha256?'两张原文件逐字节一致。':'');
+}
+rows.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.textContent=title(r);b.onclick=()=>paint(i);el('steps').appendChild(b);buttons.push(b)});
+el('sw').onclick=()=>{const show=el('sw').getAttribute('aria-pressed')!=='true';el('sw').setAttribute('aria-pressed',String(show));document.querySelectorAll('.pin').forEach(p=>p.hidden=!show)};
+paint(2);
+</script></body></html>

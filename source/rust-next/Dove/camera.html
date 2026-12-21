@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>德芙 运镜 Rust · 试用版</title>
+  <link rel="stylesheet" href="css/dove.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/atelier.css">
+  <script src="js/cep-env.js" defer></script>
+  <script src="js/kernel.js" defer></script>
+  <script src="js/param-edit.js" defer></script>
+  <script src="js/curve-model.js" defer></script>
+  <script src="js/curve-view.js" defer></script>
+  <script src="js/embedded.js" defer></script>
+  <script src="js/cam-math.js" defer></script>
+  <script src="js/preview.js" defer></script>
+  <script src="js/camera-presets.js" defer></script>
+  <script src="js/camera-preview.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/rust-dispatch.js" defer></script>
+  <script src="js/bridge.js" defer></script>
+  <script src="js/motion-ui.js" defer></script>
+  <script src="js/camera-panel.js" defer></script>
+  <script src="js/keyframe-panel.js" defer></script>
+  <script src="js/studio-input.js" defer></script>
+  <script src="js/card-previews.js" defer></script>
+  <script src="js/studio.js" defer></script>
+</head>
+<body data-dove-module="camera">
+<div class="app" id="app">
+  <nav class="rail" aria-label="导航">
+    <img class="logo" src="img/dove-mark.svg" alt="德芙 Dove">
+    <button class="nav is-active" data-page="library" title="运镜库"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2.5"/><path d="M16 11l5-2.5v7L16 13"/></svg><span>运镜</span></button>
+    <button class="nav" data-page="adjust" title="调节"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>调节</span></button>
+    <button class="nav" data-page="curves" title="进度曲线"><svg viewBox="0 0 24 24"><path d="M4 19C10 19 9 5 20 5"/><circle cx="4" cy="19" r="1.4"/><circle cx="20" cy="5" r="1.4"/><path d="M9 19h-2M17 5h-2" opacity=".6"/></svg><span>曲线</span></button>
+    <button class="nav" data-page="settings" title="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>设置</span></button>
+  </nav>
+
+  <main class="stage">
+    <header class="topbar"><h1 id="pageTitle">运镜</h1><div class="chip" id="chip" hidden><i></i><span id="chipText"></span></div></header>
+
+    <div id="cameraSyncBar" class="stale" hidden role="status"><span>时间线里的运镜条有改动</span><button class="go" id="cameraSyncBtn" type="button">同步这组运镜</button></div>
+    <div id="cameraJobsBar" class="stale" hidden role="status"><span>识别中断后留有临时画面</span><button class="go" id="cameraJobsBtn" type="button">清理临时画面</button></div>
+
+    <section class="page is-active" id="page-library" aria-label="运镜库">
+      <div class="frames-row" id="framesRow"><span class="label">帧数</span><button id="fMinus" title="少 2 帧">−</button><input id="frames" class="val" inputmode="numeric"><button id="fPlus" title="多 2 帧">+</button><span class="hint" id="framesHint"></span></div>
+      <div id="cameraChoice" class="lens-choice" role="group" aria-label="选择希区柯克变焦的前后景处理方式" hidden></div>
+    <div class="cats" id="cats" role="tablist"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="page" id="page-adjust" aria-label="调节">
+      <div class="empty" id="adjustEmpty">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="10" fill="#3a2416" stroke="#e2b27b" stroke-opacity=".4"/><rect x="20" y="25" width="18" height="14" rx="3" fill="none" stroke="#e2b27b" stroke-width="2"/><path d="M38 30l7-3.5v11L38 34" fill="none" stroke="#e2b27b" stroke-width="2" stroke-linejoin="round"/></svg>
+        <p>在 AE 选中一段运镜或它的镜头层，<br>或去运镜库添加。</p>
+        <button class="go" data-goto="library">去运镜库</button>
+      </div>
+      <div id="adjustBody" hidden>
+        <div class="screen">
+          <canvas id="live"></canvas>
+          <div class="bar"><span class="title" id="liveTitle"></span>
+            <div class="tools">
+              <button class="icon" id="toggleBtn" title="停用 / 启用"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <button class="icon" id="removeBtn" title="删除"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+            </div>
+          </div>
+          <span class="sync" id="sync"></span>
+        </div>
+        <div class="layers" id="layers" hidden></div>
+        <div class="stale" id="staleBar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg><span id="staleText"></span><button class="go" id="reattachBtn">重新计算</button></div>
+        <div id="groups"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-curves" aria-label="进度曲线">
+      <div class="editor">
+        <div class="axis"><span>进度</span><span>时间 →</span></div>
+        <canvas id="curveCanvas"></canvas>
+        <div class="numbers"><span id="curveNums"></span><span>单击加点 · 拖动 · 双击或右键删除</span></div>
+      </div>
+      <div class="curve-tools">
+        <button class="ghost" id="curveDel" title="删除选中的点"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>删除点</button>
+        <button class="ghost" id="curveReset" title="恢复默认曲线"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>重置</button>
+      </div>
+      <div class="curve-grid" id="curveGrid"></div>
+    </section>
+
+    <section class="page" id="page-settings" aria-label="设置">
+      <div class="group"><div class="body" id="settingsBody"></div></div>
+      <div class="group"><div class="about"><img class="about-mark" src="img/dove-mark.svg" alt="德芙 Dove"><canvas id="aboutSeal" aria-label="署名"></canvas><h3>德芙 Dove · Rust · 试用版</h3><p>把画面变成空间</p><p>Power By 小裴宝宝</p></div></div>
+    </section>
+
+    <div class="progress" id="progress" hidden><span id="progressText"></span><i><b id="progressBar"></b></i><button id="cameraCancelBtn" hidden>取消</button></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="veil" id="veil" hidden>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="10" fill="#3a2416" stroke="#e2b27b" stroke-opacity=".4"/><path d="M24 30v-4a8 8 0 0 1 16 0v4M22 30h20v12H22z" fill="none" stroke="#e2b27b" stroke-width="2"/></svg>
+      <h3 id="veilTitle"></h3><p id="veilText"></p><button class="go" id="veilBtn">重新连接</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="conn" id="conn" title="连接中"><i></i></span>
+    <canvas id="seal" aria-label="署名"></canvas>
+    <span class="ver">Rust · 试用版</span>
+  </footer>
+</div>
+</body>
+</html>

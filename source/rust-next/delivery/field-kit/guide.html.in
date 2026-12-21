@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>德芙 Dove Rust · 到机验收 @CONTENT@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f6;color:#15262f;font:16px/1.72 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{width:min(100%,810px);margin:auto;padding:38px 24px 70px}header{padding:8px 0 25px;border-bottom:2px solid #293e45}h1{font-size:clamp(28px,6vw,42px);line-height:1.2;margin:15px 0}h2{font-size:22px;line-height:1.4;margin:28px 0 10px}h3{font-size:17px;margin:20px 0 4px}p,ol,ul{margin:8px 0 14px}ol,ul{padding-left:1.45em}li{padding-left:.3em;margin-bottom:10px}.eyebrow{font-weight:700;color:#056154}code{font:normal .93em/1.58 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:#12403b}.warn,.tip{border-left:4px solid #aa4d1b;background:#fff1dd;padding:14px 16px;margin:17px 0}.tip{background:#e3f2ec;border-color:#217965}small{display:block;overflow-wrap:anywhere;color:#455c65}details{margin:24px 0;padding:14px 0;border-block:1px solid #a5b6b8}summary{font-weight:700;cursor:pointer}footer{margin-top:32px}strong{font-weight:700}section{break-inside:avoid}a{color:#0a5e53}@media(max-width:420px){main{padding:18px 14px 40px}body{font-size:15px}}@media print{body{background:white}main{padding:0}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">德芙 Dove Rust　/　@PLATFORM@</div>
+<h1>先核对版本，再看一处闪白</h1>
+<p>适用于内容号 <strong>@CONTENT@</strong>，兼容版本 @VERSION@。同一兼容版本可能对应不同内容号。请配套使用同批安装包。</p>
+<small>配套安装 ZIP 的 SHA-256<br><code>@RELEASE@</code></small>
+</header>
+<section><h2>开始前</h2>
+<p>这是独立验收工具。先按原包指引安装，再把整个验收包解压到短路径、可写的本地目录。使用安装插件时的同一账户，勿放入 CEP、云盘、项目目录或压缩包内。全程无需联网、管理员权限或修改脚本路径。</p>
+<div class="warn"><strong>不要在任何剪辑工程里运行。</strong> 先妥善保存并关闭自己的工作。此流程会切换面板参数，请记下原有选项，完成后手动恢复。没有空白测试环境时，仅做第一步。</div>
+<p>工具支持 AE 22 及以上和 CEP 11 及以上的清单范围，实际可用性以现场为准。Mac 抠图和深度需要 macOS 14 及以上。Apple 芯片和 Intel 各需一台真实机器，Rosetta 不能代替 Intel 验收。</p></section>
+<section><h2>1　双击 01-Start.@EXT@</h2>
+<p>核对本机安装的 Node、插件、模型和所有随带文件。用内置测试脉冲检查静音和卡点，再用公开咖啡照片分别跑一次抠图和深度。请等待窗口打印本次 <code>Runs</code> 文件夹名称。日期时间为 UTC，末尾随机字符区分多轮。</p>
+<p>遇到“未通过”请保留记录。没有生成 <code>01-Panel.jsx</code> 时直接跳到第 5 步。Mac 会核对两份 Node 和通用助手的执行位、签名和隔离状态。另请从原安装包单独运行 <code>Verify-Mac.command</code> 核对系统签名、执行权限与隔离状态，其原始日志仅留本机。</p></section>
+<section><h2>2　让面板证明自己是哪一版</h2>
+<ol><li>自行打开 AE，<strong>新建未保存的空白项目（8 或 16 bpc）</strong>。打开「窗口 → 扩展 → 德芙 Dove Rust」，进入设置，点「复制诊断信息」。</li>
+<li>在 AE 中使用「文件 → 脚本 → 运行脚本文件」，选择刚才那轮 <code>Runs</code> 下的 <code>01-Panel.jsx</code>，粘贴全文并点「核对」。这里只读取宿主状态，向本轮文件夹写简短回执，不保存诊断原文。</li>
+<li>成功后按弹窗提示手动将这个空白项目<strong>另存为同一轮目录中的 <code>DoveCheck.aep</code></strong>。拒绝任何覆盖提示。保留同一 AE 会话，勿打开、导入或替换其他内容。</li></ol></section>
+<section><h2>3　新建色块，再由你点一次卡片</h2>
+<ol><li>通过同一脚本菜单运行 <code>02-Before.jsx</code>。确认当前是本轮专用空项目。工具在一次可撤销操作中创建两个运动色块预合成和 4 秒主合成，尺寸 640 × 360、每秒 30 帧。AE 会在后台保存 7 帧到 <code>Before</code>。等 7 张图全部能查看，再继续。保持完整分辨率。</li>
+<li>保持主合成和时间指针在 <strong>2 秒整（第 60 帧）</strong>，不要选图层。关闭音乐卡点、震动和丝滑。选普通、全画面、手动 12 帧，参数用默认值。点一次转场「闪白」，不要点「+ 闪白」叠加。等面板完成。若状态未知，不要再点。</li>
+<li>运行 <code>03-After.jsx</code>，确认只含测试内容。工具校对合成、左右素材、模式和转场，将对应 7 帧写到 <code>After</code>。等图片全部保存完整后继续。若明确提示“未发送后置请求”，请等前置图齐全后再运行 03。脚本不保存、不关闭工程。</li></ol>
+<div class="tip">对照帧为 48、58、59、60、61、62、72。看第 60 帧是否清楚变亮，48 与 72 帧是否保持原画面，并以正常速度连续看两遍。暂时不能或不适合观看闪光时请跳过，记录未测。</div></section>
+<section><h2>4　手动复核</h2>
+<p>在取完图之后，试改变强度、恢复原值、撤销和重做。只在测试工程内另存、重新打开，确认能继续调节。可另建效果，对照普通和丝滑在动态主体上的变化。将面板选项恢复原状。任务管理器或活动监视器里确认 AE 架构，记录原版面板是否与本版共存。</p>
+<p>只做过色块测试时，请把真实主体丝滑质量标为未测。此处不使用私人片段。其他转场、运镜、真音乐、长片、内存和稳定性仍需独立项目实测。</p></section>
+<section><h2>可选　补录安装过程</h2>
+<p>只在获准的独立测试账户操作，先关闭 AE。日常剪辑账户可直接跳到第 5 步。本验收工具不代为安装、停用或回退。</p>
+<ol><li>用同批原始 ZIP 的「安装或升级」「查看状态」记录首次安装和同内容复装，保留前后内容号。已有个人安装时，首次安装留作未测。</li>
+<li>有受管的较早 Rust 版本时，在另一个独立环境升级，核实旧版仍独立、保留可回退记录。通过原包验证停用、恢复、回退和重新升级，每次先关闭 AE，逐次看状态，按需重开确认。没有早期受管版时不要人为构造。</li>
+<li>整理前请确认已恢复内容号 @CONTENT@。任何一步不明时先查状态，保留证据，不要重复执行。现场报告仅记录手动结果，安装状态、前后版本和系统提示还需按验收要求单独留存。</li></ol></section>
+<section><h2>5　双击 02-Collect.@EXT@</h2>
+<p>选对应的 UTC 轮次，按提示逐项填写。回车为未测，1 为亲自确认通过，2 为异常，3 为受阻。安装复核可直接回车跳过。归档前会再次核对安装目录。若本人检查过前后帧且均为本轮测试色块，可输入 1 附上对照图。最后输入 1 归档，每轮只归档一次。</p>
+<div class="tip">只需带回 <strong>Reports 下刚输出的整个子目录</strong>和窗口中清单的 SHA-256。报告含版本、平台、步骤、数值、人工选择及受控测试图。图片副本剔除附加信息。不要带回 Runs、AEP、缓存、工具日志、诊断全文或个人截图。工具不自动上传任何内容。</div></section>
+<section><h2>操作受阻时</h2>
+<ul><li>启动即失败，先核对原 ZIP 摘要、系统平台、是否完整解压、用户和内容号。不要移除隔离标记或降低安全设置。请单独记下内容号、平台、步骤和错误码。</li>
+<li><code>PANEL / DIAGNOSTIC / SESSION</code> 表示实际注册的面板与粘贴内容无法一致确认。若宿主不共享脚本环境，记录受阻。<code>WRONG_FILE / PROJECT / SCOPE</code> 表示项目不符合专用空项目或合成约束。</li>
+<li><code>SENT</code> 表示已向 AE 发出请求，图像完整性要到整理时才核验。<code>FORMAT</code> 表示 32 bpc 或主合成分辨率不符合本测试条件。<code>LAYERS</code> 表示模式、图层或目标不符。<code>OUTPUT / FRAME</code> 表示记录或 PNG 不完整，也可能是当前策略禁止脚本写文件。不要为测试修改策略。<code>INTERRUPTED</code> 表示已有开始记录但无结束回执。</li>
+<li><code>MISMATCH / MISSING / EXTRA / LINK</code> 表示文件不一致。<code>IMAGE_RANGE</code> 表示推理输出缺少预期变化。<code>SIGNATURE</code> 表示 Mac 端执行位、隔离标记或签名检查受阻。完整的临时签名也不能证明开发者身份或发行公证。保留失败轮次，使用 <code>02-Collect</code> 记录能确认的项。文件损坏时只记下错误码，勿传本机目录。</li>
+<li>脚本回执仅一次有效。中断后保留本轮现场，先检查状态，勿重新发送。需要重验时从 01-Start 新开一轮。旧项目是否保存、关闭、清理都由你决定。</li></ul></section>
+<footer><small>本地测试图 coffee.png 由 Rachel Michetti 拍摄，CC0 1.0，scikit-image v0.24.0 原始文件。来源 https://raw.githubusercontent.com/scikit-image/scikit-image/v0.24.0/skimage/data/coffee.png　声明 https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee　许可 https://creativecommons.org/publicdomain/zero/1.0/</small></footer>
+</main></body></html>

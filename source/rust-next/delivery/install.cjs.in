@@ -1,0 +1,613 @@
+'use strict';
+// Local per-user Dove Rust installation. Never invoke AE or change host/security preferences.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),cp=require('node:child_process'),os=require('node:os');
+const expected=__PAYLOAD__;
+const extras=__EXTRAS__;
+const launches=__ENTRIES__;
+const host='__HOST__',code='__CONTENT__',folder='DoveRust',store='DoveRust-Packages';
+const extId='com.local.dove.rust', abi='3.4.0', schema='dove-install-v1';
+const mac=host==='darwin', isWin=process.platform==='win32';
+const executable=['bin/mac/PeiBaoFlowRoto','bin/mac/node/arm64/node','bin/mac/node/x64/node'];
+const actions=['check','status','install','disable','restore','rollback'];
+const own=(o,k)=>Object.hasOwn(o,k), equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function insist(ok,why){if(!ok)throw Error(why)}
+function maybe(f){try{return fs.lstatSync(f)}catch(e){if(e.code==='ENOENT')return null;throw e}}
+function dir(f){
+  const s=maybe(f);
+  insist(s&&s.isDirectory()&&!s.isSymbolicLink(),'目录缺失、为链接或不是普通目录。\n'+f);
+  return f;
+}
+const comparePath=x=>isWin?x.toLowerCase():x.normalize('NFC');
+function chain(f){
+  insist(typeof f==='string'&&path.isAbsolute(f)&&!/[\\/]\.{1,2}(?:[\\/]|$)/.test(f),'请使用完整的本地绝对路径。');
+  if(isWin)insist(/^[A-Za-z]:[\\/]/.test(f)&&!f.slice(2).includes(':'),'请使用盘符开头的本地路径。');
+  const abs=path.resolve(f),base=path.parse(abs).root;
+  insist(abs!==base,'不能使用根目录。');
+  let cur=base;
+  for(const part of abs.slice(base.length).split(path.sep))cur=dir(path.join(cur,part));
+  insist(comparePath(fs.realpathSync.native(abs))===comparePath(abs),'路径是别名或重定向，已停止。\n'+abs);
+  return abs;
+}
+function relative(k){
+  insist(typeof k==='string'&&!!k&&k.length<650&&!/[\x00-\x1F\\:<>|?*"]/.test(k)&&
+    k.split('/').every(v=>v&&!v.endsWith('.')&&!v.endsWith(' ')&&v!=='.'&&v!=='..'&&
+      !/^(?:[Cc][Oo][Nn]|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(v)),'不安全的相对路径。\n'+k);
+  return k;
+}
+function child(parent,k){
+  const name=path.resolve(parent,...relative(k).split('/'));
+  insist(name.startsWith(parent+path.sep),'路径越界。');
+  return name;
+}
+function within(name,base){
+  const n=comparePath(name),b=comparePath(base);return n===b||n.startsWith(b+path.sep);
+}
+function under(base,k,create=false){
+  dir(base);
+  let p=base;
+  for(const part of relative(k).split('/')){
+    p=child(p,part);
+    if(!maybe(p)){if(!create)return null;fs.mkdirSync(p,{mode:0o700})}
+    dir(p);
+  }
+  return p;
+}
+function plain(file,max=320*1024*1024){
+  const s=maybe(file);
+  insist(s&&s.isFile()&&!s.isSymbolicLink()&&s.nlink===1&&s.size<=max,'文件缺失、过大、为硬链接或不是普通文件。\n'+file);
+  return s;
+}
+// Node 22 on NTFS may report dev=0 by pathname and the volume serial by handle.
+function stable(a,b,cross=false){return (a.dev===b.dev||cross&&isWin&&a.dev===0n)&&a.ino===b.ino&&a.size===b.size&&a.mtimeNs===b.mtimeNs&&a.ctimeNs===b.ctimeNs&&b.nlink===1n&&b.isFile()}
+const buf=Buffer.allocUnsafe(512*1024);
+function read(file,max=320*1024*1024,hash=false){
+  plain(file,max);
+  const a=fs.lstatSync(file,{bigint:true});
+  insist(a.isFile()&&a.size<=BigInt(max)&&a.nlink===1n,'文件或硬链接状态已变更。');
+  const fd=fs.openSync(file,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW||0));
+  try{
+    const opened=fs.fstatSync(fd,{bigint:true});
+    insist(stable(a,opened,true),'文件在打开前已变更。\n'+file);
+    let result;
+    if(hash){
+      const h=crypto.createHash('sha256');let n;
+      while((n=fs.readSync(fd,buf,0,buf.length,null)))h.update(buf.subarray(0,n));
+      result=h.digest('hex');
+    }else result=fs.readFileSync(fd);
+    insist(stable(opened,fs.fstatSync(fd,{bigint:true}))&&stable(a,fs.lstatSync(file,{bigint:true})),'文件在校验时变更。\n'+file);
+    return result;
+  }finally{fs.closeSync(fd)}
+}
+const digest=file=>read(file,undefined,true);
+const id=value=>crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
+function fnv(b){let n=0x811c9dc5;for(const byte of b)n=Math.imul(n^byte,0x1000193);return (n>>>0).toString(16).padStart(8,'0')}
+function directories(keys){
+  const set=new Set();
+  for(const key of keys){
+    let p=relative(key);
+    while(p.includes('/')){p=p.slice(0,p.lastIndexOf('/'));set.add(p)}
+  }
+  return set;
+}
+function index(root,files,options={}){
+  chain(root);
+  const keys=Object.keys(files),dirs=directories(keys),seen=new Set();
+  function walk(parent,prefix){
+    for(const name of fs.readdirSync(parent)){
+      const k=prefix+name,file=child(parent,name),s=fs.lstatSync(file);
+      insist(!s.isSymbolicLink(),'发现链接，未继续。\n'+k);
+      if(s.isDirectory()){
+        insist(dirs.has(k),'未知子目录，未继续。\n'+k);
+        walk(file,k+'/');continue;
+      }
+      if(options.pack&&mac&&k==='.DS_Store'){plain(file,1024*1024);continue}
+      insist(own(files,k)&&!seen.has(k),'存在未知文件，未继续。\n'+k);
+      insist(digest(file)===files[k],'文件校验失败。\n'+k);
+      if(mac&&options.installed&&process.platform==='darwin'&&executable.includes(k)){
+        insist((s.mode&0o111)===0o111,'执行位缺失。\n'+k);
+      }
+      seen.add(k);
+    }
+  }
+  walk(root,'');
+  if(!options.partial)for(const file of keys)insist(seen.has(file),'缺少文件。\n'+file);
+  return seen;
+}
+function verifyPackage(base){
+  base=chain(base);
+  const tableFile=child(base,'SHA256SUMS.txt'),raw=read(tableFile,4*1024*1024),values=Object.create(null);
+  for(const row of raw.toString('utf8').replace(/\n$/,'').split('\n')){
+    const m=/^([a-f0-9]{64})  ([^\r\n]+)$/.exec(row);
+    insist(m&&!own(values,m[2]),'总清单条目无效或重复。');values[relative(m[2])]=m[1];
+  }
+  const fixed={...extras};
+  for(const [k,h] of Object.entries(expected))fixed[folder+'/'+k]=h;
+  const dynamic=['Installer/setup.cjs',...launches];
+  for(const k of dynamic)insist(own(values,k),'缺少安装入口。\n'+k);
+  for(const [k,h] of Object.entries(fixed))insist(values[k]===h,'清单不匹配。\n'+k);
+  insist(Object.keys(values).length===Object.keys(fixed).length+dynamic.length,'清单里有额外文件。');
+  values['SHA256SUMS.txt']=crypto.createHash('sha256').update(raw).digest('hex');
+  index(base,values,{pack:true});
+  for(const k of launches){
+    const entry=read(child(base,k),96*1024).toString('utf8').toLowerCase();
+    insist(entry.includes(values['Installer/setup.cjs']),'启动程序与安装器不配套。\n'+k);
+    for(const item of (mac?executable.slice(1):['bin/win/node/node.exe']))insist(entry.includes(expected[item]),'启动程序与运行时不配套。');
+  }
+  return child(base,folder);
+}
+const sorted=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));
+const bins=files=>sorted(Object.fromEntries(Object.entries(files).filter(([k])=>k.startsWith('bin/'))));
+const runtime=bins(expected);
+function receipt(content,files){
+  insist(/^[0-9a-f]{8}$/.test(content)&&files&&typeof files==='object'&&!Array.isArray(files),'安装记录的内容标识无效。');
+  const keys=Object.keys(files);
+  insist(keys.length<=4000&&keys.length>Object.keys(runtime).length&&equal(bins(files),runtime),'运行文件清单与受信版本不同。');
+  const seen=new Set();
+  for(const k of keys){
+    relative(k);const canon=k.normalize('NFC').toLowerCase();
+    insist(!seen.has(canon)&&/^[a-f0-9]{64}$/.test(files[k]),'重复或无效的文件记录。');seen.add(canon);
+    if(!k.startsWith('bin/'))insist(/^(?:index\.html|camera\.html|CSXS\/manifest\.xml|(?:js|jsx|css|img|wasm|media|demos|assets)\/[A-Za-z0-9_./-]+)$/.test(k)&&
+      !/\.(?:exe|node|dll|dylib|aex|cmd|bat|sh|command|lnk|url|zip)$/i.test(k),'未授权的组件路径。\n'+k);
+  }
+  for(const name of ['CSXS/manifest.xml','jsx/bootstrap.jsx','index.html','camera.html','wasm/engine.wasm','wasm/vision.wasm','wasm/audio.wasm'])
+    insist(own(files,name),'缺少核心组件。\n'+name);
+  return {code:content,files:sorted(files)};
+}
+const shipped=receipt(code,expected),revision=id(shipped);
+function identity(root,item){
+  const text=k=>read(child(root,k),2*1024*1024).toString('utf8');
+  const xml=text('CSXS/manifest.xml');
+  insist(xml.includes('ExtensionBundleId="'+extId+'"')&&xml.includes('ExtensionBundleVersion="'+abi+'"')&&
+    xml.includes('Id="'+extId+'.panel"')&&!xml.includes('<!DOCTYPE'),'旧目录扩展标识不符。');
+  const boot=text('jsx/bootstrap.jsx'),m=/var\s+TABLE\s*=\s*'([^']*)';/.exec(boot);
+  insist(m&&fnv(Buffer.from(m[1],'ascii'))===item.code,'内容号与启动表不同。');
+  const set=new Set(['jsx/bootstrap.jsx']);
+  for(const row of m[1].split(';')){
+    const fields=row.split('='),name=fields[0];
+    insist(fields.length===2&&own(item.files,name)&&!name.startsWith('bin/')&&!set.has(name),'旧版启动表条目无法识别。');
+    insist(fnv(read(child(root,name),32*1024*1024))===fields[1],'启动表校验不符。\n'+name);
+    set.add(name);
+  }
+  insist(set.size+Object.keys(runtime).length===Object.keys(item.files).length,'旧版存在启动表之外的文件。');
+}
+function verify(root,item=shipped){index(root,item.files,{installed:true});identity(root,item)}
+
+const empty=()=>({schema,host,extId,abi,active:null,disabled:null,previous:null,versions:{}});
+function encode(state){
+  return Buffer.from(JSON.stringify({state,sha256:id(state)})+'\n','utf8');
+}
+function decode(raw){
+  let state;
+  try{state=JSON.parse(raw.toString('utf8')).state}catch(e){throw Error('管理记录格式无效，已保留全部文件。')}
+  insist(state&&state.schema===schema&&state.host===host&&state.extId===extId&&state.abi===abi&&
+    state.versions&&typeof state.versions==='object'&&!Array.isArray(state.versions),'管理记录不属于此平台或版本。');
+  insist(typeof state.active==='string'&&state.disabled===null||typeof state.disabled==='string'&&state.active===null,'管理记录状态不明确。');
+  const clean=empty();
+  const keys=Object.keys(state.versions);
+  insist(keys.length>0&&keys.length<65,'版本记录数量超出范围。');
+  for(const key of keys){
+    const row=state.versions[key];
+    insist(/^[0-9a-f]{64}$/.test(key)&&key===id(row)&&equal(row,receipt(row.code,row.files)),'已有的受管版本清单已变更。');
+    clean.versions[key]=row;
+  }
+  for(const prop of ['active','disabled','previous']){
+    insist(state[prop]===null||typeof state[prop]==='string'&&own(clean.versions,state[prop]),'版本指针不明确。');
+    clean[prop]=state[prop];
+  }
+  insist(!clean.previous||clean.previous!==(clean.active||clean.disabled),'无效的回退指针。');
+  insist(encode(clean).equals(raw),'记录正文或校验值已变更。');
+  return clean;
+}
+function checkOtherPanels(cep){
+  if(!cep)return;
+  for(const name of fs.readdirSync(dir(cep))){
+    if(name===folder)continue;
+    insist(name.toLowerCase()!==folder.toLowerCase(),'另有大小写不同的同名目录。');
+    const f=child(cep,name),s=fs.lstatSync(f);
+    insist(!s.isSymbolicLink(),'扩展目录中存在链接，无法确认是否重复加载。\n'+f);
+    if(!s.isDirectory())continue;
+    const cs=under(f,'CSXS');
+    if(!cs)continue;
+    const file=child(cs,'manifest.xml');
+    if(!maybe(file))continue;
+    const bytes=read(file,2*1024*1024);
+    const be=bytes.length>=2&&(bytes[0]===254&&bytes[1]===255||bytes[0]===0&&bytes[1]===60);
+    const body=(be?bytes.swap16():bytes).toString(bytes.includes(0)?'utf16le':'utf8');
+    insist(!/\b(?:ExtensionBundleId|Id)\s*=\s*["']com\.local\.dove\.rust(?:\.panel)?["']/i.test(body),
+      '发现另一处注册相同标识的扩展，未动任何目录。\n'+f);
+  }
+}
+function ensureLayout(p,lock=false){
+  chain(p.support);chain(p.cep);chain(p.home);chain(p.slots);
+  for(const f of fs.readdirSync(p.home)){
+    if(f==='versions')continue;
+    if(f==='index.json'){plain(p.file,24*1024*1024);continue}
+    if(f==='Pending'&&lock){dir(p.lock);continue}
+    if(f==='Pending')throw Error('另一安装任务正在运行，或上次操作中断。请先核对下列目录并保留现场。\n'+p.lock);
+    throw Error('版本管理目录里有未知项目。\n'+f);
+  }
+}
+function inspect(p,locked=false){
+  ensureLayout(p,locked);
+  const raw=maybe(p.file)?read(p.file,24*1024*1024):null;
+  const state=raw?decode(raw):empty();
+  const ids=Object.keys(state.versions).filter(k=>k!==state.active).sort();
+  insist(equal(fs.readdirSync(p.slots).sort(),ids),'已有备份缺失，或存在未登记的备份。');
+  for(const k of ids)verify(child(p.slots,k),state.versions[k]);
+  if(state.active){
+    insist(maybe(p.dest),'受管扩展已被手动移动。请核对安装目录。');
+    verify(p.dest,state.versions[state.active]);
+  }else if(maybe(p.dest)){
+    insist(!raw,'停用后出现了其他文件，已停止。');
+    // The only unrecorded installation we can adopt is this exact package.
+    verify(p.dest);state.active=revision;state.versions[revision]=shipped;
+  }
+  return {state,raw};
+}
+function transition(start,action){
+  const state=JSON.parse(JSON.stringify(start));
+  let result;
+  if(action==='status')return {state,result:'status'};
+  if(action==='disable'){
+    if(!state.active)return {state,result:'absent'};
+    state.disabled=state.active;state.active=null;result='disabled';
+  }else if(action==='restore'||action==='install'&&state.disabled===revision){
+    if(state.active)return {state,result:'already-active'};
+    insist(state.disabled,'当前没有可恢复的已停用版本。');
+    state.active=state.disabled;state.disabled=null;result='restored';
+  }else if(action==='rollback'){
+    insist(state.active&&state.previous,'当前没有可回退的受管版本。');
+    [state.previous,state.active]=[state.active,state.previous];result='rolled-back';
+  }else{
+    insist(action==='install','操作不受支持。');
+    insist(!state.disabled,'旧版本尚未恢复。先运行“恢复”，再安装新版。');
+    if(state.active===revision)return {state,result:'same'};
+    if(own(state.versions,revision)){
+      // A known release is already stored byte-for-byte. Reuse its backup.
+      result='switched';
+    }else{
+      insist(Object.keys(state.versions).length<64,'已有 64 个版本，停止增加备份。请先完整归档。');
+      state.versions[revision]=shipped;
+      result=state.active?'upgraded':'installed';
+    }
+    state.previous=state.active;state.active=revision;
+  }
+  return {state,result};
+}
+function sourceCopy(src,stage){
+  for(const k of Object.keys(expected)){
+    const parts=k.split('/'),name=parts.pop();
+    const parent=parts.length?under(stage,parts.join('/'),true):stage;
+    if(parts.length)insist(under(src,parts.join('/')),'安装源目录消失。');
+    const from=child(src,k),to=child(parent,name);
+    plain(from);fs.copyFileSync(from,to,fs.constants.COPYFILE_EXCL);
+    if(mac&&executable.includes(k))fs.chmodSync(to,0o755);
+  }
+}
+function run(file,args,timeout=15000){
+  return cp.spawnSync(file,args,{shell:false,windowsHide:true,encoding:'utf8',timeout,maxBuffer:8*1024*1024});
+}
+function preserveMac(src,stage){
+  // Preserve extended attributes, including any system quarantine attributes.
+  const copy=run('/usr/bin/ditto',['--extattr','--qtn',src,stage],150000);
+  insist(copy.status===0,'系统复制工具未完成。请保留原包并确认空间及权限。');
+  for(const key of ['',...executable]){
+    const original=key?child(src,key):src,target=key?child(stage,key):stage;
+    const list=run('/usr/bin/xattr',[original]);
+    insist(list.status===0,'无法确认源文件的扩展属性。');
+    if(list.stdout.split(/\r?\n/).includes('com.apple.quarantine')){
+      const attr=f=>run('/usr/bin/xattr',['-px','com.apple.quarantine',f]);
+      const a=attr(original),b=attr(target);
+      insist(a.status===0&&b.status===0&&a.stdout===b.stdout,'复制时隔离属性有变化，安装已停止。');
+    }
+    if(key){plain(target);fs.chmodSync(target,0o755)}
+  }
+}
+function relocate(from,to){
+  chain(path.dirname(from));chain(path.dirname(to));dir(from);
+  insist(!maybe(to),'目标位置出现其他内容，停止移动。\n'+to);
+  fs.renameSync(from,to);
+}
+function moveBack(from,to,item){
+  verify(from,item);relocate(from,to);verify(to,item);
+}
+function sameIndex(p,raw){
+  if(raw)insist(read(p.file,24*1024*1024).equals(raw),'原有管理记录在操作期间发生变化。');
+  else insist(!maybe(p.file),'管理记录在操作期间出现。');
+}
+function save(file,data){
+  const fd=fs.openSync(file,'wx',0o600);
+  try{fs.writeFileSync(fd,data);fs.fsyncSync(fd)}finally{fs.closeSync(fd)}
+  insist(read(file,24*1024*1024).equals(data),'管理记录回读失败。');
+}
+function cleanupStage(stage){
+  if(!maybe(stage))return;
+  // Refuse to erase any unexpected or modified staging content.
+  const keys=index(stage,expected,{partial:true});
+  const dirs=Array.from(directories(Object.keys(expected))).sort((a,b)=>b.length-a.length);
+  for(const k of keys){
+    const file=child(stage,k);
+    plain(file);fs.unlinkSync(file);
+  }
+  for(const k of dirs){
+    const d=child(stage,k);if(maybe(d))fs.rmdirSync(dir(d));
+  }
+  fs.rmdirSync(dir(stage));
+}
+
+function describe(result,p,state){
+  const lookup=k=>k?state.versions[k].code:null;
+  return {result,package:code,active:lookup(state.active),disabled:lookup(state.disabled),previous:lookup(state.previous),
+    dest:p.dest,storage:p.home,count:Object.keys(expected).length};
+}
+
+function byteHash(data){return data===null?null:crypto.createHash('sha256').update(data).digest('hex')}
+function records(p){
+  return {stage:child(p.lock,'New'),out:child(p.lock,'index.next'),before:child(p.lock,'index.before'),
+    ticket:child(p.lock,'operation.json'),guard:child(p.lock,'Recovering')};
+}
+function txFile(name){
+  const raw=read(name,4096);let ticket;
+  try{ticket=JSON.parse(raw.toString('utf8'))}catch(e){throw Error('中断记录格式无效，保留现场。')}
+  const {op,sha256}=ticket;
+  insist(op&&op.schema==='dove-change-1'&&op.host===host&&op.revision===revision&&
+    op.script===digest(__filename)&&Number.isSafeInteger(op.pid)&&op.pid>0&&op.pid<=4294967295&&
+    actions.includes(op.action)&&!['check','status'].includes(op.action)&&typeof op.adopt==='boolean'&&
+    (op.start===null||typeof op.start==='string'&&/^[a-f0-9]{64}$/.test(op.start))&&
+    typeof op.goal==='string'&&/^[a-f0-9]{64}$/.test(op.goal)&&sha256===id(op)&&
+    Buffer.from(JSON.stringify({op,sha256})+'\n').equals(raw),'找不到和本包一致的中断记录。请使用当时的原包并保留现场。');
+  return {op,raw};
+}
+function prepareTx(action,initial,ready){
+  const op={schema:'dove-change-1',host,revision,script:digest(__filename),action,pid:process.pid,
+   adopt:!initial.raw&&initial.state.active===revision,start:byteHash(initial.raw),goal:byteHash(ready)};
+  return Buffer.from(JSON.stringify({op,sha256:id(op)})+'\n');
+}
+function dropSmall(file,data){
+  if(!maybe(file))return;
+  insist(data&&read(file,24*1024*1024).equals(data),'暂存记录在操作中改变。');
+  fs.unlinkSync(file);
+}
+function ownerAlive(pid){
+  const result=mac?run('/bin/ps',['-axo','pid=']):run(taskList(),['/FO','CSV','/NH']);
+  insist(result.status===0,'无法确定之前的安装器是否已退出。');
+  const ids=Array.from(result.stdout.matchAll(mac?/^\s*(\d+)\s*$/gm:/^"[^"\r\n]+","(\d+)"/gm),x=>Number(x[1]));
+  insist(ids.includes(process.pid),'无法可靠读取任务标识，未尝试恢复。');
+  return ids.includes(pid);
+}
+function readTx(p,guarded=false){
+  ensureLayout(p,true);chain(p.lock);
+  const {stage,out,before,ticket,guard}=records(p);
+  insist(!maybe(guard)||guarded,'另一次恢复尚未结束，保留现场。');
+  if(guarded)dir(guard);
+  const allowed=['index.next','index.before','operation.json','New',...(guarded?['Recovering']:[])];
+  for(const name of fs.readdirSync(p.lock))insist(allowed.includes(name),'暂存目录有未知条目，保留现场。\n'+name);
+  const {op,raw:tx}=txFile(ticket);
+  const get=file=>maybe(file)?read(file,24*1024*1024):null;
+  const stored=get(p.file),snapshot=get(before),next=get(out);
+  const ok=stored!==null&&byteHash(stored)===op.goal&&next===null;
+  insist(!snapshot||op.start===byteHash(snapshot),'暂存的旧记录不一致。');
+  if(ok){
+    // The new index is already on disk. Validate all live copies and only
+    // finish removing known bookkeeping files. Never re-run the original action.
+    insist(!maybe(stage),'已提交版本仍有暂存文件，请保留现场。');
+    const finished=inspect(p,true);
+    insist(finished.raw&&finished.raw.equals(stored),'记录已改变。');
+    return {done:true,start:finished.state,op,tx,snapshot,next,stored};
+  }
+  insist(byteHash(stored)===op.start&&byteHash(snapshot)===op.start&&next&&byteHash(next)===op.goal,
+    '中断记录、现有记录与暂存版本不一致。');
+  const start=snapshot?decode(snapshot):empty();
+  if(op.adopt){
+    insist(!snapshot,'无效的登记过程。');
+    start.active=revision;start.versions[revision]=shipped;
+  }
+  const plan=transition(start,op.action);
+  insist(encode(plan.state).equals(next),'无法还原原计划。');
+  const old=start.active,target=plan.state.active;
+  const previous=old&&child(p.slots,old);
+  const from=target&&(own(start.versions,target)?child(p.slots,target):stage);
+  const moved=old&&old!==target&&!!maybe(previous);
+  const placed=target&&target!==old&&!!maybe(p.dest)&&(!old||moved);
+  const slots=Object.keys(start.versions).filter(k=>(k!==old||moved)&&(k!==target||!placed)).sort();
+  insist(equal(fs.readdirSync(p.slots).sort(),slots),'中断期间版本目录有变化。');
+  for(const k of slots)verify(child(p.slots,k),start.versions[k]);
+  if(placed)verify(p.dest,plan.state.versions[target]);
+  else if(old&&!moved)verify(p.dest,start.versions[old]);
+  else insist(!maybe(p.dest),'当前安装位置与中断记录不符。');
+  if(maybe(stage)){
+    insist(from===stage&&!placed,'暂存位置有意外内容。');
+    index(stage,expected,{partial:true});
+  }
+  return {done:false,start,plan,old,target,moved,placed,previous,from,op,tx,snapshot,next,stored};
+}
+function diagnose(p){
+  try{
+    const t=readTx(p);
+    return {...describe(t.done?'pending-confirm':'pending-revert',p,t.start),pending:p.lock,priorAction:t.op.action};
+  }catch(e){
+    return {result:'blocked',pending:p.lock,reason:e.message};
+  }
+}
+function resume(p,idle,services){
+  const {stage,out,before,ticket,guard}=records(p);
+  idle();
+  const first=readTx(p);
+  const busy=services.ownerAlive||ownerAlive;
+  insist(!busy(first.op.pid),'之前的安装任务仍在运行，或任务标识尚被占用。请稍后再查。');
+  fs.mkdirSync(guard,{mode:0o700});
+  let recovered;
+  try{
+    const t=readTx(p,true);
+    insist(t.tx.equals(first.tx)&&t.done===first.done,'中断记录在核验期间变化。');
+    checkOtherPanels(p.cep);
+    idle();sameIndex(p,t.stored);ensureLayout(p,true);checkOtherPanels(p.cep);
+    if(!t.done){
+      if(t.placed)moveBack(p.dest,t.from,t.plan.state.versions[t.target]);
+      if(t.moved)moveBack(t.previous,p.dest,t.start.versions[t.old]);
+      const checked=inspect(p,true);
+      insist(equal(checked.state,t.start),'恢复后未得到原来的版本。');
+      cleanupStage(stage);
+    }
+    sameIndex(p,t.stored);
+    dropSmall(out,t.next);dropSmall(before,t.snapshot);dropSmall(ticket,t.tx);
+    recovered=describe(t.done?'confirmed':'recovered',p,t.start);
+  }finally{fs.rmdirSync(dir(guard))}
+  fs.rmdirSync(dir(p.lock));
+  return recovered;
+}
+
+function deploy(support,base,action,idle,services={}){
+  insist(actions.includes(action),'未知操作。');
+  base=chain(base);
+  const src=verifyPackage(base);
+  identity(src,shipped);
+  if(action==='check')return {result:'checked',package:code,count:Object.keys(expected).length};
+  support=chain(support);
+  const cep=child(support,'Adobe/CEP/extensions'),home=child(support,store),dest=child(cep,folder);
+  for(const root of [cep,home])insist(!within(root,base)&&!within(base,root),'请把安装包解压到用户扩展和备份目录之外。');
+  const p={support,cep,home,dest,file:child(home,'index.json'),slots:child(home,'versions'),lock:child(home,'Pending')};
+  const ext=under(support,'Adobe/CEP/extensions');
+  checkOtherPanels(ext);
+  if(maybe(home)){
+    dir(home);
+    if(maybe(p.lock)){
+      if(action==='status')return diagnose(p);
+      if(action==='restore')return resume(p,idle,services);
+      throw Error('另一安装任务正在运行，或上次操作中断。请先查看状态。\n'+p.lock);
+    }
+  }
+  if(action==='status'||action==='disable'&&!maybe(home)&&(!ext||!maybe(dest))){
+    if(!maybe(home)){
+      const state=empty();
+      if(ext&&maybe(dest)){verify(dest);state.active=revision;state.versions[revision]=shipped}
+      return describe(state.active?'unmanaged':action==='disable'?'absent':'status',p,state);
+    }
+    const current=inspect(p);
+    return describe(!current.raw&&current.state.active?'unmanaged':'status',p,current.state);
+  }
+  insist(action==='install'||maybe(home)||ext&&maybe(dest),'尚未找到受管版本。');
+  if(!maybe(home)&&ext&&maybe(dest)){
+    verify(dest);
+    if(action==='restore'){
+      const same=empty();same.active=revision;same.versions[revision]=shipped;
+      return describe('unmanaged',p,same);
+    }
+  }
+  if(maybe(home)&&!maybe(p.slots))insist(fs.readdirSync(home).length===0,'版本目录结构不完整，已停止。');
+  idle();
+  under(support,'Adobe/CEP/extensions',true);
+  under(support,store+'/versions',true);
+  ensureLayout(p);
+  fs.mkdirSync(p.lock,{mode:0o700});
+  const {stage,out,before,ticket}=records(p);
+  let initial,plan,from,to,moved=false,placed=false,committed=false,lockOK=true,ready,tx;
+  try{
+    initial=inspect(p,true);
+    plan=transition(initial.state,action);
+    const start=initial.state,end=plan.state;
+    const old=start.active,target=end.active;
+    if(equal(start,end)&&(initial.raw||!start.active||action!=='install'))return describe(plan.result,p,end);
+    ready=encode(end);decode(ready);
+    if(initial.raw)save(before,initial.raw);
+    save(out,ready);
+    tx=prepareTx(action,initial,ready);save(ticket,tx);
+    if(target!==old){
+      if(target){
+        if(own(start.versions,target))from=child(p.slots,target);
+        else{
+          from=stage;fs.mkdirSync(stage,{mode:0o700});
+          (services.copy||(mac&&process.platform==='darwin'?preserveMac:sourceCopy))(src,stage);
+        }
+        verify(from,end.versions[target]);
+      }
+      // Recheck the selected source and current installation immediately before the switch.
+      idle();
+      ensureLayout(p,true);checkOtherPanels(cep);sameIndex(p,initial.raw);
+      if(target)verify(from,end.versions[target]);
+      if(old)verify(dest,start.versions[old]);else insist(!maybe(dest),'安装途中出现了其他目标。');
+      if(old){
+        to=child(p.slots,old);
+        relocate(dest,to);moved=true;
+      }
+      if(target){relocate(from,dest);placed=true}
+      if(target)verify(dest,end.versions[target]);
+      if(old)verify(to,start.versions[old]);
+    }
+    ensureLayout(p,true);sameIndex(p,initial.raw);
+    insist(read(out,24*1024*1024).equals(ready),'待写入的管理记录发生变化。');
+    fs.renameSync(out,p.file);committed=true;
+    insist(read(p.file,24*1024*1024).equals(ready),'管理记录提交后回读不符。');
+    return describe(plan.result,p,end);
+  }catch(error){
+    try{
+      // Uncertain post-commit state is kept in place, never overwritten.
+      insist(!committed,'管理记录已经切换，请先核实正在使用的版本。');
+      if(initial)sameIndex(p,initial.raw);
+      if(placed)moveBack(dest,from,plan.state.versions[plan.state.active]);
+      if(moved)moveBack(to,dest,initial.state.versions[initial.state.active]);
+      cleanupStage(stage);
+    }catch(recovery){
+      lockOK=false;
+      throw Error(error.message+'\n自动恢复无法确认。请勿再次安装，保留以下位置并按说明核对。\n'+
+        dest+'\n'+home+'\n'+recovery.message);
+    }
+    throw Error(error.message+'\n未提交管理记录。原有受管版本已保留。');
+  }finally{
+    if(lockOK){
+      try{
+        dir(p.lock);
+        dropSmall(out,ready);dropSmall(before,initial&&initial.raw);dropSmall(ticket,tx);
+        fs.rmdirSync(p.lock);
+      }catch(e){throw Error((committed?'版本已切换。':'操作已中止。')+'请保留现场并核查暂存目录。\n'+p.lock+'\n'+e.message)}
+    }
+  }
+}
+function idleText(output){
+  const pattern=mac?/^\s*(?:(?:Adobe )?After Effects(?:\s+\d{4})?(?:\s+\(Beta\))?|AfterFX|aerender(?:core)?)\s*$/im:
+    /^"(?:AfterFX(?:\.exe|\.com)?|aerender(?:core)?(?:\.exe)?)"/im;
+  insist(output&&output.trim(),'无法确认 AE 是否已退出。');
+  insist(!pattern.test(output),'请保存工程并完全退出 After Effects 和后台渲染，再重试。');
+}
+function taskList(){
+  const root=process.env.SystemRoot;
+  insist(typeof root==='string'&&path.isAbsolute(root),'找不到系统目录。');
+  return path.join(root,'System32','tasklist.exe');
+}
+function ensureIdle(){
+  let probe;
+  if(mac)probe=run('/bin/ps',['-axco','comm=']);
+  else probe=run(taskList(),['/FO','CSV','/NH']);
+  insist(probe.status===0,'无法确认 AE 和渲染进程状态，未继续。');
+  idleText(probe.stdout);
+}
+function main(){
+  insist(process.platform===host&&(mac?['arm64','x64']:['x64']).includes(process.arch),'请使用匹配当前系统的压缩包。');
+  const action=process.argv[2];
+  insist(process.argv.length===3&&actions.includes(action),'请使用解压目录中的操作入口。');
+  const home=mac?path.join(os.homedir(),'Library','Application Support'):process.env.APPDATA;
+  console.log('德芙 Dove Rust  '+code+'  ·  正在核对安装文件，请稍候…');
+  const r=deploy(home,path.dirname(__dirname),action,ensureIdle);
+  const text={confirmed:'已核实上次版本切换已完成。未重复原操作。',recovered:'已恢复到中断前的版本。未重复原操作。',
+    'pending-confirm':'版本切换已写入。等待核实并完成清理。','pending-revert':'上次切换尚未完成。可核实并恢复到切换前的版本。',
+    blocked:'暂时无法确认中断状态。请保留原包、安装与版本目录。',checked:'安装包完整，未改动系统。',status:'已核对安装状态。',installed:'安装成功。',upgraded:'已升级，原版保留在备份目录。',
+    switched:'已切换到当前安装包的受管版本。',same:'同版本已通过核验，无需重新复制。',disabled:'已停用并完整保留。',absent:'当前用户未启用此版本。',
+    restored:'已恢复停用前的版本。','already-active':'当前已有启用版本。','rolled-back':'已切换到上一个受管版本，可再次回退以撤销。',
+    unmanaged:'目录内容与安装包相同，尚未登记。运行安装可纳入管理。'};
+  console.log(text[r.result]);
+  if(r.pending){
+    console.log('暂存目录  '+r.pending);
+    if(r.reason)console.log(r.reason);
+    else console.log('请先确认上次安装和 AE 已退出。如确认需要处理，请手动运行本包的“恢复”。查看状态未作任何写入。');
+    process.exitCode=4;return;
+  }
+  if(r.dest){
+    console.log('使用中  '+(r.active||'无')+'   已停用  '+(r.disabled||'无')+'   可回退  '+(r.previous||'无'));
+    console.log('安装目录  '+r.dest+'\n版本目录  '+r.storage);
+    if(r.active)console.log('重新启动 AE，在“窗口 → 扩展”中打开“德芙 Dove Rust”。请先用工程副本验证。');
+  }
+}
+if(require.main===module){
+  try{main()}catch(e){console.error('\n无法完成操作。\n'+e.message);process.exitCode=1}
+}
+module.exports={deploy,verify,verifyPackage,idleText,sourceCopy,actions,host,code,revision};

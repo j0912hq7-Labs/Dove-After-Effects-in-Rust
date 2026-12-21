@@ -1,0 +1,29 @@
+[package]
+name = "dove-engine"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Time, recipe, frame, and receipt engine for the Dove panel"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+dove-shot-clock = { path = "../crates/shot-clock" }
+dove-preview-size = { path = "../crates/preview-size" }
+dove-heritage = { path = "../heritage-core" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+panic = "abort"
+strip = "symbols"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

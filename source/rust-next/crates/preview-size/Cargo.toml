@@ -1,0 +1,11 @@
+[package]
+name = "dove-preview-size"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Geometry and memory checks for Dove downsampled AE proof frames"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

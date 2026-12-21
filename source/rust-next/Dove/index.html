@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+  <title>德芙 Dove Rust</title>
+  <link rel="stylesheet" href="css/dove.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/audio-near.css">
+  <link rel="stylesheet" href="css/keyframe-actions.css">
+  <link rel="stylesheet" href="css/atelier.css">
+  <script src="js/cep-env.js" defer></script>
+  <script src="js/kernel.js" defer></script>
+  <script src="js/param-edit.js" defer></script>
+  <script src="js/curve-model.js" defer></script>
+  <script src="js/cam-math.js" defer></script>
+  <script src="js/shake-math.js" defer></script>
+  <script src="js/peak-time.js" defer></script>
+  <script src="js/shake-ball.js" defer></script>
+  <script src="js/shake-env-view.js" defer></script>
+  <script src="js/curve-view.js" defer></script>
+  <script src="js/presets.js" defer></script>
+  <script src="js/preview.js" defer></script>
+  <script src="js/heritage.js" defer></script>
+  <script src="js/overlay-50.js" defer></script>
+  <script src="js/rust-dispatch.js" defer></script>
+  <script src="js/bridge.js" defer></script>
+  <script src="js/timing-plan.js" defer></script>
+  <script src="js/generate.js" defer></script>
+  <script src="js/audio-ui.js" defer></script>
+  <script src="js/shell.js" defer></script>
+  <script src="js/memory-watch.js" defer></script>
+  <script src="js/real-proof.js" defer></script>
+  <script src="js/flash-monitor.js" defer></script>
+  <script src="js/studio-input.js" defer></script>
+  <script src="js/motion-ui.js" defer></script>
+  <script src="js/finish51.js" defer></script>
+  <script src="js/panel.js" defer></script>
+  <script src="js/keyframe-actions.js" defer></script>
+  <script src="js/keyframe-panel.js" defer></script>
+  <script src="js/studio-proof.js" defer></script>
+  <script src="js/card-previews.js" defer></script>
+  <script src="js/studio.js" defer></script>
+</head>
+<body class="dove-unified" data-module="transition">
+<div class="app" id="app">
+  <nav class="rail" aria-label="导航">
+    <button class="nav is-active" data-page="library" title="转场库"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="11" rx="3"/><path d="M10 19h8a3 3 0 0 0 3-3V9"/><path d="M17 3.5l2.5 2.5L17 8.5"/></svg><span>转场</span></button>
+    <button class="nav" data-page="camera" title="运镜库"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3M6 3h7"/></svg><span>运镜</span></button>
+    <button class="nav" data-page="adjust" title="调节"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span>调节</span></button>
+    <button class="nav" data-page="curves" title="进度曲线"><svg viewBox="0 0 24 24"><path d="M4 19C10 19 9 5 20 5"/><circle cx="4" cy="19" r="1.4"/><circle cx="20" cy="5" r="1.4"/><path d="M9 19h-2M17 5h-2" opacity=".6"/></svg><span>曲线</span></button>
+    <button class="nav" data-page="settings" title="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>设置</span></button>
+  </nav>
+
+  <main class="stage">
+    <header class="brandbar"><div class="brand-name"><img src="img/dove-script.svg" alt="Dove" width="59" height="25"><span>德芙</span></div><span class="brand-version">RUST</span></header>
+    <header class="topbar"><div class="page-heading"><h1 id="pageTitle">转场</h1><span id="moduleLabel" class="module-label" hidden></span></div><div class="chip" id="chip" hidden><i></i><span id="chipText"></span></div><div class="chip" id="moduleChip" hidden><i></i><span id="moduleChipText"></span></div></header>
+
+    <section class="page is-active" id="page-library" aria-label="转场库">
+      <div class="first-cut" id="firstCutTip"><p>指针对准发力点，点卡看片。</p><button type="button" class="tip-x" id="dismissTip" title="收起使用提示" aria-label="收起使用提示">×</button></div>
+      <div class="capture-row">
+        <div id="scopeRow"><div class="seg small" id="scopeSeg" role="radiogroup" aria-label="画面范围" aria-describedby="scopeHint"><button data-v="full" title="处理当前合成全画面">全画面</button><button data-v="layer" title="只处理所选图层及其下方的画面">选层及下方</button></div></div>
+        <div class="frames-row" id="framesRow"><button id="fMinus" title="少 2 帧" aria-label="少 2 帧">−</button><input id="frames" class="val" inputmode="numeric" aria-label="效果长度（帧）" aria-describedby="framesHint"><span class="label">帧</span><button id="fPlus" title="多 2 帧" aria-label="多 2 帧">+</button></div>
+      </div>
+      <div class="mode-row">
+        <div id="shakeRow"><label for="shakeSwitch">震动</label><button class="switch" id="shakeSwitch" role="switch" aria-checked="false" aria-label="开启震动" title="为新转场开启三轴震动"></button></div>
+        <div id="smoothRow"><label for="smoothSwitch">丝滑</label><button class="switch" id="smoothSwitch" role="switch" aria-checked="false" aria-label="丝滑模式" aria-describedby="smoothHint"></button></div>
+        <div id="beatRow"><label for="beatSwitch">音频卡点</label><button class="switch" id="beatSwitch" role="switch" aria-checked="false" aria-label="音频卡点" title="把效果峰值对准附近的可信重音" aria-describedby="beatHint"></button></div>
+      </div>
+        <div class="beat-box" id="beatBox" hidden>
+          <div class="beat-line"><span class="label">重音偏移</span><button id="bMinus" title="早一帧">−</button><input id="beatOffset" class="val" inputmode="numeric" aria-label="节拍分析参考偏移（帧）"><button id="bPlus" title="晚一帧">+</button><button class="chip-btn is-link" id="beatAuto" title="对齐到最靠近重音的帧">默认</button><span class="hint" id="beatOffsetHint"></span></div>
+          <div class="beat-line"><span class="label">音源</span><select id="audioSource" aria-label="音源"><option value="mix">合成混音</option></select><button class="chip-btn is-link" id="audioReload">刷新列表</button></div>
+          <div class="beat-line"><button class="chip-btn" id="audioAnalyze">分析当前指针附近音频</button><span class="hint">会读取或导出附近声音；点卡片时若开启音频卡点会按重音定时</span></div>
+          <canvas id="beatWave" width="600" height="56" hidden></canvas><p class="hint" id="beatSummary"></p>
+        </div>
+      <div class="follow-bar" id="followBar" hidden><span id="followText"></span><button class="chip-btn is-link" id="followFix">立即刷新</button></div>
+      <div class="card-search">
+        <div class="search-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="m12.5 12.5 5 5"/></svg><input id="cardSearch" type="text" role="searchbox" enterkeyhint="search" autocomplete="off" placeholder="搜索转场、叠加或 Roto" aria-label="搜索效果卡"><button type="button" class="tip-x" id="clearSearch" title="清除搜索" aria-label="清除搜索" hidden>×</button><span id="searchCount" aria-live="polite"></span></div>
+        <button id="moreLibrary" type="button" aria-label="查看选项说明和管理转场" title="选项说明、检查、刷新与清理" aria-expanded="false" aria-controls="libraryTools"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h4m4 0h6M3 14h8m4 0h2"/><circle cx="9" cy="6" r="2.3"/><circle cx="13" cy="14" r="2.3"/></svg>管理</button>
+      </div>
+      <div id="libraryTools" hidden>
+        <div class="tool-notes"><span class="hint" id="scopeHint"></span><span class="hint" id="framesHint"></span><span class="hint" id="smoothHint"></span><span class="hint" id="beatHint"></span></div>
+        <div class="follow-row" id="followRow"><span class="note">改过颜色等数值后，请在渲染前刷新转场。</span><button id="checkAllBtn" class="chip-btn" title="检查图层结构和开关的变化">检查全部</button><button id="refreshAllBtn" class="chip-btn" title="按现在的画面重新渲染所有转场">全部刷新</button><button id="cleanBtn" class="chip-btn" title="清理不再使用的转场画面与残留素材">清理</button></div>
+      </div>
+      <div id="searchHint" class="module-hint" hidden><span id="searchReason"></span> <button id="showClassic" class="chip-btn is-link" hidden>显示经典叠加</button></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="page" id="page-adjust" aria-label="调节">
+      <div class="empty" id="adjustEmpty">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="10" fill="#3a2416" stroke="#e2b27b" stroke-opacity=".4"/><path d="M20 39c4-8 8-12 13-12 3 0 5 2 5 4.5 0 3.5-3.5 6.5-8 6.5-2.8 0-4.6-1.3-4.6-3.2" fill="none" stroke="#e2b27b" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <p>在 AE 选中一个德芙图层，<br>或去转场库添加。</p>
+        <button class="go" data-goto="library">去转场库</button>
+      </div>
+      <div id="adjustBody" hidden>
+          <div class="adjust-meta">
+          <div class="cut-cue" id="cutCue" aria-live="polite" hidden></div>
+          <div class="layers" id="layers" hidden></div>
+          <div class="stale" id="staleBar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg><span id="staleText"></span><button class="go" id="reattachBtn">重新衔接</button></div>
+          </div>
+        <div class="screen">
+          <canvas id="live"></canvas>
+          <img id="peakFrame" alt="AE 合成实帧" tabindex="0" role="button" aria-expanded="false" title="双击或按回车放大，按 Esc 返回" hidden>
+          <button type="button" id="viewPeak" aria-pressed="false">示意 · 看实帧</button>
+          <div class="proof-seek" id="proofNav" role="group" aria-label="逐帧看效果，不移动时间线指针" hidden>
+            <button id="proofPrev" type="button" title="上一帧" aria-label="上一帧"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+            <button id="proofHome" type="button" title="回到效果峰值" aria-label="回到效果峰值" aria-live="polite">峰值</button>
+            <button id="proofNext" type="button" title="下一帧" aria-label="下一帧"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.5 4.5 4.5L6 12.5"/></svg></button>
+          </div>
+          <div class="bar"><span class="title" id="liveTitle"></span>
+            <div class="tools">
+              <button class="icon" id="refreshBtn" title="刷新：修改原图层或效果后，按现在的画面重新渲染这一段" aria-label="刷新" hidden><svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8M20 4v4h-4"/></svg></button>
+              <button class="icon" id="adaptBtn" title="按两个镜头重新适配"><svg viewBox="0 0 24 24"><path d="M5 19L15.5 8.5"/><path d="M14 5l1-2 1 2 2 1-2 1-1 2-1-2-2-1zM19 11l.6-1.2.6 1.2 1.2.6-1.2.6-.6 1.2-.6-1.2-1.2-.6zM8 4l.6-1.2.6 1.2 1.2.6-1.2.6L8.6 6.4 8 5.2 6.8 4.6z"/></svg></button>
+              <button class="icon" id="toggleBtn" title="停用 / 启用"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <button class="icon" id="removeBtn" title="删除这个转场"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+            </div>
+          </div>
+          <span class="sync" id="sync"></span>
+        </div>
+        <div class="track" id="track"><div class="rail-line"></div><div class="span" id="trackSpan"></div><div class="handle" id="trackL"></div><div class="handle" id="trackR"></div><div class="cut" id="trackCut"></div></div>
+        <div class="track-legend"><span id="legendPre"></span><span id="legendTotal"></span><span id="legendPost"></span></div>
+        <div id="groups"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-curves" aria-label="进度曲线">
+      <div class="editor">
+        <div class="axis"><span>进度</span><span>时间 →</span></div>
+        <canvas id="curveCanvas"></canvas>
+        <div class="numbers"><span id="curveNums"></span><span>单击加点 · 拖动 · 双击或右键删除</span></div>
+      </div>
+      <div class="curve-tools">
+        <button class="ghost" id="remapBtn" title="选中开了时间重映射的图层，按它的关键帧生成曲线"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>读取时间重映射</button>
+        <button class="ghost" id="curveDel" title="删除选中的点"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>删除点</button>
+        <button class="ghost" id="curveReset" title="恢复默认曲线"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>重置</button>
+      </div>
+      <div class="curve-grid" id="curveGrid"></div>
+    </section>
+
+    <section class="page" id="page-settings" aria-label="设置">
+      <div class="group"><h2>AE 连接</h2><div class="body"><button class="chip-btn" id="reconnectBtn">重新连接 / 检查连接</button><p id="scriptSetting" class="note" hidden></p><p class="note">连接异常或结果未知时，可检查连接并查询原操作。正在执行的任务需等待完成或安全取消。</p></div></div>
+      <div class="group"><div class="body" id="settingsBody"></div></div>
+      <div class="group"><h2>转场画面</h2><div class="body"><p class="note">普通模式下，单镜头闪白沿用合成的实时画面，只取一张参考图。双镜头优先使用两边连续的素材。适合镜内变速的片段会在副本上变速。若只能用一侧定格，调节页会标明。</p><p class="note">全画面处理整个合成。选「所选图层及下方」时，上方图层保持在效果之上。选中两段镜头时，请把指针放在它们的交界附近。</p><p class="note">改了镜头、颜色或下层效果后，点「刷新」重新取画面。检查全部能发现图层结构与开关变化，单纯的数值变化请手动刷新。Roto 使用「重新计算」。</p><p class="note">丝滑模式用整段窗口分析主体、距离、深度和运动。分析失败时保留旧效果。更换效果类型或输入可能需要重新取画面。</p><p class="note">Dove Control 的 M 是强度包络。比例联动时，主强度与 AE 峰值键共用同一个值。可在调节页同步、定位、转为自定义曲线或恢复联动。</p></div></div>
+      <div class="group"><div class="about"><img class="about-mark" src="img/dove-mark.svg" alt="德芙 Dove"><h3>德芙 Dove · Rust · 试用版</h3><p>选中画面，跟着节奏剪</p><p>Power By 小裴宝宝</p><canvas id="aboutSeal" aria-label="原作者署名"></canvas></div></div>
+    </section>
+
+    <section class="module-host" id="moduleHost" aria-label="德芙模块" hidden></section>
+
+    <div class="quickbar" id="quickbar" hidden>
+      <div class="qname" id="qName"></div>
+      <div class="stepper"><button id="qMinus" title="缩短">−</button><output id="qFrames"></output><button id="qPlus" title="加长">+</button></div>
+      <button class="go" data-goto="adjust">调节</button>
+    </div>
+    <!-- over every page (a failure on 调节 or far down the library was out of sight), until it is closed or the next step starts -->
+    <div class="error-bar" id="errorBar" role="alert" hidden><span id="errorText"></span><small id="errorCode"></small><button class="chip-btn" id="errorAction" hidden></button><button class="chip-btn is-link" id="errorCopy" title="复制错误信息">复制</button><button class="chip-btn is-link" id="errorClose" title="关闭" aria-label="关闭">×</button></div>
+    <div class="progress" id="progress" hidden><span id="progressText"></span><button class="chip-btn" id="progressCancel" hidden>取消</button><i><b id="progressBar"></b></i></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="veil" id="veil" hidden>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="14" width="44" height="36" rx="10" fill="#3a2416" stroke="#e2b27b" stroke-opacity=".4"/><path d="M24 30v-4a8 8 0 0 1 16 0v4M22 30h20v12H22z" fill="none" stroke="#e2b27b" stroke-width="2.2" stroke-linejoin="round"/></svg>
+      <h3 id="veilTitle"></h3><p id="veilText"></p><button class="go" id="veilBtn">重新连接</button>
+      <p id="veilConfirmHint" hidden>旧会话的回执已丢失。请先检查 AE 合成；点击后会再次核验任务状态，仅确认可安全继续时清除旧记录，不重做旧操作。</p><button class="chip-btn" id="veilConfirm" hidden>已检查工程，继续使用</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span class="conn" id="conn" title="连接中"><i></i></span>
+    <canvas id="seal" aria-label="署名"></canvas>
+    <span class="ver">Rust · 试用版</span>
+  </footer>
+</div>
+</body>
+</html>

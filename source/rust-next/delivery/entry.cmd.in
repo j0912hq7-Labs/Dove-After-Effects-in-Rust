@@ -1,0 +1,28 @@
+@echo off
+setlocal DisableDelayedExpansion
+chcp 65001 >nul
+title Dove Rust - __CONTENT__
+set "NODE_OPTIONS="
+set "NODE_PATH="
+set "NODE_EXTRA_CA_CERTS="
+set "NODE_DEBUG="
+set "NODE_COMPILE_CACHE="
+set "DOVE_ROOT=%~dp0"
+if not exist "%~dp0DoveRust\bin\win\node\node.exe" goto missing
+if not exist "%~dp0Installer\setup.cjs" goto missing
+"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command "$ErrorActionPreference='Stop';function Get-DoveRustDigest([string]$rel){$f=$env:DOVE_ROOT;$dir=[IO.Directory]::GetParent([IO.Path]::Combine($f,'File'));while($dir){if(($dir.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0){throw 'link'};$dir=$dir.Parent};foreach($part in $rel.Split('\')){$f=[IO.Path]::Combine($f,$part);if(([IO.File]::GetAttributes($f) -band [IO.FileAttributes]::ReparsePoint) -ne 0){throw 'link'}};$h=[Security.Cryptography.SHA256]::Create();$s=[IO.File]::OpenRead($f);try{return [BitConverter]::ToString($h.ComputeHash($s)).Replace('-','')}finally{$s.Dispose();$h.Dispose()}};if((Get-DoveRustDigest 'DoveRust\bin\win\node\node.exe') -ne '__WIN__'){exit 21};if((Get-DoveRustDigest 'Installer\setup.cjs') -ne '__SETUP__'){exit 22};exit 0"
+if errorlevel 1 goto bad
+if not errorlevel 0 goto bad
+"%~dp0DoveRust\bin\win\node\node.exe" "%~dp0Installer\setup.cjs" __ACTION__
+set "result=%errorlevel%"
+goto finish
+:missing
+echo 请将整个压缩包解压到本地短路径，再从解压目录运行。
+set "result=2"
+goto finish
+:bad
+echo 无法核对安装组件。请检查系统策略和压缩包来源，重新解压后再试。
+set "result=3"
+:finish
+if not defined DOVE_RUST_QUIET pause
+endlocal & exit /b %result%

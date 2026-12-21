@@ -1,0 +1,50 @@
+(function(){
+    var out='#OUT#',name='#MENU#',file=new File(out+'/fixture.aep'),p,c,i,j,k,l,effects,fx,cmd,fd;
+    function note(s){
+        var f=new File(out+'/startup.txt'); f.encoding='UTF-8';
+        if(f.open('a')){f.writeln(String(s));f.close();}
+    }
+    function line(s){return String(s).replace(/[\r\n\t]/g,' ');}
+    function inventory(label){
+        var dest=new File(out+'/'+label+'.tsv'),i,e;
+        if(dest.exists||!dest.open('w'))throw Error('effect inventory');
+        dest.encoding='UTF-8';
+        for(i=0;i<app.effects.length;i++){e=app.effects[i];dest.writeln([line(e.matchName),line(e.displayName),line(e.version)].join('\t'));}
+        dest.close();
+    }
+    try{
+        app.exitAfterLaunchAndEval=false;
+        note('start '+app.version+' '+app.isoLanguage);
+        if(!app.project||app.project.file||app.project.numItems||app.project.dirty){note('stopped nonblank project');return;}
+        if(!file.exists||file.length!==38719639)throw Error('bad fixture');
+        inventory('effects-before');
+        note('menus '+app.findMenuCommandId('德芙 Dove 5.1')+' '+app.findMenuCommandId('德芙 Dove Next · 开发验证')+' '+app.findMenuCommandId(name));
+        app.beginSuppressDialogs();
+        try{p=app.open(file);}finally{app.endSuppressDialogs(false);}
+        if(!p||!p.file||p.file.fsName!==file.fsName)throw Error('project mismatch');
+        note('initial '+(p.activeItem?p.activeItem.id:'none')+' '+(p.activeItem?p.activeItem.time:0));
+        c=p.itemByID(2);
+        if(!c||c.numLayers!==47||c.width!==2160||c.height!==3840||Math.round(c.duration/c.frameDuration)!==1016)throw Error('composition mismatch');
+        fd=c.frameDuration;
+        note('comp '+[c.id,c.numLayers,c.width,c.height,c.frameRate,fd,c.displayStartFrame,c.dropFrame,c.duration,p.bitsPerChannel,p.numItems].join(' '));
+        inventory('effects-after');
+        for (i=1;i<=p.numItems;i++){
+            var it=p.item(i);
+            if(it instanceof FootageItem && it.footageMissing)note('missing '+it.id+' '+line(it.name));
+            if(!(it instanceof CompItem))continue;
+            for(j=1;j<=it.numLayers;j++){
+                l=it.layer(j);effects=l.property('ADBE Effect Parade');
+                if(!effects)continue;
+                for(k=1;k<=effects.numProperties;k++){
+                    fx=effects.property(k);
+                    if(/Mocha Pro|Deep Glow|missing/i.test(fx.matchName+' '+fx.name))note('effect '+[it.id,j,l.id,fx.matchName,fx.name,fx.enabled].join(' '));
+                }
+            }
+        }
+        c.openInViewer();for(i=1;i<=c.numLayers;i++)c.layer(i).selected=false;c.time=61*fd;
+        note('fixture active '+c.id+' '+c.numLayers+' '+p.numItems);
+        cmd=app.findMenuCommandId(name);
+        if(cmd>0){app.executeCommand(cmd);note('command returned '+cmd);}
+        note('launcher finished');
+    }catch(err){note('failure '+err+' line '+err.line);}
+})();

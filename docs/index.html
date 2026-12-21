@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0e">
+  <meta name="color-scheme" content="dark">
+  <title>极致丝滑的AE插件-Dove德芙 · Rust 重构 AE 转场与 3D 运镜</title>
+  <meta name="description" content="用 Rust 与 WebAssembly 从零重构 Adobe After Effects 2022–2027 转场与 3D 摄像机运镜插件。121 款 AE 2027 实机逐帧效果、C² 连续速度曲线、零帧偏差音频锁拍、Windows DirectML 与 macOS Core ML 双平台推理。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="极致丝滑的AE插件-Dove德芙">
+  <meta property="og:title" content="极致丝滑的AE插件-Dove德芙 · Rust 重构 AE 转场与 3D 运镜">
+  <meta property="og:description" content="指针停在哪一帧，力就落在哪一帧。光打下来，车还在跑。121 款 AE 2027 实机逐帧效果 · 6 Rust Crates → 4 WASM · 98.6× 写键提速 · 1,003 项回归测试通过。">
+  <meta property="og:url" content="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/">
+  <meta property="og:image" content="social.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="极致丝滑的AE插件-Dove德芙 · Rust 重构 AE 转场与 3D 运镜">
+  <meta name="twitter:description" content="用 Rust 与 WebAssembly 重构 AE 2022–2027 转场与 3D 运镜：121 款实机采样效果、C² 速度曲线、零帧偏差音频锁拍。">
+  <meta name="twitter:image" content="social.png">
+  <link rel="icon" href="dove-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="effects-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#stage">跳至主内容</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand-cluster">
+        <a class="brand-link" href="#stage" aria-label="Dove 德芙 回到顶部">
+          <img class="brand-mark" src="dove-mark.svg" alt="Dove 德芙徽标" width="28" height="28">
+          <span class="brand-name">Dove 德芙</span>
+        </a>
+        <span class="build-badge" title="冻结构建内容号 5f5c1dd8 · 内部兼容版本 v3.4.0">Rust · 5f5c1dd8</span>
+      </div>
+
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#stage" aria-current="true">逐帧体验</a>
+        <a href="#compare">同帧实测</a>
+        <a href="#effects">121 效果墙</a>
+        <a href="#labs">交互实验室</a>
+        <a href="#architecture">Rust 架构</a>
+        <a href="#download">双端下载</a>
+        <a href="#contact">联系作者</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="nav-external" href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn btn-gold btn-sm" href="#download">免费下载 ↓</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 屏 1 · 首屏交互式逐帧转场舞台 (#stage) -->
+    <section id="stage" class="section section-dark hero-section" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">RUST + WEBASSEMBLY · AFTER EFFECTS 2022–2027</p>
+          <h1 id="hero-heading">极致丝滑的 AE 插件<br><em>Dove 德芙</em></h1>
+          <p class="hero-manifesto">指针停在哪一帧，力就落在哪一帧。光打下来，车还在跑。手一松，预览、时间线和成片是同一幅画。</p>
+          <p class="hero-lead">由 6 个 Rust Crate 编译为 4 枚确定性 WebAssembly 内核，统一接管时间重映射采样、C² 连续速度包络、音频重拍检出与双平台原生 AI 抠像推理；After Effects 宿主仅保留 20 个严格 ES3 薄桥与单步原生撤销。</p>
+
+          <div class="hero-cta-row">
+            <a class="btn btn-gold btn-lg" href="#download">下载双平台发行版 ↓</a>
+            <a class="btn btn-ghost btn-lg" href="#effects">探索 121 款实机效果 ↘</a>
+          </div>
+
+          <dl class="hero-stats" aria-label="核心实测工程指标">
+            <div class="stat-cell">
+              <dt>实拍效果</dt>
+              <dd>121</dd>
+              <span>104 转场 + 17 运镜</span>
+            </div>
+            <div class="stat-cell">
+              <dt>Rust Crates → WASM</dt>
+              <dd>6 → 4</dd>
+              <span>确定性双端同核</span>
+            </div>
+            <div class="stat-cell">
+              <dt>写键提速</dt>
+              <dd>98.6×</dd>
+              <span>217 ms → 2.2 ms</span>
+            </div>
+            <div class="stat-cell">
+              <dt>项回归测试</dt>
+              <dd>1,003</dd>
+              <span>含 27 份 ES3 全绿</span>
+            </div>
+          </dl>
+        </div>
+
+        <div id="hero-stage" class="atelier-viewport" tabindex="0" aria-label="AE 2027 逐帧实机转场交互舞台（支持左右方向键步进、空格或按钮长按对比原片）">
+          <div class="viewport-brandbar">
+            <div class="viewport-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="viewport-host">AE 2027 · 27.0x78 · 32-bit Float</span>
+            </div>
+            <div id="hero-preset-tabs" class="segmented-tabs hero-preset-tabs" role="tablist" aria-label="旗舰实机效果预设">
+              <button type="button" class="is-active" data-preset="bright" aria-selected="true">亮部先行</button>
+              <button type="button" data-preset="flash" aria-selected="false">闪白</button>
+              <button type="button" data-preset="rgb" aria-selected="false">色彩分离</button>
+              <button type="button" data-preset="timeslice" aria-selected="false">时间切片</button>
+              <button type="button" data-preset="impact" aria-selected="false">冲击推镜</button>
+            </div>
+          </div>
+
+          <div class="viewport-canvas-wrap">
+            <img id="hero-img" src="media/hero/hero-bright-06.webp" alt="Dove 德芙 AE 2027 实机转场帧" width="1280" height="720" fetchpriority="high">
+            <div id="hero-frame-readout" class="frame-readout" aria-live="polite">00:00:02:06 · F06 / 12 · 峰值 100%</div>
+          </div>
+
+          <div class="viewport-timeline">
+            <div class="transport-row">
+              <button type="button" id="hero-play-btn" class="ctrl-btn ctrl-play" aria-label="自动循环播放或暂停">▶ 播放</button>
+              <button type="button" id="hero-prev-btn" class="ctrl-btn ctrl-icon" aria-label="上一帧" title="上一帧 (←)">◀</button>
+              <div class="scrubber-track-box">
+                <input id="hero-scrubber" type="range" min="0" max="11" value="5" step="1" aria-label="逐帧时间轴">
+                <div class="scrubber-ticks" aria-hidden="true">
+                  <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span class="is-peak">◆06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+                </div>
+              </div>
+              <button type="button" id="hero-next-btn" class="ctrl-btn ctrl-icon" aria-label="下一帧" title="下一帧 (→)">▶</button>
+              <button type="button" id="hero-hold-raw-btn" class="ctrl-btn ctrl-raw" aria-label="按住对比同帧原片">按住看原片</button>
+            </div>
+            <div id="hero-params-strip" class="params-strip">主强度 100% · 明暗阈值 20 / 80 · 迎光 20 · 余光 0 · 光带宽 25 · 原时间线连续运动零定格</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 屏 2 · 同帧原片 vs 德芙 A/B 擦除对比 & Atelier 真机界面画廊 (#compare) -->
+    <section id="compare" class="section section-cocoa compare-section" aria-labelledby="compare-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">PIXEL-ACCURATE A/B WIPE &amp; ATELIER DOCK</p>
+          <h2 id="compare-heading">同帧原片对照，与停靠在 AE 里的 Atelier 面板</h2>
+          <p class="section-lead">主强度归零逐像素回到同源原片（35 卡 × 10 帧共 350 张 4K 校验零残差）；首档 1% 采用 <code>m×r</code> 与 <code>r²</code> 曲线消除突跳；满档发力时画面无静态盖图、无倒放双车顶重影。</p>
+        </div>
+
+        <!-- 上半区：同帧 A/B 擦除对比器 -->
+        <div class="ab-panel">
+          <div class="ab-header">
+            <div id="ab-intensity-tabs" class="segmented-tabs" role="tablist" aria-label="同帧主强度档位切换">
+              <button type="button" data-level="zero" aria-selected="false">0% 归零原片</button>
+              <button type="button" data-level="mid" aria-selected="false">25% 克制微调</button>
+              <button type="button" class="is-active" data-level="peak" aria-selected="true">100% 峰值发力</button>
+            </div>
+            <p id="ab-note" class="ab-note" aria-live="polite">光打下来车还在跑，边缘干净无双影 · 左右拖动暖金分割柄查验同帧像素</p>
+          </div>
+
+          <!-- --pos: 0%..100%, #ab-after-clip (Dove 德芙) 裁剪显示左侧 [0..var(--pos)]，#ab-before-img (原片 RAW) 显示右侧 [var(--pos)..100%] -->
+          <div id="ab-comparator" class="ab-comparator" style="--pos: 52%;">
+            <img id="ab-before-img" class="ab-img ab-before-img" src="media/hero/ab-zero.webp" alt="原片同帧" width="1280" height="720" loading="lazy">
+            <div id="ab-after-clip" class="ab-after-clip">
+              <img id="ab-after-img" class="ab-img ab-after-img" src="media/hero/ab-peak.webp" alt="Dove 德芙效果同帧" width="1280" height="720" loading="lazy">
+            </div>
+            <span class="ab-tag ab-tag-left">Dove 德芙</span>
+            <span class="ab-tag ab-tag-right">原片 RAW</span>
+            <div id="ab-handle" class="ab-handle" aria-hidden="true"></div>
+            <input id="ab-slider" class="ab-slider" type="range" min="0" max="100" value="52" aria-label="原片与德芙效果对比分割线">
+          </div>
+        </div>
+
+        <!-- 下半区：AE 2027 停靠面板多视图展台 -->
+        <div class="ui-showcase-panel">
+          <div class="ui-sidebar">
+            <div class="ui-sidebar-head">
+              <span class="eyebrow-mini">CEP 11/12 · 330px–1100px 自适应停靠</span>
+              <h3>DoveRust 真机界面与宿主实拍</h3>
+              <p>石墨黑巧分层与克制暖金高光：只有当前帧、活动工具与画面本身携带色彩。</p>
+            </div>
+            <div id="ui-tabs" class="ui-tabs" role="tablist" aria-label="Atelier 面板与 AE 2027 实拍视图切换">
+              <button type="button" class="is-active" data-ui="library" aria-selected="true">转场库</button>
+              <button type="button" data-ui="camera" aria-selected="false">3D 运镜库</button>
+              <button type="button" data-ui="adjust" aria-selected="false">精细调节与三轴球</button>
+              <button type="button" data-ui="curves" aria-selected="false">28 曲线联动</button>
+              <button type="button" data-ui="settings" aria-selected="false">内存诊断</button>
+              <button type="button" data-ui="narrow" aria-selected="false">330px 窄停靠</button>
+              <button type="button" data-ui="gradwipe" aria-selected="false">AE 2027 渐变擦除实拍</button>
+              <button type="button" data-ui="roto" aria-selected="false">AE 2027 主体抠像实拍</button>
+            </div>
+          </div>
+
+          <div class="ui-stage-card">
+            <div class="ui-stage-frame">
+              <img id="ui-showcase-img" src="media/ui/ui-library.png" alt="DoveRust Atelier 面板实拍" loading="lazy">
+              <button type="button" id="ui-zoom-btn" class="ui-zoom-btn" aria-label="全屏放大查看当前界面截图">⤢ 放大检视</button>
+            </div>
+            <div class="ui-stage-footer">
+              <p id="ui-showcase-caption" class="ui-caption">转场库主界面：顶栏实时显示当前合成、作用范围、帧号与普通/丝滑模式，支持分类筛选与即时拼音/ID 检索。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 屏 3 · 121 款实机效果全量互动矩阵 (#effects) -->
+    <section id="effects" class="section section-dark effects-section" aria-labelledby="effects-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">121 LIVE EFFECTS · 1,452 AE 2027 SAMPLED FRAMES</p>
+          <h2 id="effects-heading">121 款实机效果全量互动矩阵</h2>
+          <p class="section-lead">104 款转场 / 光效 / Roto / 故障 + 17 款 3D 摄像机运镜 = 121 款，每张均来自 AE 2027 实机 12 帧采样（共 1,452 帧）。悬停卡片即刻播放 12 帧实机序列，点击展开完整 12 帧胶片接触表与参数。</p>
+        </div>
+
+        <div class="effects-toolbar">
+          <div id="effects-filter-tabs" class="filter-pills" role="tablist" aria-label="效果分类筛选">
+            <button type="button" class="is-active" data-filter="featured" aria-selected="true">精选 24 款</button>
+            <button type="button" data-filter="all" aria-selected="false">全部 121 款</button>
+            <button type="button" data-filter="blend" aria-selected="false">内容衔接</button>
+            <button type="button" data-filter="light" aria-selected="false">电影光效与叠加</button>
+            <button type="button" data-filter="texture" aria-selected="false">流体光学与变形</button>
+            <button type="button" data-filter="roto" aria-selected="false">AI 主体 Roto</button>
+            <button type="button" data-filter="glitch" aria-selected="false">故障与时间切片</button>
+            <button type="button" data-filter="camera" aria-selected="false">3D 摄像机运镜</button>
+          </div>
+
+          <div class="effects-search-bar">
+            <label class="search-box" for="effects-search">
+              <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="8.5" cy="8.5" r="5.75" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M13 13l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+              <input id="effects-search" type="search" placeholder="搜索中文名或 ID（如：亮部先行、闪白、希区柯克、时间切片）" autocomplete="off">
+            </label>
+            <div id="effects-count" class="effects-count" aria-live="polite">显示 24 / 121 款 · 全部来自 AE 2027 实拍</div>
+          </div>
+        </div>
+
+        <div id="effects-grid" class="effects-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 屏 4 · 三大硬核微缩交互实验室 (#labs) -->
+    <section id="labs" class="section section-cocoa labs-section" aria-labelledby="labs-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">INTERACTIVE MATHEMATICAL WORKBENCHES</p>
+          <h2 id="labs-heading">三大硬核微缩交互实验室</h2>
+          <p class="section-lead">拒绝黑盒魔术参数。你可以在下方三个实时 Canvas 实验台中直接拖拽曲线控制点、旋转三维摄像机姿态球、逐帧微调音频锁拍偏移，检验 Rust 内核的底层数学行为。</p>
+        </div>
+
+        <div class="labs-grid">
+          <!-- 实验室 1：C² 连续速度曲线实验室 -->
+          <article class="lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-index">LAB 01 · C² SPEED CURVES</span>
+                <h3>C² 连续速度曲线实验室</h3>
+              </div>
+              <span class="lab-chip">133.3 ms 中位窗</span>
+            </div>
+            <p class="lab-desc">源自 14 支汽车/MV 参考视频、8,894 帧、157 个切点逐帧速度拟合（中位发力窗口 <code>133.3 ms</code>）。拖拽曲线中间控制点，实时观察进度 <code>P(t)</code> 与速度导数包络 <code>v(t)=dP/dt</code>。</p>
+            <div id="lab-curve-tabs" class="segmented-tabs lab-tabs" role="tablist" aria-label="速度曲线预设">
+              <button type="button" class="is-active" data-curve="silk" aria-selected="true">丝滑</button>
+              <button type="button" data-curve="gentle" aria-selected="false">柔和</button>
+              <button type="button" data-curve="snap" aria-selected="false">果断</button>
+              <button type="button" data-curve="easeIn" aria-selected="false">渐入</button>
+              <button type="button" data-curve="easeOut" aria-selected="false">渐出</button>
+              <button type="button" data-curve="overshoot" aria-selected="false">超调回弹</button>
+            </div>
+            <div class="lab-canvas-frame">
+              <canvas id="lab-curve-canvas" width="520" height="280" aria-label="C² 连续速度曲线与导数交互画布"></canvas>
+            </div>
+            <div id="lab-curve-readout" class="lab-readout">曲线：丝滑 · 中位窗口 133.3 ms · 拖拽控制点实时重算导数峰</div>
+          </article>
+
+          <!-- 实验室 2：3D 摄像机三轴震动方向球 -->
+          <article class="lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-index">LAB 02 · Rᵀ INVERSE KINEMATICS</span>
+                <h3>3D 摄像机三轴震动方向球</h3>
+              </div>
+              <span class="lab-chip">子帧防露边</span>
+            </div>
+            <p class="lab-desc">鼠标拖动旋转 3D 轨迹球，实时演示 <code>R = Rz·Ry·Rx</code> 与 <code>Rᵀ</code> 摄像机逆运动学解算、子帧 Motion Tile 镜像防露边倍率及单调 Hermite 衰减包络。</p>
+            <div id="lab-shake-preset-tabs" class="segmented-tabs lab-tabs" role="tablist" aria-label="三维震动预设">
+              <button type="button" class="is-active" data-shake="impact" aria-selected="true">撞击推近</button>
+              <button type="button" data-shake="orbit" aria-selected="false">偏航公转</button>
+              <button type="button" data-shake="roll" aria-selected="false">微滚呼吸</button>
+            </div>
+            <div class="lab-canvas-frame lab-shake-stack">
+              <canvas id="lab-shake-canvas" width="320" height="280" aria-label="可拖拽旋转 3D 摄像机三轴方向球"></canvas>
+              <canvas id="lab-shake-env-canvas" width="320" height="86" aria-label="单调 Hermite 震动衰减包络线"></canvas>
+            </div>
+            <div id="lab-shake-readout" class="lab-readout">姿态：Rᵀ 逆运动学已对齐 · 子帧防露边补偿 108%</div>
+          </article>
+
+          <!-- 实验室 3：零帧偏差音频重拍锁拍尺 -->
+          <article class="lab-card">
+            <div class="lab-card-head">
+              <div>
+                <span class="lab-index">LAB 03 · ZERO-DRIFT BEAT LOCK</span>
+                <h3>零帧偏差音频重拍锁拍尺</h3>
+              </div>
+              <span class="lab-chip">F410 / F417 解耦</span>
+            </div>
+            <p class="lab-desc">同一时间尺独立绘制指针、画面剪口 <code>F410</code> 与音频重拍检出 <code>F417</code>：冲突时保留两者绝不强跳回剪口，原剪口与素材不动；静音音轨严格零虚构拍点。</p>
+            <div id="lab-beat-offset" class="segmented-tabs lab-tabs" role="group" aria-label="音频发力峰逐帧偏移">
+              <button type="button" data-opt-id="minus1">-1 帧</button>
+              <button type="button" class="is-active" data-opt-id="zero" aria-pressed="true">0 帧</button>
+              <button type="button" data-opt-id="plus1">+1 帧</button>
+              <button type="button" data-opt-id="mute">静音对照</button>
+            </div>
+            <div class="lab-canvas-frame">
+              <canvas id="lab-beat-canvas" width="520" height="240" aria-label="音频能量包络与零帧偏差重拍标尺"></canvas>
+            </div>
+            <div id="lab-beat-readout" class="lab-readout">画面剪口 F410 · 音频重拍 F417 · 偏移 0 帧 → 目标视觉峰 F417（零帧偏差）</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 屏 5 · Rust 重构五层架构、行业借鉴超越与实测性能基准 (#architecture) -->
+    <section id="architecture" class="section section-dark arch-section" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FIVE-LAYER RUST ARCHITECTURE &amp; VERIFIED BENCHMARKS</p>
+          <h2 id="arch-heading">Rust 重构五层架构、行业借鉴超越与实测基准</h2>
+          <p class="section-lead">从时间网格、曲线求值、SIMD 引导图到双平台 AI 守护进程全部沉入 Rust 确定性层；私有管道常驻通信绕开 CEP 同步阻塞与 5 秒轮询，把 AE 宿主还原为干净的原生图层与关键帧引擎。</p>
+        </div>
+
+        <div class="arch-blueprint">
+          <img src="architecture.svg" alt="Dove 德芙五层 Rust + WASM + 原生 AI + AE ES3 架构图" width="1200" height="490" loading="lazy">
+        </div>
+
+        <div class="subsection-title">
+          <h3>借鉴谁，用 Rust 超越了什么</h3>
+          <p>坦诚致敬行业标杆插件的交互与光学经验，同时直面并根除困扰 AE 剪辑师多年的底层工程顽疾。</p>
+        </div>
+
+        <div class="lineage-grid">
+          <article class="lineage-card">
+            <div class="lineage-meta">
+              <span class="tag-borrow">借鉴 · JerryFlow 剪辑直觉</span>
+              <span class="tag-surpass">Rust 确定性内核</span>
+            </div>
+            <h4>消灭「2 帧静态图盖视频」定格卡屏与零心跳打断</h4>
+            <p>延续播放头即时落卡的快剪直觉，但彻底废除靠静态截图遮盖交界造成的定格假象，以及在倒放与时间重映射素材上叠出的「双车顶重影」（先按每侧有效剪裁域求源时刻，再采样原层重映射）。取消 5 秒后台心跳轮询，绝不打断 AE RAM 预览；单操作人独占锁配合工程世代号与实例 UID 杜绝跨层误写。</p>
+          </article>
+
+          <article class="lineage-card">
+            <div class="lineage-meta">
+              <span class="tag-borrow">借鉴 · Sapphire / BCC 光学精度</span>
+              <span class="tag-surpass">32-bit Float HDR</span>
+            </div>
+            <h4>全链路浮点原色保护（&lt; 2.4e-7）与双 LIGHTEN 空间色散</h4>
+            <p>吸收电影级辉光阈值与光学漏光层次，解决满强度模板截断线性超白（<code>[3.0, 2.48, 1.84]</code>）及半透明边缘二次预乘发黑问题。归零与浮点往返最大 RGB 误差 <code>&lt; 2.4e-7</code>；色彩分离采用双 <code>LIGHTEN</code> 兄弟层实现真实几何空间偏移，而非扁平通道染色。</p>
+          </article>
+
+          <article class="lineage-card">
+            <div class="lineage-meta">
+              <span class="tag-borrow">借鉴 · Flow 贝塞尔曲线手感</span>
+              <span class="tag-surpass">m×r / r² 首档 1% 渐变</span>
+            </div>
+            <h4>8,894 帧大片拟合曲线与 101 档无死档微调数学</h4>
+            <p>在直观曲线控速基础上，用 14 支实拍汽车与 MV 样片（8,894 帧、157 切点）提炼 C² 连续速度预设；以 <code>m×r</code> 变速偏移插值与 <code>r²</code> 开窗几何重构低档响应，将画中画 1% 首档平均色差从 <code>9.91 → 0.45</code>、时间切片从 <code>48.56 → 1.01</code>，同时完整保护用户手写关键帧与表达式。</p>
+          </article>
+
+          <article class="lineage-card">
+            <div class="lineage-meta">
+              <span class="tag-borrow">借鉴 · gl-transitions 程序化置换</span>
+              <span class="tag-surpass">SIMD 贴图 + 双端原生 AI</span>
+            </div>
+            <h4>7 通道 SIMD 实时引导图与 96 MiB 帧指纹复用推理</h4>
+            <p>将程序化置换升级为 Rust SIMD 7 通道渐变引导贴图（<code>7.36–13.50 ms</code> 生成），Voronoi 碎裂遍历 <code>99,999</code> 种子零空多边形；融合 Windows <code>DirectML</code> 与 macOS <code>Apple Vision + Core ML</code>（IS-Net + Depth Anything V2），按源帧 SHA 复用重复帧推理并保留完整时域滤波位置。</p>
+          </article>
+        </div>
+
+        <div class="bench-box">
+          <div class="bench-head">
+            <div>
+              <h3>实测性能与质量门禁台账</h3>
+              <p>同机、同分辨率、同帧窗实测数据，逐项注明测量口径，绝不把局部缓存提速包装为整机虚标倍数。</p>
+            </div>
+            <span class="bench-host-tag">实测宿主：Windows AE 2027 (27.0x78) · CEP 12</span>
+          </div>
+
+          <div class="bench-table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">测试路径 / 核心指标</th>
+                  <th scope="col">重构前基线</th>
+                  <th scope="col">DoveRust 实测</th>
+                  <th scope="col">提升 / 结果</th>
+                  <th scope="col">严格测量口径说明</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>关键帧批量写键</strong></td>
+                  <td class="num">217 ms</td>
+                  <td class="num">2.2 ms</td>
+                  <td class="num gold-text">98.6×</td>
+                  <td>Rust 预生成定长数值计划经 ES3 单事务批量写入，对比逐属性跨桥往返中位耗时</td>
+                </tr>
+                <tr>
+                  <td><strong>12 帧序列分析缓存复用</strong></td>
+                  <td class="num">14.30 s</td>
+                  <td class="num">0.328 s</td>
+                  <td class="num gold-text">43.6×</td>
+                  <td>有序源帧 SHA 与时间窗指纹命中复用，跳过重复模型推理并保留时域滤波位置</td>
+                </tr>
+                <tr>
+                  <td><strong>热态点击到面板实例绑定</strong></td>
+                  <td class="num">2,550.5 ms</td>
+                  <td class="num">196 ms</td>
+                  <td class="num gold-text">13.0×</td>
+                  <td>随包 Node 常驻子进程私有管道执行 WASM（首次 rAF 进度反馈中位 5.8–8.7 ms，不含 4K 落盘）</td>
+                </tr>
+                <tr>
+                  <td><strong>7 通道 Rust SIMD 渐变贴图</strong></td>
+                  <td class="num">静态读盘 / 缩图</td>
+                  <td class="num">7.36–13.50 ms</td>
+                  <td class="num gold-text">实时生成</td>
+                  <td><code>vision.wasm</code> / 原生内核实时合成 7 类高精擦除引导贴图，支持竖屏与横屏 4K</td>
+                </tr>
+                <tr>
+                  <td><strong>单帧时钟与网格边界核验</strong></td>
+                  <td class="num">误拒 3,515 组</td>
+                  <td class="num">30,000 / 30,000</td>
+                  <td class="num gold-text">零误判</td>
+                  <td><code>frame_grid.rs</code> 覆盖 23.976–60 fps 八种帧率与 108000 起点，源时间误差 &lt; 3.01e-12 s</td>
+                </tr>
+                <tr>
+                  <td><strong>自动化回归与 ES3 静态门禁</strong></td>
+                  <td class="num">686 项离线</td>
+                  <td class="num">1,003 项 + 27 ES3</td>
+                  <td class="num gold-text">100% 通过</td>
+                  <td>含 35 卡 4K 归零 350/350 逐像素全等、恢复 35/35 全等及双目标 <code>clippy -D warnings</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 屏 6 · 双平台正式发行版下载与 SHA-256 核验 (#download) -->
+    <section id="download" class="section section-cocoa download-section" aria-labelledby="download-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">RELEASE v3.4.0-5f5c1dd8 · SELF-CONTAINED PACKAGES</p>
+          <h2 id="download-heading">双平台正式发行版下载与 SHA-256 核验</h2>
+          <p class="section-lead">所有运行时、WASM 内核与本地 AI 抠像/深度模型均已内置于离线安装包中，安装与剪辑全程无需联网下载模型权重，支持与旧版隔离并存及一键回退。</p>
+        </div>
+
+        <div class="download-grid">
+          <!-- Card 1: Windows x64 -->
+          <article class="dl-card dl-card-featured">
+            <div class="dl-card-top">
+              <span class="dl-os-badge">WINDOWS 10 / 11 · X64</span>
+              <span class="dl-status-pill is-verified">AE 2027 实机已验</span>
+            </div>
+            <h3>Windows x64 完整包</h3>
+            <p class="dl-filename"><code>Dove-Windows-x64.zip</code></p>
+            <p class="dl-size"><span class="num">411,219,946 B</span>（约 392 MB）</p>
+            <ul class="dl-features">
+              <li>内置独立 Node 运行时与 4 枚 Rust WASM 内核</li>
+              <li>内置 ONNX Runtime DirectML GPU 推理 + CPU 自动回退</li>
+              <li>内置 IS-Net 主体分割与 Depth Anything V2 深度模型</li>
+              <li>含一键 <code>安装或升级.cmd</code> / <code>校验文件.cmd</code> / <code>回退.cmd</code></li>
+            </ul>
+            <a class="btn btn-gold btn-block" href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/Dove-Windows-x64.zip">下载 Windows x64 完整包 ↓</a>
+          </article>
+
+          <!-- Card 2: macOS Universal -->
+          <article class="dl-card">
+            <div class="dl-card-top">
+              <span class="dl-os-badge">MACOS · ARM64 &amp; INTEL X64</span>
+              <span class="dl-status-pill">54 项离线审计通过</span>
+            </div>
+            <h3>macOS 双架构完整包</h3>
+            <p class="dl-filename"><code>Dove-macOS.zip</code></p>
+            <p class="dl-size"><span class="num">212,455,045 B</span>（约 203 MB）</p>
+            <ul class="dl-features">
+              <li>原生支持 Apple 芯片（<code>arm64</code>）与 Intel（<code>x64</code>）双架构</li>
+              <li>内置 <code>PeiBaoFlowRoto</code> Apple Vision &amp; Core ML 原生守护进程</li>
+              <li>基础效果支持 AE 2022–2027；AI Roto 与深度分层需 <strong>macOS 14+</strong></li>
+              <li>预置 <code>0755</code> 权限 <code>.command</code> 安装、校验与无损回退套件</li>
+            </ul>
+            <a class="btn btn-outline-gold btn-block" href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/Dove-macOS.zip">下载 macOS 双架构包 ↓</a>
+          </article>
+
+          <!-- Card 3: Source & Verification Suite -->
+          <article class="dl-card">
+            <div class="dl-card-top">
+              <span class="dl-os-badge">RUST SOURCE &amp; QA SUITE</span>
+              <span class="dl-status-pill is-verified">1,081 文件冻结</span>
+            </div>
+            <h3>Rust 源码与离线验收套件</h3>
+            <p class="dl-filename"><code>DoveRust-5f5c1dd8-.zip</code></p>
+            <p class="dl-size"><span class="num">97,335,939 B</span>（约 93 MB）</p>
+            <ul class="dl-features">
+              <li>完整收录 1,081 份 Rust Crates、ES3 JSX、CEP 面板源码与测试</li>
+              <li>含冻结指纹清单 <code>proof/source-sha256.json</code> 逐字节可核对</li>
+              <li>含离线重编与语法门禁脚本 <code>qa/rebuild.py</code> / <code>qa/es3.cjs</code></li>
+              <li>配套独立校验器 <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/verify.py"><code>verify.py</code></a> 与 <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/SHA256SUMS.txt"><code>SHA256SUMS.txt</code></a></li>
+            </ul>
+            <a class="btn btn-ghost btn-block" href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/DoveRust-5f5c1dd8-.zip">下载源码与验收套件 ↓</a>
+          </article>
+        </div>
+
+        <!-- 双端 3 步无损安装指引 -->
+        <div class="install-steps" aria-label="双端三步安装流程">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <div>
+              <h4>解压并核验哈希</h4>
+              <p>将对应平台 ZIP 解压至本地任意目录，运行包内 <code>校验文件.cmd</code>（Windows）或 <code>校验文件.command</code>（macOS）按包内哈希清单（Windows 302 项 / macOS 270 项）逐文件确认零损坏，全程只读、不改系统。</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <div>
+              <h4>一键隔离安装（可随时回退）</h4>
+              <p>退出 After Effects，双击 <code>安装或升级.cmd</code> / <code>安装或升级.command</code> 部署至 CEP 扩展目录，与旧版命名空间隔离并存；运行 <code>回退</code> 脚本即可还原上一版。菜单中看不到面板时，按 <code>INSTALL.md</code> 开启 CEP <code>PlayerDebugMode</code>。</p>
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <div>
+              <h4>停靠面板，对准切点点卡</h4>
+              <p>打开 AE <code>窗口 → 扩展 → 德芙 Dove Rust</code>，在首选项勾选「允许脚本写入文件和访问网络」，将时间线指针停在发力帧即可点卡生成。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 折叠 SHA-256 哈希与 verify.py 校验命令块 -->
+        <div class="verify-drawer-wrap">
+          <details class="sha-details" open>
+            <summary>展开核验 SHA-256 官方哈希清单与 <code>python verify.py</code> 零依赖校验命令</summary>
+            <div class="sha-body">
+              <div class="sha-list">
+                <div class="sha-row">
+                  <div class="sha-file">
+                    <strong>Dove-Windows-x64.zip</strong>
+                    <span class="num">411,219,946 B</span>
+                  </div>
+                  <code class="sha-hash">14f44bf912f884cef7a9d50831c4284b6fe4977c53da9e0a5f76e3648d8adced</code>
+                  <button type="button" class="copy-btn" data-copy="14f44bf912f884cef7a9d50831c4284b6fe4977c53da9e0a5f76e3648d8adced">复制哈希</button>
+                </div>
+
+                <div class="sha-row">
+                  <div class="sha-file">
+                    <strong>Dove-macOS.zip</strong>
+                    <span class="num">212,455,045 B</span>
+                  </div>
+                  <code class="sha-hash">22131a7e1d30c72515732a2ce7bbc42369bc582b0fefd31aa56250a0123ca92f</code>
+                  <button type="button" class="copy-btn" data-copy="22131a7e1d30c72515732a2ce7bbc42369bc582b0fefd31aa56250a0123ca92f">复制哈希</button>
+                </div>
+
+                <div class="sha-row">
+                  <div class="sha-file">
+                    <strong>DoveRust-5f5c1dd8-.zip</strong>
+                    <span class="num">97,335,939 B</span>
+                  </div>
+                  <code class="sha-hash">01b600f23695bf0b2b0427c38062d6d7a94f8b6d3b1c8a4d6a8144763fa605dc</code>
+                  <button type="button" class="copy-btn" data-copy="01b600f23695bf0b2b0427c38062d6d7a94f8b6d3b1c8a4d6a8144763fa605dc">复制哈希</button>
+                </div>
+              </div>
+
+              <div class="code-panel">
+                <div class="code-panel-bar">
+                  <span>双端零依赖离线包内外完整性与 macOS 0755 权限位校验（Python 3.8+）</span>
+                  <button type="button" class="copy-btn" data-copy="python verify.py">复制命令</button>
+                </div>
+                <pre><code># 将 verify.py 与已下载的发行版 ZIP 置于同一目录运行：
+python verify.py</code></pre>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 屏 7 · 离线构建复现、诚实边界与作者微信二维码直连 (#contact) -->
+    <section id="contact" class="section section-dark contact-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">REPRODUCIBLE BUILD · HONEST SCOPE · DIRECT CONTACT</p>
+          <h2 id="contact-heading">离线构建复现、诚实平台边界与联系作者</h2>
+          <p class="section-lead">每一份发布的 WASM 内核与宿主时钟脚本均可从冻结源码逐字节重编核对；实机测过什么、哪项仍待物理设备补验，全部如实列明。</p>
+        </div>
+
+        <div class="repro-grid">
+          <article class="repro-card">
+            <div class="repro-head">
+              <h3>从源码离线构建与回归复现</h3>
+              <button type="button" class="copy-btn" data-copy="python -B qa/check-rust.py&#10;python -B qa/rebuild.py&#10;node --expose-internals qa/es3.cjs">复制全部命令</button>
+            </div>
+            <p class="repro-intro">解压源码包（或进入仓库 <code>source/rust-next</code> 目录），按序执行以下三条离线门禁即可完整复现 <code>5f5c1dd8</code> 构建：</p>
+            <div class="code-panel">
+              <pre><code>python -B qa/check-rust.py
+python -B qa/rebuild.py
+node --expose-internals qa/es3.cjs</code></pre>
+            </div>
+            <ul class="repro-notes">
+              <li><code>qa/check-rust.py</code>：校验参数注册表 SHA-256、运行 6 个 Rust Crate 测试与双目标 <code>clippy -D warnings</code>；</li>
+              <li><code>qa/rebuild.py</code>：独立重编 4 枚 WASM 内核与宿主时钟脚本，验证与随包嵌入产物逐字节一致；</li>
+              <li><code>qa/es3.cjs</code>：严格审计全部 27 份 ExtendScript 脚本，拦截保留字冲突与左结合三元表达式隐患。</li>
+            </ul>
+          </article>
+
+          <article class="honesty-card">
+            <h3>诚实平台验收状态条</h3>
+            <p class="repro-intro">坚持把离线模拟与物理宿主实测严格区分，不拿跨平台模拟冒充真机签收：</p>
+
+            <div class="platform-status-list">
+              <div class="status-item is-live">
+                <div class="status-item-head">
+                  <span class="status-dot-ok" aria-hidden="true"></span>
+                  <strong>Windows x64 · AE 2027 物理实机验收完成</strong>
+                </div>
+                <p>已在 Windows 10/11 + Adobe After Effects 2027（<code>27.0x78</code>，CEP 12 / CEF 99）完成 59 项隔离安装、升级、并存、回退、停用与恢复实测；完成 DirectML 抠像/深度独立推理、121 卡 × 12 帧实机采样、35 卡 4K 归零 350/350 逐像素核对及《过弯》《夜行》千帧工程回归。</p>
+              </div>
+
+              <div class="status-item is-pending">
+                <div class="status-item-head">
+                  <span class="status-dot-amber" aria-hidden="true"></span>
+                  <strong>macOS（arm64 &amp; x64）· 54 项离线审计通过，物理 Mac 待补签收</strong>
+                </div>
+                <p>双架构安装包已完成 54 项离线文件哈希、目录拓扑、模拟安装回退，以及 <code>.command</code>、<code>PeiBaoFlowRoto</code> 与双架构 <code>node</code> 二进制的 <code>0755</code> 权限位核验；物理 Mac 宿主加载、系统公证签名通行与 macOS 14+ Core ML 实机推理待真机补验签收。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="author-card">
+          <div class="author-info">
+            <p class="eyebrow">COMMUNITY &amp; MAINTAINER · @j0912hq7-Labs</p>
+            <h3>直接联系作者 · 剪辑反馈与技术交流</h3>
+            <blockquote class="author-quote">
+              「做德芙的初衷非常纯粹：把镜头切点对准鼓点，点一次卡，光准准落在那一帧，车还在跑；往回拉到 0，干干净净回到原片。为了守住这份手感，我用 Rust 把时间、曲线、图像和宿主回执全部重做了一遍。无论你是剪辑师遇到了边缘镜头反例、有物理 Mac 愿意协助实机签收，还是系统工程师想交流 Rust + AE 架构，都欢迎在 GitHub 提单或直接扫码加我微信。」
+            </blockquote>
+            <div class="author-links">
+              <a class="btn btn-gold" href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/issues/new?template=zh.yml" target="_blank" rel="noopener">提交中文问题反馈 (Issues) ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/pulls" target="_blank" rel="noopener">Pull Requests ↗</a>
+              <a class="btn btn-ghost" href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust" target="_blank" rel="noopener">@j0912hq7-Labs 仓库主页 ↗</a>
+            </div>
+          </div>
+
+          <div class="author-qr-wrap">
+            <a class="qr-card" href="media/wechat.jpg">
+              <img src="media/wechat.jpg" alt="作者微信二维码" width="204" height="204" loading="lazy">
+              <span>微信扫一扫，添加作者好友</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="dove-mark.svg" alt="" width="22" height="22">
+        <span>极致丝滑的AE插件-Dove德芙 · Build <code>v3.4.0-5f5c1dd8</code></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust" target="_blank" rel="noopener">GitHub 源码仓库</a>
+        <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/tag/v3.4.0-5f5c1dd8" target="_blank" rel="noopener">Releases 发行版</a>
+        <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/blob/main/NOTICE.md" target="_blank" rel="noopener">第三方开源许可 (NOTICE)</a>
+        <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/issues/new?template=zh.yml" target="_blank" rel="noopener">问题反馈</a>
+      </div>
+      <p class="footer-legal">Adobe 与 After Effects 为 Adobe Inc. 在美国及其他国家/地区的注册商标。Dove 德芙为独立第三方插件工程项目。</p>
+    </div>
+  </footer>
+
+  <!-- 原生模态框 1：界面高清大图灯箱 (#lightbox-dialog) -->
+  <dialog id="lightbox-dialog" class="modal-dialog lightbox-dialog" aria-label="界面高清大图预览">
+    <div class="modal-surface lightbox-surface">
+      <div class="modal-topbar">
+        <span class="modal-kicker">DOVERUST ATELIER · 高清真机视图</span>
+        <button type="button" id="lightbox-close" class="modal-close" aria-label="关闭大图预览">✕</button>
+      </div>
+      <div class="lightbox-body">
+        <button type="button" id="lightbox-prev" class="lightbox-nav" aria-label="上一张截图">‹</button>
+        <div class="lightbox-img-wrap">
+          <img id="lightbox-img" src="media/ui/ui-library.png" alt="DoveRust 界面高清截图">
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav" aria-label="下一张截图">›</button>
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <!-- 原生模态框 2：效果 12 帧胶片接触表详情 (#effect-detail-dialog) -->
+  <dialog id="effect-detail-dialog" class="modal-dialog detail-dialog" aria-label="效果 12 帧实机接触表与参数详情">
+    <div class="modal-surface detail-surface">
+      <div class="modal-topbar detail-topbar">
+        <div class="detail-heading-group">
+          <h3 id="detail-title">效果详情</h3>
+          <div id="detail-meta" class="detail-meta"></div>
+        </div>
+        <button type="button" id="detail-close" class="modal-close" aria-label="关闭效果详情">✕</button>
+      </div>
+
+      <div class="detail-body">
+        <p id="detail-desc" class="detail-desc"></p>
+
+        <div class="detail-block">
+          <h4 class="detail-label">核心可调参数配方</h4>
+          <div id="detail-params" class="detail-params"></div>
+        </div>
+
+        <div class="detail-block">
+          <h4 class="detail-label">AE 2027 实机 12 帧连续采样胶片接触表（F01 – F12）</h4>
+          <div id="detail-filmstrip" class="detail-filmstrip"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

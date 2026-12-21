@@ -1,0 +1,23 @@
+[package]
+name = "dove-vision"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Subject, motion, inverse depth, tile sampling and bounded inference cache for Dove"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+codegen-units = 1
+lto = "thin"
+panic = "abort"
+strip = "symbols"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

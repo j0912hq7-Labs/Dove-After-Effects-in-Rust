@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+unset NODE_OPTIONS NODE_PATH NODE_EXTRA_CA_CERTS NODE_DEBUG NODE_COMPILE_CACHE
+fail() { printf '%s\n' "$1" >&2; exit 1; }
+[ ! -L "$0" ] || fail '请从原始解压目录运行，不要从链接启动。'
+logical=$(CDPATH= cd -L "$(dirname "$0")" && pwd -L) || exit 1
+base=$(CDPATH= cd -P "$(dirname "$0")" && pwd -P) || exit 1
+[ "$logical" = "$base" ] || fail '请从本地普通目录启动。'
+case "$(/usr/bin/uname -m)" in
+  arm64) arch=arm64; h=__ARM__ ;;
+  x86_64) arch=x64; h=__X64__ ;;
+  *) fail '需要 Apple 芯片或 Intel 64 位处理器。' ;;
+esac
+node="$base/DoveRust/bin/mac/node/$arch/node"
+script="$base/Installer/setup.cjs"
+verify() {
+  [ -f "$1" ] && [ ! -L "$1" ] || fail '安装文件缺失或为链接，请用访达重新完整解压。'
+  here=$(dirname "$1")
+  [ "$(CDPATH= cd -P "$here" && pwd -P)" = "$here" ] || fail '请勿从链接目录运行安装文件。'
+  actual=$(/usr/bin/shasum -a 256 < "$1") || fail '无法读取校验值。'
+  [ "${actual%% *}" = "$2" ] || fail '安装组件与原包不一致，请检查来源。'
+}
+verify "$script" __SETUP__
+verify "$node" "$h"
+[ -x "$node" ] || fail '缺少执行权限，请使用访达的归档实用工具重新解压，不要关闭系统防护。'
+rc=0
+"$node" "$script" __ACTION__ || rc=$?
+if [ -t 0 ]; then printf '\n按回车关闭…'; IFS= read -r answer || true; fi
+exit "$rc"

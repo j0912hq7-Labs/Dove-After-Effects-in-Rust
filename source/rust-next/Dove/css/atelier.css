@@ -1,0 +1,569 @@
+/* 德芙 Atelier. Only the wordmark, active tool, playhead and the movie carry colour.
+   This sheet comes after the functional dock styles in both renderers. */
+.studio {
+  --ink:#f1f0ee; --soft:#cfced1; --dim:#a6a6ad; --back:#17171a; --panel:#222225;
+  --well:#121214; --hair:#353538; --lift:#454548; --key:#e8bc82;
+  --gold-1:#f2d3a4; --gold-3:#b88b58; --cocoa-3:#282729; --cocoa-4:#353437; --cocoa-5:#434145;
+  --line:#ffffff0e; --line-2:#ffffff1a; --unit:6px;
+  --control-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --num-font:"SF Mono",ui-monospace,"Cascadia Mono","Consolas","Microsoft YaHei UI",monospace;
+  --pad:12px; --gap:8px; --foot:22px; --tool-h:34px;
+  font-family:var(--control-font); font-size:12px;
+  background-color:var(--back); font-kerning:normal; -webkit-font-smoothing:antialiased;
+}
+.studio button,.studio select {font-family:var(--control-font);letter-spacing:.005em}
+.studio :focus-visible {outline-color:var(--key)}
+.studio ::selection {background:#735538;color:#fff}
+.studio .page {padding-right:calc(var(--pad) - 4px);padding-bottom:12px;scrollbar-gutter:stable}
+.studio .page::-webkit-scrollbar {width:4px}
+.studio .page::-webkit-scrollbar-thumb {background:#555459}
+.studio .page::-webkit-scrollbar-thumb:hover {background:#78767b}
+.studio .dove-icon {
+  display:block; width:14px;height:14px;stroke:currentColor;stroke-width:1.55;
+  fill:none;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;flex:none;
+}
+.studio.dove-unified .app {grid-template-rows:minmax(0,1fr) 40px var(--foot)}
+/* The lettering uses the same curves as the embossed chocolate. */
+.studio .brandbar {
+  padding:0 var(--pad);height:42px;gap:10px;
+  background:linear-gradient(109deg,#332722 0,#252121 102px,#202023 242px,#212124);
+  border-bottom:1px solid #ffffff0d;
+}
+.studio .brand-name {
+  display:flex;flex:none;align-items:center;gap:9px;white-space:nowrap;
+  font-size:14px;font-weight:600;letter-spacing:.13em;color:#f4dfc4;
+}
+.studio .brandbar .brand-name img {display:block;width:58px;height:25px;border-radius:0}
+.studio .brand-version {font-size:9px;letter-spacing:.09em;border:0;border-left:1px solid #ffffff2a;
+  color:#b7afb0;line-height:13px;padding:0 0 0 9px;border-radius:0;font-weight:500}
+.studio-context {gap:12px;font-size:11.5px;align-items:center}
+.studio .studio-source {font-size:11.5px;color:#dddce0}
+.studio .studio-scope,.studio .studio-mode {font-weight:500;color:#bbb9bf}
+.studio .studio-mode {padding:0 0 0 10px;line-height:14px}
+.studio .studio-mode.is-on {color:var(--gold-1)}
+.studio .studio-frame {
+  display:inline-flex;gap:5px;align-items:center;
+  font-size:11.5px;font-weight:600;color:var(--gold-1);letter-spacing:.015em;
+}
+.studio-frame::before {
+  content:"";width:8px;height:13px;background:var(--key);
+  clip-path:polygon(0 0,100% 0,100% 27%,58% 50%,58% 100%,42% 100%,42% 50%,0 27%);
+}
+.studio.dove-unified .topbar {height:36px;gap:10px;padding:0 var(--pad)}
+.studio.dove-unified .topbar h1 {font-size:13.5px;letter-spacing:.04em;font-weight:600;color:var(--ink)}
+.studio .topbar .chip {font-size:11px;color:var(--dim);line-height:19px}
+.studio .studio-short-chip {padding-left:10px;border-left:1px solid #424145;line-height:14px}
+.studio .studio-intent {font-weight:500;color:var(--soft);letter-spacing:.01em;display:inline-flex;align-items:center;gap:5px}
+.studio .studio-intent.is-shift {color:var(--gold-1)}
+.studio .studio-intent::before {content:"";width:7px;height:6px;border:1px solid currentColor;border-radius:2px;
+  box-shadow:-2px 2px var(--back),-3px 3px 0 -.5px currentColor;opacity:.8;transform:translateY(-1px)}
+.studio .studio-instance:not(:disabled) {background:#2d2c30;border-color:#424145;color:var(--ink);border-radius:5px}
+.studio .studio-instance:hover:not(:disabled) {background:#403832;color:var(--gold-1)}
+.studio .studio-quick-glow {border-color:#5e4c3a;background:#362d26;border-radius:5px}
+.studio .first-cut {background:linear-gradient(100deg,#322b24,#252426 68%);border:1px solid #ffffff09;
+  padding:0 1px 0 9px;border-radius:6px;min-height:26px;margin-bottom:var(--gap)}
+.studio .first-cut p {display:flex;align-items:center;gap:7px;color:#e5d9ca;letter-spacing:.015em}
+.studio .first-cut svg {color:var(--key)}
+.studio .tip-x {font-size:16px;color:var(--dim)}
+.studio .tip-x:hover {color:var(--ink);background:#ffffff0d}
+/* Capture scope, duration and three independent switches. */
+.studio .studio-setup {margin-bottom:var(--gap);align-items:center}
+.studio .capture-row {align-items:center}
+.studio #scopeSeg,.studio .seg {
+  border-radius:7px;padding:2px;gap:1px;background:#101012;
+  border-color:#313134;box-shadow:inset 0 1px 2px #0003;
+}
+.studio .seg button,.studio #scopeSeg button {color:#bab9c0;letter-spacing:.005em}
+.studio .seg button:hover,.studio #scopeSeg button:hover {background:#2a2a2e;color:#f1f0ed}
+.studio .seg button.is-active,.studio .seg button[aria-checked=true],.studio #scopeSeg button.is-active {
+  background:linear-gradient(#4b4a4e,#403f43);color:#fff;
+  box-shadow:0 1px 3px #0004,inset 0 1px #ffffff0e;font-weight:550;
+}
+.studio #framesRow,.studio .mode-row {background:#232326;border:1px solid #343437;border-radius:7px;box-shadow:inset 0 1px #ffffff04}
+.studio #framesRow {gap:1px}
+.studio #framesRow .val {background:#161618;color:var(--ink);font-weight:550}
+.studio #framesRow .label {color:var(--dim);font-size:10.5px}
+.studio .mode-row {gap:0}
+.studio .mode-row>div {min-height:15px;gap:7px}
+.studio .mode-row>div+div {border-color:#3c3b3f}
+.studio .mode-row label {font-weight:500;white-space:nowrap}
+.studio .switch,.studio .mode-row .switch {cursor:pointer;border-radius:18px;background:#535359;box-shadow:inset 0 1px 1px #0003}
+.studio .mode-row .switch {width:28px;height:16px}
+.studio .mode-row .switch::after {width:12px;height:12px;left:2px;top:2px;background:#eeedef;box-shadow:0 1px 3px #0005}
+.studio .switch[aria-checked="true"],.studio .mode-row .switch[aria-checked="true"] {background:var(--key)}
+.studio .mode-row .switch[aria-checked="true"]::after {transform:translateX(12px);background:#372313}
+.studio .mode-row .switch:hover {box-shadow:inset 0 0 0 1px #ffffff69}
+/* Browser. A shared sticky line leaves two full strips visible in a 620 px dock. */
+.studio .dove-tools {
+  display:flex;align-items:stretch;gap:8px;min-width:0;background:var(--back);
+  flex-direction:column;padding:0 0 var(--gap);z-index:5;position:sticky;top:0;
+}
+.studio .dove-tools .card-search {margin:0;min-width:0;align-items:center;gap:6px;position:static}
+.studio #page-library.has-query .dove-tools .card-search {position:static;box-shadow:none}
+.studio .search-field,.studio #moreLibrary {
+  height:29px;border-radius:7px;background:#212124;border:1px solid #353539;padding:0 8px;gap:6px;
+}
+.studio #moreLibrary {background:#28282b;color:var(--soft);border-color:#39393c}
+.studio #moreLibrary:hover {background:#333337;color:#fff}
+.studio #moreLibrary[aria-expanded=true] {background:#3d352e;color:var(--gold-1);border-color:#68513c}
+.studio .search-field {box-shadow:inset 0 1px #0001;color:var(--dim)}
+.studio .search-field:focus-within {background:#18181b;box-shadow:0 0 0 1px #d3ae7845;border-color:#bea078}
+.studio .search-field input {font-size:11.5px;line-height:18px;outline:none}
+.studio .search-field input::placeholder {color:#aaa8af}
+.studio .search-field #searchCount {
+  display:block;white-space:nowrap;font-size:10px;color:#b4b2b8;font-variant-numeric:tabular-nums;
+}
+.studio .dove-shortcut {font:11px/14px var(--num-font);padding:0 4px;color:var(--dim);border:1px solid var(--lift);
+  border-radius:4px;pointer-events:none}
+.studio .has-query .dove-shortcut,.studio .search-field:focus-within .dove-shortcut {display:none}
+.studio .dove-tools .studio-filters,.studio #page-library.has-query .dove-tools .studio-filters {
+  position:static;gap:3px;min-width:0;padding:0;flex:1;align-items:center;
+}
+.studio .studio-filter,.studio .cat {
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11.5px;line-height:18px;min-height:27px;color:#bcbac0;
+  padding:3px 5px;gap:5px;background:transparent;box-shadow:none;
+  border-radius:6px;transition:color 110ms ease,background-color 110ms ease;
+}
+.studio .studio-filter:hover,.studio .cat:hover {color:var(--ink);background:#2b2b2e}
+.studio .studio-filter[aria-pressed="true"],.studio .cat.is-active {
+  background:#38312b;box-shadow:inset 0 0 0 1px #e2b78326;color:var(--gold-1);font-weight:550;
+}
+.studio .studio-filters .dove-icon {width:13px;height:13px;stroke-width:1.6}
+.studio .studio-filter[data-collection="live"] {margin-left:8px;position:relative}
+.studio .studio-filter[data-collection="live"]::before {
+  content:"";position:absolute;left:-6px;top:7px;width:1px;height:13px;background:#3e3d41;
+}
+.studio #page-library {--filter-height:77px}
+.studio[data-dove-module=camera] #page-library {--filter-height:36px}
+.studio #page-library.has-query {--search-height:0px}
+.studio[data-dove-module=camera] #page-library.has-query {--search-height:34px}
+/* Captions deliberately sit outside the picture. */
+.studio .grid {gap:calc(var(--gap) + 1px);grid-template-columns:repeat(auto-fill,minmax(127px,1fr))}
+.studio .grid .studio-item .card {
+  background:#232326;border:1px solid #ffffff0d;border-radius:9px;isolation:isolate;
+  box-shadow:0 1px 2px #0002;background-clip:padding-box;
+  transition:background-color 110ms,border-color 110ms,box-shadow 110ms;
+}
+.studio .grid .studio-item .card canvas {border-radius:0;aspect-ratio:16/9;flex:none}
+.studio .grid .studio-item .card:hover {background:#302e2d;border-color:#7b6a57;box-shadow:0 2px 6px #0003}
+.studio .grid .studio-item .card.is-current {
+  background:#372e26;border-color:#e4b77e;box-shadow:0 0 0 1px #e4b77e20;
+}
+.studio .grid .studio-item .card:active {background:#463a2d;border-color:var(--gold-1)}
+.studio .grid .studio-item .card.is-current::after {width:15px;height:15px;top:5px;left:5px}
+.studio .grid .studio-item .card .name {
+  position:relative;min-height:28px;font-weight:500;font-size:12px;line-height:16px;
+  padding:5px 8px 6px;gap:6px;border-top:1px solid #ffffff08;
+  justify-content:flex-start;color:#eeecea;text-align:left;letter-spacing:.006em;
+}
+.studio .grid .studio-item .card .name .dove-icon {width:14px;height:14px;color:#aaa9ae;stroke-width:1.55}
+.studio .grid .studio-item .card .name span:not(.studio-alpha-badge) {flex:1;min-width:0}
+.studio .grid .studio-item .card .name small {font-size:10px;color:var(--dim);margin-left:auto;white-space:nowrap}
+.studio .grid .studio-item .card.is-current .name,
+.studio .grid .studio-item .card.is-current .name .dove-icon,
+.studio .grid .studio-item .card:hover .name .dove-icon {color:var(--gold-1)}
+.studio .grid .studio-item .card .name.is-playing::before {
+  content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;
+  transform-origin:left center;transform:scaleX(var(--play,0));background:var(--gold-1);pointer-events:none;
+}
+.studio .studio-star {top:6px;right:6px;width:24px;height:24px;color:#fff;border:1px solid #ffffff28;
+  border-radius:7px;background:#17171bca;z-index:2}
+.studio .studio-star svg {width:14px;height:14px;stroke-width:1.75}
+.studio .studio-star[aria-pressed=true] {background:#231e19e6;border-color:#ffdfae47}
+.studio .studio-star:hover {background:#241e19;border-color:#e4b77e;color:var(--gold-1)}
+.studio .grid .card[data-example]:not(.is-busy)::before {font-size:10px;letter-spacing:.02em}
+.studio .grid .studio-alpha-badge {background:#1b1a1bee;border:1px solid #ffffff21}
+.studio .quickbar {background:linear-gradient(105deg,#302821,#262527 44%);margin:6px var(--pad);
+  border:1px solid #4b4137;box-shadow:0 3px 11px #0002;border-radius:8px}
+.studio .quickbar .qname {color:var(--gold-1);font-weight:550}
+.studio .quickbar .go {border:1px solid #f2d5a742;color:var(--gold-1);background:#493926}
+.studio .quickbar .go:hover {background:#604931}
+.studio.dove-unified .rail {
+  background:#202023;padding:3px var(--pad);gap:4px;border:0;box-shadow:inset 0 1px #39393c,0 -3px 7px #00000010;
+}
+.studio.dove-unified .rail .nav {
+  color:#b9b9c0;position:relative;max-width:170px;height:32px;background:none;border-radius:7px;
+  gap:7px;font-size:12px;transition:color 110ms,background-color 110ms;
+}
+.studio.dove-unified .rail .nav svg {width:17px;height:17px;stroke-width:1.7;display:block}
+.studio.dove-unified .rail .nav span {font-weight:500;font-size:12px}
+.studio.dove-unified .rail .nav.is-active {background:linear-gradient(180deg,#40362d,#342e28);
+  color:var(--gold-1);box-shadow:inset 0 0 0 1px #d3a46827}
+.studio.dove-unified .rail .nav.is-active span {font-weight:600}
+.studio.dove-unified .rail .nav:hover:not(.is-active) {color:#fff;background:#303034}
+.studio.dove-unified .rail .nav.has-dot::after {background:var(--key)}
+.studio.dove-unified .footer {background:#19191b;border:0;box-shadow:inset 0 1px #ffffff09}
+.studio.dove-unified .footer #seal {width:122px;height:16px}
+.studio .conn {gap:6px;color:var(--dim);font-size:10px;min-width:0;overflow:hidden}
+.studio .conn i {width:6px;height:6px;flex:none;box-shadow:none}
+.studio .conn.is-ok i {background:#8dcbac}
+.studio .conn::after {content:attr(title);overflow:hidden;text-overflow:ellipsis}
+.studio.dove-unified .footer .ver {font-weight:500;color:var(--dim);font-size:10px}
+/* Inspector, precise edit targets and the original / rendered viewer. */
+.studio .group {background:#202023;border-radius:8px;border-color:#333337}
+.studio .group>h2 {font-size:12.5px;font-weight:550;letter-spacing:.015em}
+.studio .group:not(.is-folded)>h2 {padding-bottom:5px}
+.studio .group.focus-controls {background:linear-gradient(135deg,#2a2725,#232326 43%);border:1px solid #47413a}
+.studio .focus-controls>h2 {color:var(--gold-1)}
+.studio .focus-controls>h2 .studio-disclosure {color:inherit}
+.studio .group.is-folded {background:#202023;border-color:#303034}
+.studio .studio-reset {background:#363539;color:#dbdade}
+.studio .studio-reset:disabled {background:none}
+.studio .studio-disclosure:hover {color:var(--gold-1)}
+.studio .group .row.studio-slider label {color:#d5d3d3}
+.studio .group .row.studio-slider input.val {font-family:var(--num-font);font-size:12px;letter-spacing:.01em;background:#161618;
+ border-radius:5px;border-color:#38373a;color:#efedeb;box-shadow:inset 0 1px 2px #0002}
+.studio .group .row.studio-slider[data-param=master] input.val {
+  background:#2a241e;color:var(--gold-1);border-color:#584634;font-weight:600;
+}
+.studio .group .row.studio-slider[data-param=master] label {color:#f1dfc8;font-weight:550}
+.studio .group .row.studio-slider input.val:focus {border-color:var(--key);background:#131315}
+.studio input[type=range]::-webkit-slider-runnable-track {
+  background:linear-gradient(90deg,#a6a6ac var(--fill),#45454c var(--fill));box-shadow:0 1px #ffffff08;
+}
+.studio .focus-controls [data-param=master] input[type=range]::-webkit-slider-runnable-track {
+  height:4px;background:linear-gradient(90deg,#b07c48 0,var(--key) var(--fill),#514b46 var(--fill));
+}
+.studio input[type=range]::-webkit-slider-thumb {box-shadow:0 1px 2px #0008,0 0 0 .5px #0e0e0e7d}
+.studio .focus-controls [data-param=master] input[type=range]::-webkit-slider-thumb {
+ width:13px;height:13px;background:linear-gradient(#fff5e5,#f3cca2);box-shadow:0 1px 4px #0009,0 0 0 1px #644c3391;
+}
+.studio #adjustBody .screen {border:1px solid #39383b;border-radius:9px;background:#0e0e11}
+.studio .studio-current-frame {background:#332c25;color:var(--gold-1)}
+.studio .studio-proof-actions {background:#222225}
+.studio .studio-proof-button[aria-pressed=true] {background:#43362a;color:var(--gold-1)}
+.studio .studio-proof-state {color:#b8b6bd}
+.studio .beat-box,.studio #libraryTools {border:1px solid #37373a;background:#222225}
+.studio .dove-motion-line .seg>.chip-btn[aria-pressed=true],.studio .audio-fine-row .chip-btn[aria-pressed=true] {
+ color:var(--gold-1);background:#483724;border-color:#745634;
+}
+.studio .dove-motion-line button:focus-visible,.studio .dove-pose-face:focus-visible {outline-color:var(--key)}
+.studio .dove-pose-face {background:radial-gradient(at 32% 24%,#594d42,#372e29 49%,#1b1919);border-color:#90785c}
+.studio .dove-pose-face::before,.studio .dove-pose-face::after {background:#c5b298}
+@media (min-width:590px) {
+  .studio .dove-tools {flex-direction:row-reverse;align-items:center;gap:10px}
+  .studio .dove-tools .card-search {width:clamp(210px,33%,310px);margin-left:auto}
+  .studio .dove-tools .studio-filters {justify-content:flex-start}
+  .studio .studio-filter {padding:3px 4px}
+  .studio #page-library {--filter-height:40px}
+}
+@media (min-width:760px) {
+  .studio {--pad:15px;--gap:10px}
+  .studio .brandbar {height:46px}
+  .studio .brandbar .brand-name img {width:64px;height:27px}
+  .studio .brand-name {font-size:15px;gap:10px}
+  .studio.dove-unified .topbar {height:37px}
+  .studio .studio-filter {flex:1 1 auto;max-width:82px}
+  .studio .dove-tools .studio-filters {gap:4px}
+  .studio .grid {grid-template-columns:repeat(auto-fill,minmax(144px,1fr));gap:12px}
+  .studio .grid .studio-item .card .name {padding:6px 9px 7px;min-height:30px}
+  .studio .studio-source,.studio .studio-scope,.studio .studio-frame,.studio .studio-mode {font-size:12px}
+  .studio .studio-setup {grid-template-columns:minmax(0,1.1fr) minmax(280px,1fr)}
+  .studio .mode-row>div {gap:10px}
+  .studio .mode-row label,.studio #scopeSeg button,.studio .studio-filter {font-size:12px}
+}
+@media (min-width:1020px) {
+  .studio .grid {grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+}
+@media (min-width:590px) and (max-width:725px) {
+  .studio .dove-tools .studio-filter {gap:3px;padding:3px 2px}
+  .studio .dove-tools .studio-filter .dove-icon {width:12px;height:12px}
+  .studio .dove-tools .studio-filter:nth-child(n+5) .dove-icon,.studio .dove-shortcut {display:none}
+  .studio .dove-tools .card-search {width:204px}
+  .studio .dove-tools .search-field {padding:0 6px;gap:4px}
+  .studio .dove-tools #moreLibrary {padding:0 7px}
+}
+@media (max-width:589px) {
+  .studio .dove-tools {gap:6px}
+  .studio .brandbar {height:38px;gap:8px}
+  .studio.dove-unified .topbar {height:33px}
+  .studio .brandbar .brand-name img {width:51px;height:22px}
+  .studio .studio-filter {padding:2px 4px;gap:4px}
+}
+@media (max-width:509px) {
+  .studio {--pad:10px;--gap:7px}
+  .studio-context {gap:7px}
+  .studio .studio-source,.studio .studio-scope,.studio .studio-mode,.studio .studio-frame {font-size:10.5px}
+  .studio .studio-mode {padding-left:7px}
+  .studio .brand-name {font-size:13px;gap:6px;letter-spacing:.08em}
+  .studio .brand-version {border-left:0;padding-left:0;font-size:8px}
+  .studio .studio-filters:not(.studio-moves) .studio-filter:nth-child(n+5) .dove-icon {display:none}
+  .studio .studio-filter {padding:2px 3px;gap:3px}
+  .studio .studio-moves .dove-icon {display:none}
+  .studio .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .studio .grid .studio-item .card .name {min-height:26px;font-size:11.5px;gap:4px;padding:4px 6px 5px}
+  .studio .grid .studio-item .card .name .dove-icon {width:13px;height:13px}
+  .studio.dove-unified .rail .nav {gap:5px}
+  .studio.dove-unified .rail .nav span {font-size:11.5px}
+}
+@media (max-width:460px) {
+  .studio[data-dove-module=camera] #page-library {--filter-height:70px}
+  .studio .studio-moves .studio-filter .dove-icon {display:block}
+}
+@media (max-width:409px) {
+  .studio {--pad:9px;--gap:7px}
+  .studio .brandbar {height:36px;gap:6px}
+  .studio .brandbar .brand-name img {width:46px;height:20px}
+  .studio .brand-name {font-size:12px;gap:5px}
+  .studio .brand-version {letter-spacing:0;font-size:8px}
+  .studio .studio-mode {padding-left:5px}
+  .studio-context {gap:5px}
+  .studio .studio-frame {gap:3px}
+  .studio .studio-source {font-size:10px}
+  .studio .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .studio .studio-filters:not(.studio-moves) .dove-icon {display:none}
+  .studio .studio-filters .studio-filter {font-size:11px;padding:2px}
+  .studio .topbar .studio-short-chip {padding-left:6px}
+  .studio.dove-unified .rail .nav {gap:3px}
+  .studio.dove-unified .rail .nav span {font-size:11px}
+  .studio.dove-unified .rail .nav svg {width:15px;height:15px}
+  .studio.dove-unified .footer #seal {height:16px;width:121px}
+}
+@media (max-width:315px) {
+  .studio #page-library {--filter-height:108px}
+  .studio .studio-filter[data-collection=live] {margin:0}
+  .studio .studio-filter[data-collection=live]::before {content:none}
+  .studio .brandbar .brand-name img {width:40px}
+  .studio .studio-context {gap:4px}
+  .studio .studio-frame::before {display:none}
+}
+@media (max-height:470px) {
+  .studio {--gap:6px;--foot:20px}
+  .studio .brandbar {height:34px}
+  .studio .brandbar .brand-name img {width:49px;height:21px}
+  .studio.dove-unified .topbar {height:29px}
+  .studio.dove-unified .app {grid-template-rows:minmax(0,1fr) 35px var(--foot)}
+  .studio.dove-unified .rail .nav {height:28px}
+  .studio .grid {gap:6px 8px}
+  .studio .grid .studio-item .card .name {min-height:25px;font-size:11.5px;line-height:15px;padding:4px 6px 5px;gap:5px}
+  .studio .first-cut {min-height:23px}
+  .studio .first-cut .tip-x {height:21px}
+  .studio .mode-row,.studio #framesRow {height:29px}
+  .studio #scopeSeg button {min-height:23px}
+  .studio .search-field,.studio #moreLibrary {height:27px}
+  .studio .dove-tools .studio-filter {min-height:25px}
+}
+@media (max-height:355px) {
+  .studio .dove-tools,.studio .studio-filters {position:static}
+}
+@media (prefers-reduced-motion:reduce) {
+  .studio *,.studio *::before,.studio *::after {transition:none!important;animation:none!important}
+}
+.reduce-motion .studio *,.reduce-motion .studio *::before,.reduce-motion .studio *::after {
+  animation:none!important;transition:none!important;
+}
+/* Separate the five workspaces from the card categories when the dock is wide.
+   The control order in the DOM never changes, including across the two breakpoints. */
+.studio .size-toggle {
+  flex:none;display:inline-grid;place-items:center;align-self:center;height:29px;width:29px;
+  border:1px solid var(--hair);background:#242427;color:var(--soft);border-radius:7px;
+}
+.studio .size-toggle:hover {background:#343438;color:#fff}
+.studio .size-toggle[aria-pressed=true] {background:#3c3128;border-color:#68513c;color:var(--gold-1)}
+.studio .size-toggle .dove-icon {width:16px;height:16px;stroke-width:1.65}
+.studio .studio-camera-search .size-toggle {border-radius:4px;height:23px;width:25px;background:#ffffff0e}
+.studio .studio-camera-search .size-toggle[aria-pressed=true] svg {color:var(--gold-1)}
+.studio .size-toggle:focus-visible {outline:2px solid var(--key)}
+.studio .grid.is-expanded {grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.studio .grid.is-expanded .studio-item .card .name {min-height:30px;font-size:12.5px;padding:5px 9px}
+.studio .grid.is-expanded .studio-item .card .name .dove-icon {width:15px;height:15px}
+.studio .grid.is-expanded .studio-item .card {border-radius:10px}
+.studio .studio-setup .capture-row,.studio .studio-setup .mode-row {min-width:0}
+.studio .search-field {min-width:0}
+.studio .search-field #searchCount {flex:none}
+.studio .studio-short-chip {margin-left:0}
+.studio .brandbar:not(.is-demo) .brand-version {display:none}
+.studio.is-demo .conn.is-ok::after {content:'演示模式'}
+.studio.is-demo .conn.is-ok i {background:#c6b596}
+@media (min-width:590px) {
+  .studio .dove-tools .card-search {width:clamp(235px,34%,320px)}
+}
+@media (min-width:610px) and (min-height:390px) {
+  .studio.dove-unified {--atelier-rail:56px}
+  .studio.dove-unified .app {grid-template-columns:var(--atelier-rail) minmax(0,1fr);grid-template-rows:minmax(0,1fr) var(--foot)}
+  .studio.dove-unified .stage {grid-area:1 / 2}
+  .studio.dove-unified .footer {grid-area:2/1/3/3}
+  .studio.dove-unified .rail {
+    grid-area:1/1;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;
+    background:#1f1f22;box-shadow:inset -1px 0 #ffffff0c;padding:0 5px 8px 4px;
+  }
+  .studio.dove-unified .rail::before {
+    content:"";display:block;width:calc(100% + 9px);height:42px;flex:none;
+    background:#302621 url('../img/dove-mark.svg') center/24px 24px no-repeat;
+    box-shadow:inset 0 -1px #ffffff0d,inset -1px 0 #ffffff0b;
+  }
+  .studio.dove-unified .rail .nav {flex:none;flex-direction:column;width:100%;height:48px;gap:4px;border-radius:8px}
+  .studio.dove-unified .rail .nav svg {width:18px;height:18px}
+  .studio.dove-unified .rail .nav span {font-size:11px;letter-spacing:.035em;line-height:14px}
+  .studio.dove-unified .rail .nav.is-active {background:#3b3129;box-shadow:inset 0 0 0 1px #d6ae7524}
+  .studio.dove-unified .rail .nav.is-active::before {
+    content:"";display:block;position:absolute;left:-4px;right:auto;top:11px;bottom:11px;
+    height:auto;width:2px;background:var(--key);border-radius:0 2px 2px 0;
+  }
+  .studio.dove-unified .rail .nav.has-dot::after {right:8px;top:6px;box-shadow:none}
+  .studio.dove-unified .rail .nav[data-page=settings] {margin-top:auto}
+  .studio.dove-unified .brandbar {background:linear-gradient(109deg,#302621,#222124 178px,#212124)}
+}
+@media (min-width:610px) and (max-width:759px) and (min-height:390px) {
+  .studio.dove-unified {--pad:10px;--gap:7px}
+  .studio.dove-unified .studio-setup {grid-template-columns:minmax(264px,1.15fr) minmax(238px,1fr)}
+  .studio.dove-unified .studio-setup .mode-row>div {gap:6px}
+  .studio.dove-unified .grid:not(.is-expanded) {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .studio.dove-unified .studio-setup #scopeSeg button {font-size:11px;padding:2px}
+  .studio.dove-unified .studio-setup #framesRow button {width:23px}
+  .studio.dove-unified .dove-tools {gap:8px}
+  .studio.dove-unified .dove-tools .card-search {width:222px}
+  .studio.dove-unified .dove-tools .studio-filters {gap:1px}
+  .studio.dove-unified .dove-tools .studio-filter {padding:2px 3px;font-size:11.5px}
+  .studio.dove-unified .dove-tools .studio-filter .dove-icon {display:none}
+  .studio.dove-unified .dove-tools .dove-shortcut {display:none}
+}
+@media (min-width:760px) and (min-height:390px) {
+  .studio.dove-unified {--atelier-rail:66px}
+  .studio.dove-unified .rail {padding:0 7px 11px 6px;gap:8px}
+  .studio.dove-unified .rail::before {height:46px;width:calc(100% + 13px);background-size:27px 27px}
+  .studio.dove-unified .rail .nav {height:54px;gap:5px;border-radius:9px}
+  .studio.dove-unified .rail .nav.is-active::before {left:-6px}
+  .studio.dove-unified .rail .nav svg {width:20px;height:20px}
+  .studio.dove-unified .rail .nav span {font-size:11.5px}
+}
+@media (min-width:590px) and (max-width:899px) {
+  .studio .dove-tools .studio-filter {gap:3px}
+  .studio .dove-tools .card-search {gap:5px}
+  .studio .dove-tools .search-field {gap:5px;padding:0 6px}
+  .studio .dove-tools .studio-filter:nth-child(n+5) .dove-icon,.studio .dove-shortcut {display:none}
+}
+@media (min-width:610px) and (max-height:470px) and (min-height:390px) {
+  .studio.dove-unified .rail::before {height:34px;background-size:22px 22px}
+  .studio.dove-unified .rail {gap:6px}
+  .studio.dove-unified .rail .nav {height:49px}
+  .studio.dove-unified .size-toggle {height:27px;width:27px}
+}
+@media (max-width:430px) {
+  .studio .studio-camera-search .size-toggle {height:23px}
+  .studio .search-field .dove-shortcut {display:none}
+}
+/* Compact height: show compulsory context and keep the action target in the viewport.
+   The setup group expands in place. Focused fields survive monitor/DPI changes. */
+.studio .dove-capture-toggle {display:none}
+@media (max-height:355px) {
+  .studio .dove-capture-toggle {
+    display:flex;align-items:center;justify-content:center;gap:4px;color:var(--ink);background:#2b2b30;
+    flex:none;min-height:26px;padding:1px 7px;font-size:11px;border:1px solid #39393d;border-radius:6px
+  }
+  .studio .dove-capture-toggle::after {
+    content:"";display:block;width:5px;height:5px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;
+    transform:translateY(-1px) rotate(45deg);margin-left:2px
+  }
+  .studio .dove-capture-toggle[aria-expanded=true] {color:var(--gold-1);background:#3c3229}
+  .studio .dove-capture-toggle[aria-expanded=true]::after {transform:translateY(1px) rotate(-135deg)}
+  .studio #page-library:not(.show-setup) .studio-setup:not(:focus-within) {display:none}
+  .studio #page-library:not(.show-setup) #beatBox:not(:focus-within) {display:none}
+  .studio .dove-tools .dove-shortcut {display:none}
+  .studio .dove-tools .studio-filter .dove-icon {display:none}
+  .studio .dove-tools,.studio .studio-filters,.studio #page-library.has-query .studio-filters {position:static}
+  .studio #page-library,.studio[data-dove-module=camera] #page-library {--filter-height:0px;--search-height:0px}
+  .studio .first-cut {min-height:21px;margin-bottom:4px}
+  .studio .dove-tools {gap:4px;padding-bottom:4px}
+  .studio .dove-tools .card-search {width:auto;gap:5px}
+  .studio .dove-tools .card-search .search-field {min-width:0;flex:1 1 120px}
+  .studio .dove-tools #moreLibrary {padding:0 6px}
+  .studio .dove-tools .studio-filters {flex-basis:auto}
+}
+@media (max-height:355px) and (min-width:590px) {
+  .studio .dove-tools .card-search {max-width:42%;width:290px}
+  .studio .dove-tools .studio-filter {font-size:11px;min-width:28px;padding:2px}
+}
+@media (max-height:355px) and (max-width:410px) {
+  .studio .dove-tools .card-search #searchCount {display:none}
+}
+@media (max-width:519px) and (max-height:500px) {
+  .studio #adjustBody.paired-controls .adjust-meta {display:contents}
+  .studio #adjustBody.paired-controls #cutCue,
+  .studio #adjustBody.paired-controls #studioCutClock,
+  .studio #adjustBody.paired-controls .studio-cue-detail:not(#studioDisplayNote) {order:3}
+  .studio #adjustBody.paired-controls #groups>.focus-controls {margin:0 0 5px}
+  .studio #adjustBody.paired-controls #groups>.focus-controls .body {gap:2px;padding:3px 8px 5px}
+  .studio #adjustBody.paired-controls #groups>.focus-controls h2 {min-height:24px;padding:2px 8px 0}
+  .studio #adjustBody.paired-controls .focus-controls .row.studio-slider input.val {height:23px}
+  .studio #adjustBody.paired-controls .focus-controls .chip-btn {min-height:23px;padding:1px 5px}
+  .studio #adjustBody.paired-controls .screen.is-proof.is-portrait {--proof-h:clamp(106px,28vh,128px)}
+  .studio #adjustBody.paired-controls .screen.is-proof:not(.is-portrait) {--proof-h:clamp(76px,20vh,104px)}
+}
+@media (max-height:280px) {
+  .studio {--foot:18px;--gap:4px;--pad:8px}
+  .studio.dove-unified .app {grid-template-rows:minmax(0,1fr) 30px var(--foot)}
+  .studio.dove-unified .rail {padding:2px 4px}
+  .studio.dove-unified .rail .nav {height:25px}
+  .studio .brandbar {height:27px}
+  .studio .brandbar .brand-name img {width:42px;height:18px}
+  .studio.dove-unified .topbar {height:25px}
+  .studio.dove-unified .topbar h1 {font-size:12px}
+  .studio .first-cut,.studio .first-cut .tip-x {min-height:18px;height:19px}
+  .studio .dove-tools .card-search,.studio .dove-tools .studio-filter,.studio .dove-tools .search-field,
+  .studio .dove-tools .size-toggle,.studio .dove-tools #moreLibrary,.studio .dove-capture-toggle {height:24px;min-height:24px}
+  .studio .dove-tools .card-search {gap:4px}
+  .studio .studio-filter[data-collection=live] {margin-left:4px}
+  .studio .studio-filter[data-collection=live]::before {left:-4px}
+  .studio .studio-filters:not(.studio-moves) .studio-filter {min-width:26px;flex-basis:28px}
+  .studio .dove-tools .search-field {padding:0 5px;gap:4px}
+}
+@media (max-height:245px) {
+  .studio #page-library:not(.show-setup) .dove-tools .studio-filters:not(:focus-within) {display:none}
+  .studio .dove-tools .card-search {max-width:100%;width:auto;flex:1}
+}
+
+.studio .dove-screen-jump {display:none}
+@media (max-height:375px) and (max-width:619px) {
+ .studio.dove-unified .dove-screen-jump {
+   display:inline-flex;align-items:center;justify-content:center;height:22px;
+   flex:none;gap:4px;font-size:11px;padding:0 6px;white-space:nowrap;border-radius:5px;
+   color:var(--gold-1);background:#3b332b;border:1px solid #564639;
+ }
+ .studio.dove-unified .dove-screen-jump:hover {background:#4b4035}
+ .studio.dove-unified .topbar.has-quick-glow .chip {flex:1 1 0;min-width:0}
+ .studio.dove-unified .topbar.has-quick-glow .studio-instance {max-width:32%;flex:0 1 auto;min-width:0}
+ .studio .topbar .studio-receipt {max-width:21%;overflow:hidden}
+ .studio.dove-unified .topbar {gap:5px}
+}
+@media (max-height:245px) and (max-width:519px) {
+ .studio #adjustBody.paired-controls .screen.is-proof.is-portrait {--proof-h:clamp(76px,calc(100vh - 134px),100px)}
+ .studio #adjustBody.paired-controls .screen.is-proof:not(.is-portrait) {--proof-h:clamp(44px,calc(100vh - 162px),76px)}
+ .studio #adjustBody .screen.is-proof.is-portrait .bar .title {display:none}
+ .studio #adjustBody .screen.is-proof.is-portrait .tools {display:flex;flex-wrap:nowrap;justify-content:center;gap:1px}
+ .studio #adjustBody .screen.is-proof.is-portrait .bar {padding:0}
+ .studio #adjustBody .screen.is-proof.is-portrait .tools .icon {width:24px;height:23px}
+}
+@media (max-width:409px) {
+ .studio .brandbar.is-demo .brand-version {display:none}
+ .studio.is-demo .conn.is-ok::after {content:'演示 · 不写入 AE'}
+}
+.studio .grid .studio-item .card .name .dove-category {color:#bdbac1}
+.studio .grid .studio-item .card .name small.dove-generic {display:none}
+
+/* Preserve a single typographic baseline, including fractional panel scales. */
+.studio .grid .studio-item .card .name[data-fit] span:not(.studio-alpha-badge) {
+  white-space:nowrap;overflow-wrap:normal;word-break:keep-all;letter-spacing:0;
+}
+.studio .grid .studio-item .card .name[data-fit]:not([data-fit=normal]) {
+  padding-left:6px;padding-right:6px;gap:4px;
+}
+.studio .grid .studio-item .card .name[data-fit]:not([data-fit=normal]) .dove-icon {
+  width:13px;height:13px;
+}
+.studio .grid .studio-item .card .name[data-fit=text] .dove-icon {display:none}
+.studio .grid .studio-item .card .name[data-fit=tag] small.dove-category,
+.studio .grid .studio-item .card .name[data-fit=text] small.dove-category {
+  position:absolute;bottom:calc(100% + 5px);left:5px;padding:0 4px;
+  color:#f2eeea;font-size:10.5px;line-height:16px;font-weight:500;
+  border-radius:4px;background:#201b18e6;box-shadow:0 0 0 1px #ffffff15;
+}
+.studio .grid .studio-item .card .name[data-fit=tag] small[data-duplicate],
+.studio .grid .studio-item .card .name[data-fit=text] small[data-duplicate] {
+  clip:rect(0,0,0,0);clip-path:inset(100%);width:1px;height:1px;
+}
+.studio .grid .studio-item .card .name small.lens-badge {color:#d8bc93;letter-spacing:0}
+.studio #cameraEdge,.studio #cameraEdgeDefault {min-width:0;gap:2px}
+.studio #cameraEdge button,.studio #cameraEdgeDefault button {white-space:nowrap;padding-inline:7px}
+

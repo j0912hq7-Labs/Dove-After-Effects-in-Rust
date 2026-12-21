@@ -1,0 +1,34 @@
+--- a/Dove/jsx/host.jsx
++++ b/Dove/jsx/host.jsx
+@@ -734,3 +734,15 @@
+     // No layer toggles, resolution changes, work area changes or temporary project items.
+-    function beforeFrames(req){
++    // Read-only metadata. No display correction is baked into AE or the stored PNG.
++    function frameDisplayProfile(){
++        var p=app.project,b=Number(p.bitsPerChannel),space=null,linear=null,blend=null,gamma=null,engine='',platform='';
++        try{if(typeof p.workingSpace==='string')space=p.workingSpace;}catch(noSpace){}
++        try{if(typeof p.linearizeWorkingSpace==='boolean')linear=p.linearizeWorkingSpace;}catch(noLinear){}
++        try{if(typeof p.linearBlending==='boolean')blend=p.linearBlending;}catch(noBlend){}
++        try{if(typeof p.workingGamma==='number'&&isFinite(p.workingGamma))gamma=p.workingGamma;}catch(noGamma){}
++        try{if(typeof p.colorEngine==='string')engine=p.colorEngine;}catch(noEngine){}
++        try{platform=String(Folder.fs||'');}catch(noPlatform){}
++        return {source:'saveFrameToPng',bpc:b,gain:b===32?10:1,space:space,linear:linear,blendGamma:blend,
++            gamma:gamma,engine:engine,ocio:/ocio|opencolorio/i.test(engine+' '+space),ae:String(app.version||''),platform:platform};
++    }
++    function beforeFrames(req){
+         var c=checkedComp(req), factor=c.resolutionFactor, list=req.frames, count=list && list.length, fd=c.frameDuration, files=[],i,r,f,where,seen={};
+@@ -754,3 +766,3 @@
+         for(i=0;i<count;i++)c.saveFrameToPng(list[i].frame*fd,files[i]);
+-        return {count:count,projectKey:documentEpoch(),compId:c.id};
++        return {count:count,projectKey:documentEpoch(),compId:c.id,displayProfile:frameDisplayProfile()};
+     }
+@@ -790,3 +802,3 @@
+         var reply={targetId:l.id,compId:c.id,frame:frame,display:frameOrigin(c).startFrame+frame,active:l.enabled,
+-            peak:peak,minFrame:min,maxFrame:max};
++            peak:peak,minFrame:min,maxFrame:max,displayProfile:frameDisplayProfile()};
+         if (pooled) { reply.token=token; reply.group=group; }
+@@ -873,3 +885,3 @@
+             if (cut) { ca = cut.aId ? byId(c, cut.aId) : null; cb = byId(c, cut.bId); }
+-            return {projectKey:documentEpoch(),frameDuration:c.frameDuration,width:c.width,height:c.height,bpc:app.project.bitsPerChannel,factor:c.resolutionFactor,compId:c.id, compName:c.name, time:c.time, fps:1 / c.frameDuration, origin:frameOrigin(c), frameCount:frameCount(c), outside:outsideComp(c), selection:picked.join(','), doveId:dove, legacyId:old, targetAlive:alive, targetSig:alive && req.boundComp===c.id ? signature(tl) : null, restored:alive === false ? restoredLayer(c, req) : null,
++            return {projectKey:documentEpoch(),frameDuration:c.frameDuration,width:c.width,height:c.height,bpc:app.project.bitsPerChannel,displayProfile:frameDisplayProfile(),factor:c.resolutionFactor,compId:c.id, compName:c.name, time:c.time, fps:1 / c.frameDuration, origin:frameOrigin(c), frameCount:frameCount(c), outside:outsideComp(c), selection:picked.join(','), doveId:dove, legacyId:old, targetAlive:alive, targetSig:alive && req.boundComp===c.id ? signature(tl) : null, restored:alive === false ? restoredLayer(c, req) : null,
+                 cut:cut ? {time:cut.time, aId:cut.aId, bId:cut.bId, aName:cut.aName, bName:cut.bName, existingId:here ? here.id : null,

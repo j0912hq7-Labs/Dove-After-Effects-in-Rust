@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: data:; media-src file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>德芙 Dove · 剪辑同帧复查</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft Yahei",sans-serif;color:#eee9e4;background:#171617}
+body{max-width:1120px;margin:auto;padding:18px clamp(12px,3vw,38px) 26px}header,nav,.row,footer,.line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{gap:12px;border-bottom:1px solid #373438;padding-bottom:13px}header b{color:#f2cb94;font-size:17px}header span{font-size:12px;color:#aba7a9;margin-left:auto}
+h1{font-size:18px;font-weight:560;margin:0}nav{padding:16px 0 8px}button,input,a{font:inherit;color:inherit;accent-color:#e1b475}
+button{appearance:none;cursor:pointer;background:#282729;border:1px solid #3d3b3e;padding:7px 12px;border-radius:7px}
+button:hover{background:#363437}button[aria-pressed=true]{background:#473727;border-color:#836343;color:#f9d19a}button:focus-visible,a:focus-visible{outline:2px solid #ffd28f}
+p{margin:7px 0 13px;color:#c4bfc0}#scene{margin:auto;max-width:min(100%,max(555px,69vh));background:#101011;border:1px solid #38373a;overflow:hidden;border-radius:10px}
+figcaption,#pictures{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#514941}figcaption span{padding:7px;text-align:center;background:#2b2829;color:#e7ded3;font-size:13px}
+#pictures img{width:100%;aspect-ratio:9/16;display:block}#pictures a{display:block;min-width:0}
+video{display:block;width:100%;aspect-ratio:9/8}#frames{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;max-width:830px;margin:12px auto}
+#frames button{width:100%;padding:6px 0;font-size:13px;font-variant-numeric:tabular-nums;position:relative}
+#frames button.diff:after{content:'';display:block;width:3px;height:3px;position:absolute;bottom:2px;left:50%;background:#d8b071;border-radius:50%}
+footer{margin-top:17px;border-top:1px solid #333137;padding-top:14px;color:#a29d9d;font-size:12px}footer a{color:#e4ba85}.row,.line{justify-content:center}
+.line{min-height:25px;font-size:13px;font-variant-numeric:tabular-nums;color:#d9cbb8}.line strong{color:#f6d19e}
+[hidden]{display:none!important}#fail{color:#f3a990}#motion{margin-left:auto}
+@media(max-width:620px){#motion{margin-left:0}h1{font-size:16px}header span{margin-left:0}button{padding:6px 8px}#frames{gap:3px;grid-template-columns:repeat(6,1fr)}nav{gap:5px}body{font-size:13px}figcaption span{font-size:12px}p{font-size:13px}}
+</style>
+<header><b>德芙 Dove</b><h1>剪辑同帧复查</h1><span id="version"></span></header>
+<nav id="cards" aria-label="选择转场"></nav>
+<p id="note"></p>
+<figure id="scene"><figcaption><span id="leftTitle">R26 · 修复前</span><span>Rust · 当前版本</span></figcaption>
+<div id="pictures"><a target="_blank" rel="noopener" title="打开左侧原尺寸图片"><img id="old" alt="历史基准"></a><a target="_blank" rel="noopener" title="打开右侧原尺寸图片"><img id="current" alt="当前输出"></a></div>
+<video id="movie" hidden preload="none" controls muted loop playsinline></video></figure>
+<div class="line" aria-live="polite"><strong id="position"></strong><span id="metric"></span></div>
+<div id="frames" aria-label="原生 4K 画面"></div>
+<div class="row"><button id="previous" aria-label="前一帧">‹ 前一帧</button><button id="next" aria-label="后一帧">后一帧 ›</button><button id="source" aria-pressed="false">左侧看原片</button><button id="toggle" aria-pressed="false">常速循环</button></div>
+<p id="fail" role="alert" hidden></p>
+<footer>此页使用汽车剪辑素材复查真实工程。静帧可点开看 2160 × 3840 原图，金点标记与 R26 有差异的帧。常速为 10 帧同步对照循环，29.97 fps，压缩播放仅供观察运动。<a href="check.json">原图与片段校验</a></footer>
+<script>
+'use strict';
+const model=__MODEL__,q=x=>document.getElementById(x);
+let card=0,i=5,playing=false,raw=false,serial=0;
+q('version').textContent='Windows · AE 27 · '+model.version;
+const press=(b,v)=>b.setAttribute('aria-pressed',String(v));
+function button(parent,title,fn){const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;q(parent).appendChild(b);return b}
+const tabs=model.blocks.map((x,n)=>button('cards',x.title,()=>{card=n;stop();render()}));
+const frames=model.blocks[0].data.map((x,n)=>button('frames',n===10?'恢复':x.f,()=>{stop();i=n;render()}));
+function stop(){serial++;playing=false;q('movie').pause();q('movie').hidden=true;q('pictures').hidden=false;}
+function failure(text){q('fail').textContent=text;q('fail').hidden=false}
+function render(){
+ const n=++serial,b=model.blocks[card],r=b.data[i];
+ q('fail').hidden=true;
+ tabs.forEach((t,j)=>press(t,j===card));frames.forEach((t,j)=>{press(t,j===i&&!playing);t.classList.toggle('diff',b.data[j].change)});
+ q('note').textContent=b.note;press(q('source'),raw&&!playing);press(q('toggle'),playing);
+ q('toggle').textContent=playing?'回到逐帧':'常速循环';
+ q('leftTitle').textContent=raw&&!playing?'同源原片':'R26 · 修复前';
+ q('source').textContent=raw&&!playing?'左侧看 R26':'左侧看原片';
+ q('position').textContent=playing?'56–65 帧':(i===10?'调回后 · ':'')+'第 '+r.f+' 帧';
+ q('metric').textContent=playing?'当前片段共 10 帧':raw?'原片与当前结果':r.change?'与 R26 相差 '+r.count.toLocaleString('zh-CN')+' 个像素'+(r.alpha?'，含透明度差异':'，透明度一致'):'与 R26 逐像素相同';
+ if(playing)return;
+ for(const [k,url] of [['old',raw?r.raw:r.old],['current',r.current]]){
+  const im=q(k);im.onerror=()=>{if(serial===n)failure('原图读取失败，请保留实剪和 ae501 目录的相对位置。')};
+  im.parentElement.href=im.src=url;
+ }
+}
+q('source').onclick=()=>{if(playing){stop();raw=true}else raw=!raw;render()};
+function move(n){stop();i=(i+n+11)%11;render()}
+q('previous').onclick=()=>move(-1);q('next').onclick=()=>move(1);
+q('toggle').onclick=()=>{if(playing){stop();render();return}playing=true;q('movie').hidden=false;q('pictures').hidden=true;q('movie').src=model.blocks[card].video;render();const t=serial;q('movie').play().catch(()=>{if(serial===t)failure('浏览器无法播放，请点击逐帧按钮核对原图。')})};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}});
+render();
+</script></html>

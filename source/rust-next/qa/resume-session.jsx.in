@@ -1,0 +1,31 @@
+(function(){
+ var f=new File('#LOG#'),a='#ACTION#',copy=new File('C:/DoveLab/RN20261219/ae501/fixture.aep'),p=app.project,c,cmd;
+ if(f.exists)return;
+ function record(t){if(!f.open('a'))throw Error('log');f.writeln(String(t));f.close();}
+ try{
+  app.exitAfterLaunchAndEval=false;
+  record('start '+a+' '+app.version);
+  if(!p||p.dirty||p.renderQueue.rendering)throw Error('busy');
+  if(a==='inspect'){record('flush '+typeof f.flush+' empty '+p.numItems+' file '+!!p.file+' dirty '+p.dirty);if(!p.numItems&&!p.file&&!p.dirty)record('blank yes');return;}
+  if(a==='open'||a==='enter'){
+   if(p.file||p.numItems||!copy.exists||copy.length!==38818199)throw Error('invalid project');
+   app.beginSuppressDialogs();
+   try{p=app.open(copy);}finally{app.endSuppressDialogs(false);}
+  }
+  if(!p||!p.file||p.file.fsName!==copy.fsName||p.numItems!==85||p.dirty)throw Error('wrong copy');
+  c=p.itemByID(2);
+  if(!c||c.numLayers!==47||c.width!==2160||c.height!==3840||Math.round(c.duration/c.frameDuration)!==1016||c.displayStartFrame!==108000)throw Error('wrong composition');
+  if(a==='open'||a==='enter'){
+    c.openInViewer();
+    if(Math.round(c.time/c.frameDuration)!==61)c.time=61*c.frameDuration;
+  }
+  if(!p.activeItem||p.activeItem.id!==2||p.dirty)throw Error('wrong viewer');
+  record('ready 2 47 85 '+Math.round(c.time/c.frameDuration)+' '+String(c.resolutionFactor)+' '+p.bitsPerChannel+' '+c.frameDuration);
+  if(a==='panel'){
+   cmd=app.findMenuCommandId('\u5fb7\u8299 Dove Rust');
+   if(cmd<=0)throw Error('no panel');
+   record('request '+cmd);app.executeCommand(cmd);record('returned');
+  }
+ }catch(e){record('failed '+String(e.message||e)+' at '+String(e.line));}
+
+})();
