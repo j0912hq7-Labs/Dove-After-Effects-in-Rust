@@ -67,9 +67,9 @@ body:
     id: content_id
     attributes:
       label: 构建内容号
-      description: 可在面板顶栏徽章、运行“查看状态.cmd / 查看状态.command”输出或 Release 标签中查看（当前正式冻结号为 5f5c1dd8）
-      value: "5f5c1dd8"
-      placeholder: "5f5c1dd8（对应 v3.4.0-5f5c1dd8）"
+      description: 可在面板顶栏徽章、运行“查看状态.cmd / 查看状态.command”输出或 Release 标签中查看（当前正式冻结号为 f8c76876）
+      value: "f8c76876"
+      placeholder: "f8c76876（对应 v3.4.0-f8c76876）"
     validations:
       required: true
 
