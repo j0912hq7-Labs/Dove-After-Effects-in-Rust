@@ -1,8 +1,8 @@
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/title-en-dark.svg"><img width="846" src="docs/readme/title-en-light.svg" alt="The shot changes. The motion doesn’t stop"></picture></h3>
 
-<p align="center">Dove is a transition and camera-move plugin for After Effects 2022–2027, with 121 effects and a core written in Rust. Park the playhead on a frame and the change peaks there, while the car keeps driving on both sides of the cut.</p>
+<p align="center">Dove is a transition and camera-move plugin for After Effects, with 121 effects and a core rewritten in Rust. Park the playhead on a frame and the change peaks there, while the car keeps driving on both sides of the cut.</p>
 
-<p align="center"><a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/Dove-Windows-x64.zip"><b>Get it for Windows</b></a> &nbsp;·&nbsp; <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/Dove-macOS.zip"><b>Get it for macOS</b></a> &nbsp;·&nbsp; <a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/en.html#compare">Try it in the browser</a> &nbsp;·&nbsp; <a href="source/rust-next">Read the source</a></p>
+<p align="center"><a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-Windows-x64.zip"><b>Get it for Windows</b></a> &nbsp;·&nbsp; <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-macOS.zip"><b>Get it for macOS</b></a> &nbsp;·&nbsp; <a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/en.html#compare">Try it in the browser</a> &nbsp;·&nbsp; <a href="source/rust-next">Read the source</a></p>
 
 <p align="center"><a href="README.md">中文</a> · <b>English</b> · <a href="README.ko.md">한국어</a></p>
 
@@ -40,7 +40,7 @@
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/panel-en-dark.svg"><img width="846" src="docs/readme/panel-en-light.svg" alt="It lives inside After Effects"></picture></h3>
 
-<p align="center">The panel docks beside the timeline. Click an effect and it builds an adjustment layer on the cut. Every layer stays editable, and one undo removes it. At zero, the picture matches the original pixel for pixel. While you preview, it leaves AE alone.</p>
+<p align="center">The panel docks beside the timeline. Click an effect and it builds an adjustment layer on the cut. Every layer stays editable, and you can delete the effect from the panel. While you preview, it leaves AE alone.</p>
 
 <p align="center"><img width="100%" src="docs/media/ui/ae2027-live-workspace.webp" alt="The After Effects 2027 workspace with the Dove panel docked on the right"></p>
 
@@ -50,28 +50,40 @@
 
 <br>
 
+<p align="center">Shot timing, speed curves, picture analysis and beat detection run in four WebAssembly modules compiled from Rust. This build, f8c76876, mostly fixes the picture.</p>
+
+| 1.1 s | 100 / 104 | 27 | 121 |
+| :---: | :---: | :---: | :---: |
+| from clicking a card to seeing its sliders<br><sub>Real footage, AE 2027, my PC. Median of 21 clicks on 5 cards</sub> | match the original byte for byte at zero strength<br><sub>AE 2027, 8-bit, placeholder footage, measured before the last fix went in. The other 4 are subject cards, which decline to run at the position tested</sub> | cards no longer make opaque footage see-through<br><sub>White flash, slice shift, liquid and others. Apart from the subject cutout, which is meant to be see-through, the new previews have no semi-transparent pixels</sub> | previews captured again<br><sub>12 frames each, all from this build in AE 2027</sub> |
+
+<p align="center">Smart match, ink and gradient wipe no longer jump back a frame at the cut.</p>
+
+<br>
+
 <a id="install"></a>
 
 <h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/install-en-dark.svg"><img width="846" src="docs/readme/install-en-light.svg" alt="Three steps to install"></picture></h3>
 
 1. **Quit AE and unzip everything**\
-   Save your project and quit After Effects and aerender. Unzip to an ordinary local folder with 600 MB free on Windows or 450 MB on macOS. Use Finder on a Mac. Keep that folder for upgrades and rollbacks.
+   Save your project and quit After Effects and aerender. Unzip to an ordinary local folder with 1.5 GB free on Windows or 1 GB on macOS. Use Finder on a Mac. Keep that folder for upgrades and rollbacks.
 2. **Check, then install**\
-   Run 校验文件 (check files). When it passes, run 安装或升级 (install or upgrade). They end in .cmd on Windows and .command on macOS. You’re done when you see 5f5c1dd8 and 安装成功 (installed).
+   Run 校验文件 (check files). When it passes, run 安装或升级 (install or upgrade). They end in .cmd on Windows and .command on macOS. You’re done when you see f8c76876 and 安装成功 (installed).
 3. **Open it in AE**\
    In Preferences → Scripting & Expressions, allow scripts to write files and access the network. Then choose Window → Extensions → 德芙 Dove Rust.
 
-No separate Node, Python or model downloads. It can sit next to an older version of Dove without conflict. The plugin’s interface is in Chinese.
+No separate Node, Python or model downloads. It can sit next to an older version of Dove without conflict. The plugin’s interface is in Chinese.\
+The source folder and the source ZIP are still the previous build, 5f5c1dd8, not f8c76876.
 
 | | | SHA-256 |
 | :--- | ---: | :--- |
-| **[Windows 10 / 11](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/Dove-Windows-x64.zip)**<br><sub>Dove-Windows-x64.zip</sub> | 392 MB | <sub><code>14f44bf912f884cef7a9d50831c4284b<br>6fe4977c53da9e0a5f76e3648d8adced</code></sub> |
-| **[macOS, Apple silicon and Intel](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/Dove-macOS.zip)**<br><sub>Dove-macOS.zip</sub> | 203 MB | <sub><code>22131a7e1d30c72515732a2ce7bbc423<br>69bc582b0fefd31aa56250a0123ca92f</code></sub> |
-| **[Source and test kit](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/DoveRust-5f5c1dd8-.zip)**<br><sub>DoveRust-5f5c1dd8-.zip</sub> | 93 MB | <sub><code>01b600f23695bf0b2b0427c38062d6d7<br>a94f8b6d3b1c8a4d6a8144763fa605dc</code></sub> |
+| **[Windows 10 / 11](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-Windows-x64.zip)**<br><sub>Dove-Windows-x64.zip</sub> | 392 MB | <sub><code>1608d07f4036a8d4f4d65a55248623d1<br>4a4df64b0d6abb11c0a97bc60129e918</code></sub> |
+| **[macOS, Apple silicon and Intel](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-macOS.zip)**<br><sub>Dove-macOS.zip</sub> | 202 MB | <sub><code>623a10e5e287d92e9286f7fcfbfd6630<br>8c9dab9e07b75cbd479dade8103e7f24</code></sub> |
+| **[Source and test kit, build 5f5c1dd8](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/DoveRust-5f5c1dd8-.zip)**<br><sub>DoveRust-5f5c1dd8-.zip</sub> | 93 MB | <sub><code>01b600f23695bf0b2b0427c38062d6d7<br>a94f8b6d3b1c8a4d6a8144763fa605dc</code></sub> |
 
 > [!IMPORTANT]
 > **The macOS build has not been tested on a real Mac**\
-> The package passed offline checks, but it has not run in AE on Apple silicon or Intel hardware. Cutouts and depth effects need macOS 14 or later. If you can try it, tell me how it goes in Issues.
+> The package passed offline checks, but it has not run in AE on Apple silicon or Intel hardware. Cutouts and depth effects need macOS 14 or later. If you can try it, tell me how it goes in Issues.\
+> Not tested yet in this build: export, save and reopen, undo, and a speed comparison with the previous build on real footage. The installer accepts After Effects 2022 to 2027, but only AE 2027 has been tested.
 
 <p align="center"><a href="INSTALL.md">Panel won’t open, or you want to roll back</a> &nbsp;·&nbsp; <a href="ENGINEERING.md">How it was built</a> &nbsp;·&nbsp; <a href="ARCHITECTURE.md">Architecture</a> &nbsp;·&nbsp; <a href="SHA256SUMS.txt">Checksums</a></p>
 

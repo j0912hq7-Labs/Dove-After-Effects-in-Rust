@@ -3,7 +3,7 @@
 """
 极致丝滑的AE插件-Dove德芙 · 官方发行包完整性与权限核验工具 (Python 3.8+ 零第三方依赖)
 
-构建版本：v3.4.0-5f5c1dd8（内容冻结号：5f5c1dd8）
+构建版本：v3.4.0-f8c76876（内容冻结号：f8c76876；源码包仍是 5f5c1dd8）
 官方仓库：https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust
 
 功能说明：
@@ -25,8 +25,9 @@ import time
 import zipfile
 from typing import Dict, List, Optional, Tuple
 
-CONTENT_ID = "5f5c1dd8"
-RELEASE_TAG = "v3.4.0-5f5c1dd8"
+CONTENT_ID = "f8c76876"
+SOURCE_ID = "5f5c1dd8"          # 源码包还是上一版
+RELEASE_TAG = "v3.4.0-f8c76876"
 
 EXPECTED_ARCHIVES: List[Dict[str, object]] = [
     {
@@ -34,28 +35,28 @@ EXPECTED_ARCHIVES: List[Dict[str, object]] = [
         "filename": "Dove-Windows-x64.zip",
         "aliases": ("德芙Dove-Windows-x64.zip",),
         "label": "Windows x64 完整安装包",
-        "bytes": 411219946,
-        "sha256": "14f44bf912f884cef7a9d50831c4284b6fe4977c53da9e0a5f76e3648d8adced",
-        "root_prefix": "DoveRust-5f5c1dd8-Windows-x64/",
-        "internal_sha256sums": "DoveRust-5f5c1dd8-Windows-x64/SHA256SUMS.txt",
-        "expected_internal_count": 302,
+        "bytes": 410779937,
+        "sha256": "1608d07f4036a8d4f4d65a55248623d14a4df64b0d6abb11c0a97bc60129e918",
+        "root_prefix": "DoveRust-f8c76876-Windows-x64/",
+        "internal_sha256sums": "DoveRust-f8c76876-Windows-x64/SHA256SUMS.txt",
+        "expected_internal_count": 305,
     },
     {
         "key": "macos",
         "filename": "Dove-macOS.zip",
         "aliases": ("德芙Dove-macOS.zip",),
         "label": "macOS 双架构完整安装包 (arm64 + x64)",
-        "bytes": 212455045,
-        "sha256": "22131a7e1d30c72515732a2ce7bbc42369bc582b0fefd31aa56250a0123ca92f",
-        "root_prefix": "DoveRust-5f5c1dd8-macOS/",
-        "internal_sha256sums": "DoveRust-5f5c1dd8-macOS/SHA256SUMS.txt",
-        "expected_internal_count": 270,
+        "bytes": 212014991,
+        "sha256": "623a10e5e287d92e9286f7fcfbfd66308c9dab9e07b75cbd479dade8103e7f24",
+        "root_prefix": "DoveRust-f8c76876-macOS/",
+        "internal_sha256sums": "DoveRust-f8c76876-macOS/SHA256SUMS.txt",
+        "expected_internal_count": 273,
     },
     {
         "key": "source",
         "filename": "DoveRust-5f5c1dd8-.zip",
         "aliases": ("德芙DoveRust-5f5c1dd8-源码及验收工具.zip",),
-        "label": "Rust 源码及离线验收工具包",
+        "label": "Rust 源码及离线验收工具包（上一版 5f5c1dd8）",
         "bytes": 97335939,
         "sha256": "01b600f23695bf0b2b0427c38062d6d7a94f8b6d3b1c8a4d6a8144763fa605dc",
         "proof_json": "proof/source-sha256.json",
@@ -366,11 +367,11 @@ def verify_source_zip(zip_path: str, spec: Dict[str, object]) -> Tuple[bool, int
             frozen_member = "proof/frozen.json"
             if frozen_member in names_set:
                 frozen_obj = json.loads(zf.read(frozen_member).decode("utf-8"))
-                if frozen_obj.get("content") != CONTENT_ID:
+                if frozen_obj.get("content") != SOURCE_ID:
                     ok = False
-                    logs.append(f"  [失败] {frozen_member} 内容号不匹配：{frozen_obj.get('content')} != {CONTENT_ID}")
+                    logs.append(f"  [失败] {frozen_member} 内容号不匹配：{frozen_obj.get('content')} != {SOURCE_ID}")
                 else:
-                    logs.append(f"  [通过] 冻结快照核对：{frozen_member} 内容号确认为 {CONTENT_ID}")
+                    logs.append(f"  [通过] 冻结快照核对：{frozen_member} 内容号确认为 {SOURCE_ID}")
     except (zipfile.BadZipFile, json.JSONDecodeError, UnicodeDecodeError) as exc:
         return False, verified_files, logs + [f"  [失败] 源码压缩包或 JSON 账本解析失败：{exc}"]
 
@@ -381,7 +382,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     _configure_utf8_console()
 
     parser = argparse.ArgumentParser(
-        description="极致丝滑的AE插件-Dove德芙 (v3.4.0-5f5c1dd8) 官方发行包完整性与权限核验工具"
+        description="极致丝滑的AE插件-Dove德芙 (v3.4.0-f8c76876) 官方发行包完整性与权限核验工具"
     )
     parser.add_argument(
         "--dir",
@@ -416,7 +417,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         if not m_ok:
             overall_ok = False
     else:
-        print("[提示] 当前目录未放置外部 SHA256SUMS.txt，直接采用内置 5f5c1dd8 冻结基准校验")
+        print("[提示] 当前目录未放置外部 SHA256SUMS.txt，直接采用内置 f8c76876 冻结基准校验")
 
     found_archives = 0
     passed_archives = 0

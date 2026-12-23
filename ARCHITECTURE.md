@@ -1,5 +1,7 @@
 # 深度工程架构与数学机制说明（`ARCHITECTURE.md`）
 
+> 本文写的是仓库 `source/` 里的源码，版本是 `5f5c1dd8`。现在发布的安装包是 `f8c76876`，源码还没有换成这一版。
+
 本文档面向系统工程师、Rust 开发者与 Adobe After Effects 插件研发人员，详述 **`极致丝滑的AE插件-Dove德芙`**（`v3.4.0-5f5c1dd8`，内部构建空间 `com.local.dove.rust/3.4.0`）的源码目录拓扑、6 个核心 Rust Crate、4 个 WebAssembly 内核、DirectML / Core ML 双端 AI 推理管线、20 个严格 ES3 ExtendScript 宿主模块、14 支实拍样片（8,894 帧）运动学结论，以及确定性离线重建与像素级差分回归体系。
 
 ---
