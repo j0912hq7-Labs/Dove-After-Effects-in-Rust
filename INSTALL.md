@@ -1,6 +1,6 @@
 # 安装、升级、版本回退与排障指南（`INSTALL.md`）
 
-本文档适用于 **`极致丝滑的AE插件-Dove德芙`** 正式候选发行版 **`v3.4.0-5f5c1dd8`**（扩展标识 `com.local.dove.rust`，内部兼容号 `3.4.0`，内容指纹 `5f5c1dd8`）。
+本文档适用于 **`极致丝滑的AE插件-Dove德芙`** 正式候选发行版 **`v3.4.0-f8c76876`**（扩展标识 `com.local.dove.rust`，内部兼容号 `3.4.0`，内容指纹 `f8c76876`）。源码目录和源码包仍是上一版 `5f5c1dd8`。
 
 双平台安装包均采用**按当前用户隔离的受管事务安装器（`Installer/setup.cjs`）**：随包附带所需 Node.js 运行时与本地 AI 模型，**无需管理员（Root）权限，无需联网下载任何依赖，不触碰本机已有的旧版德芙插件，也不暗中篡改操作系统或 Adobe 安全首选项**。
 
@@ -23,26 +23,26 @@
 
 | 项目 | Windows x64 要求 | macOS（Apple Silicon `arm64` & Intel `x64`）要求 |
 | :--- | :--- | :--- |
-| **Adobe 宿主版本** | After Effects **2022–2027**（`AEFT [22.0, 99.9]`，CEP `CSXS 11.0+`） | After Effects **2022–2027**（`AEFT [22.0, 99.9]`，CEP `CSXS 11.0+`） |
+| **Adobe 宿主版本** | 清单允许 After Effects 2022–2027（`AEFT [22.0, 99.9]`，CEP `CSXS 11.0+`），**实际测过的只有 AE 2027** | 清单允许范围相同，**还没有在真的 Mac 上测过** |
 | **操作系统版本** | Windows 10 / Windows 11（64 位） | 普通模式支持主流 macOS；**Roto 抠像与单目深度要求 macOS 14（Sonoma）及以上** |
-| **磁盘预留空间** | 至少 **`600 MB`** 可用空间（用于解压包、启用扩展及受管版本备份） | 至少 **`450 MB`** 可用空间（用于解压包、启用扩展及受管版本备份） |
+| **磁盘预留空间** | 至少 **`1.5 GB`** 可用空间（用于解压包、启用扩展及受管版本备份） | 至少 **`1 GB`** 可用空间（用于解压包、启用扩展及受管版本备份） |
 | **内置 AI 加速后端** | ONNX Runtime **DirectML GPU**（IS-Net + Depth Anything V2，支持回退 CPU） | 原生 **`PeiBaoFlowRoto`**（调用系统 Apple Vision + Core ML `DepthAnythingV2SmallF16`） |
 | **外部依赖需求** | **零外部依赖**（随包内置 `DoveRust/bin/win/node/node.exe`） | **零外部依赖**（随包内置 `arm64` 与 `x64` 双架构原生 `node`） |
 
 > [!WARNING]
-> **平台验收状态说明**：Windows 包已在真实 Windows AE 2027（`27.0x78`）完成从最终 ZIP 解压、全新安装、并存、升级、回退、停用、恢复、DirectML 推理与 4K 成片闭环验收。macOS 包已完成确定性双构建核对、`271` 个包内文件哈希校验、`0755` 权限位审计与 `54` 项安装状态机离线模拟验证，**尚未在物理 Apple Silicon / Intel Mac 的真实 AE 宿主上完成实机签收**。建议首次使用时务必先复制一份 `.aep` 工程副本进行验证。
+> **平台验收状态说明（`f8c76876`）**：Windows 包已装进 AE 2027（`27.0x78`），装好的 `268` 个文件与安装包逐一相同；在真素材上点过 5 张转场和 1 条运镜，删除后图层数和项目数都回到原样。升级、停用、恢复和回退在隔离的用户目录里跑过，都通过。**待验**：导出、保存重开、撤销，以及 AE 2027 以外的版本。macOS 包核对过 `273` 个包内文件的哈希和 `0755` 权限位，`54` 项安装流程在 Windows 上离线模拟通过，**还没有在 Apple 芯片或 Intel 的真 Mac 上装过、跑过**。第一次用，请先复制一份 `.aep` 工程副本。
 
 ---
 
 ## 2. 下载与离线 SHA-256 完整性校验
 
-请从官方 Release [`v3.4.0-5f5c1dd8`](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/tag/v3.4.0-5f5c1dd8) 下载对应系统的压缩包，并在解压前核对精确字节数与 SHA-256 指纹：
+请从官方 Release [`v3.4.0-f8c76876`](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/tag/v3.4.0-f8c76876) 下载对应系统的压缩包，并在解压前核对精确字节数与 SHA-256 指纹：
 
 | 发行资产与文件名 | 精确大小（字节） | SHA-256 校验值 | 直接下载 |
 | :--- | ---: | :--- | :---: |
-| **Windows x64 完整安装包**<br>`Dove-Windows-x64.zip` | `411,219,946` | `14f44bf912f884cef7a9d50831c4284b6fe4977c53da9e0a5f76e3648d8adced` | [下载 ↓](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/Dove-Windows-x64.zip) |
-| **macOS 双架构完整安装包**<br>`Dove-macOS.zip` | `212,455,045` | `22131a7e1d30c72515732a2ce7bbc42369bc582b0fefd31aa56250a0123ca92f` | [下载 ↓](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/Dove-macOS.zip) |
-| **源码及离线验收工具包**<br>`DoveRust-5f5c1dd8-.zip` | `97,335,939` | `01b600f23695bf0b2b0427c38062d6d7a94f8b6d3b1c8a4d6a8144763fa605dc` | [下载 ↓](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/DoveRust-5f5c1dd8-.zip) |
+| **Windows x64 完整安装包**<br>`Dove-Windows-x64.zip` | `410,779,937` | `1608d07f4036a8d4f4d65a55248623d14a4df64b0d6abb11c0a97bc60129e918` | [下载 ↓](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-Windows-x64.zip) |
+| **macOS 双架构完整安装包**<br>`Dove-macOS.zip` | `212,014,991` | `623a10e5e287d92e9286f7fcfbfd66308c9dab9e07b75cbd479dade8103e7f24` | [下载 ↓](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-macOS.zip) |
+| **源码及离线验收工具包（上一版 `5f5c1dd8`）**<br>`DoveRust-5f5c1dd8-.zip` | `97,335,939` | `01b600f23695bf0b2b0427c38062d6d7a94f8b6d3b1c8a4d6a8144763fa605dc` | [下载 ↓](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/DoveRust-5f5c1dd8-.zip) |
 
 ### 方式一：使用仓库自带 `verify.py` 一键深度核验（推荐）
 
@@ -77,7 +77,7 @@ shasum -a 256 "Dove-macOS.zip"
 > **操作前必做**：先在 After Effects 中保存当前工程，**完全退出 After Effects 主程序以及所有后台 `aerender.exe` / `aerendercore.exe` 进程**。安装器在写入前会调用系统 `tasklist.exe` 检查宿主状态；若检测到 AE 仍在运行会立即中止退出，请正常关闭 AE 后重试，切勿在任务管理器中强杀正在写盘的 AE。
 
 1. **完整解压到本地普通短路径**
-   右键 `Dove-Windows-x64.zip` 选择「全部解压缩」，解压到普通本地磁盘短路径（例如 `D:\DovePackages\DoveRust-5f5c1dd8-Windows-x64\`）。
+   右键 `Dove-Windows-x64.zip` 选择「全部解压缩」，解压到普通本地磁盘短路径（例如 `D:\DovePackages\DoveRust-f8c76876-Windows-x64\`）。
    - **严禁**不解压直接在压缩软件预览窗口里双击 `.cmd`；
    - **严禁**将解压目录放在符号链接（Symlink）、NTFS 目录联接点（Junction / `ReparsePoint`）、OneDrive 虚拟占位目录或网络映射盘上（启动器会逐级检查父目录 `ReparsePoint` 属性并拒绝运行）；
    - **严禁**手工将里面的 `DoveRust` 文件夹直接复制进 CEP `extensions` 目录——直接拷贝无法建立受管版本索引，后续升级与回退会因为「未登记目录」而触发保护拦截；
@@ -90,7 +90,7 @@ shasum -a 256 "Dove-macOS.zip"
 
 3. **运行 `安装或升级.cmd`**
    双击 **`安装或升级.cmd`**，确认终端显示：
-   - 构建内容号：`5f5c1dd8`
+   - 构建内容号：`f8c76876`
    - 状态输出：`安装成功。`（若为旧版受管 Rust 插件升级，则显示 `已升级，原版保留在备份目录。`）
    - 实际写入路径如下：
      - **CEP 启用扩展目录**：`%APPDATA%\Adobe\CEP\extensions\DoveRust`
@@ -107,7 +107,7 @@ shasum -a 256 "Dove-macOS.zip"
    完全退出 After Effects（`⌘Q`）以及后台 `aerender` 进程（安装器会通过 `/bin/ps -axco comm=` 核查）。
 
 2. **使用访达「归档实用工具」完整解压**
-   在访达（Finder）中直接双击 `Dove-macOS.zip`，使用 macOS 系统内置的**归档实用工具（Archive Utility）**完整解压到本地普通目录（例如 `~/Downloads/DoveRust-5f5c1dd8-macOS/`）。
+   在访达（Finder）中直接双击 `Dove-macOS.zip`，使用 macOS 系统内置的**归档实用工具（Archive Utility）**完整解压到本地普通目录（例如 `~/Downloads/DoveRust-f8c76876-macOS/`）。
    - 访达内置解压会自动保留 ZIP `external_attr` 中封装的 **`0755`（`rwxr-xr-x`）可执行权限位**；
    - 请勿在符号链接路径或云盘同步虚拟目录下运行脚本（启动器会比对 `pwd -L` 与 `pwd -P`）。
 
@@ -130,7 +130,7 @@ shasum -a 256 "Dove-macOS.zip"
    如果因使用第三方解压软件导致权限位丢失（报错 `缺少执行权限，请使用访达的归档实用工具重新解压`），优先删掉解压目录并用访达重新解压；或在核对完 ZIP 的 SHA-256 无误后，在终端执行：
 
    ```bash
-   cd ~/Downloads/DoveRust-5f5c1dd8-macOS
+   cd ~/Downloads/DoveRust-f8c76876-macOS
    chmod 0755 *.command \
      DoveRust/bin/mac/PeiBaoFlowRoto \
      DoveRust/bin/mac/node/arm64/node \
@@ -139,7 +139,7 @@ shasum -a 256 "Dove-macOS.zip"
 
 4. **依次运行 `校验文件.command` 与 `安装或升级.command`**
    - 双击 **`校验文件.command`**，确认输出 `安装包完整，未改动系统。`
-   - 双击 **`安装或升级.command`**，确认内容号为 `5f5c1dd8` 且安装完成。安装器在 macOS 下会保留扩展属性并在落盘后再次校验全部可执行文件的 `0111` 执行位。
+   - 双击 **`安装或升级.command`**，确认内容号为 `f8c76876` 且安装完成。安装器在 macOS 下会保留扩展属性并在落盘后再次校验全部可执行文件的 `0111` 执行位。
    - 实际写入路径如下：
      - **CEP 启用扩展目录**：`~/Library/Application Support/Adobe/CEP/extensions/DoveRust`
      - **受管版本备份与事务仓库**：`~/Library/Application Support/DoveRust-Packages`
@@ -209,7 +209,7 @@ killall cfprefsd 2>/dev/null || true
 | :--- | :---: | :--- |
 | **`校验文件`** | `check` | **纯只读**。校验当前解压包内 `SHA256SUMS.txt`、全部共享文件、平台二进制及安装器自身完整性，绝不触碰 CEP 目录。 |
 | **`查看状态`** | `status` | **纯只读**。输出当前「使用中」「已停用」「可回退」的内容号，检查启用目录与 `DoveRust-Packages` 受管备份的哈希一致性，并检测是否存在未决 `Pending` 事务。 |
-| **`安装或升级`** | `install` | 全新安装当前版本；若已安装旧版 `DoveRust`，自动将旧版完整移入 `DoveRust-Packages/versions/<旧内容号>` 备份后再原子切换至新版；若当前已启用同内容号 `5f5c1dd8`，仅做全文件哈希复核，不重复拷贝；若遇到逐文件哈希与本包 100% 相同的未登记目录，将其安全纳管。 |
+| **`安装或升级`** | `install` | 全新安装当前版本；若已安装旧版 `DoveRust`，自动将旧版完整移入 `DoveRust-Packages/versions/<旧内容号>` 备份后再原子切换至新版；若当前已启用同内容号 `f8c76876`，仅做全文件哈希复核，不重复拷贝；若遇到逐文件哈希与本包 100% 相同的未登记目录，将其安全纳管。 |
 | **`回退`** | `rollback` | 在「当前启用版本」与「上一个受管版本」之间原子交换。**再运行一次 `回退` 即可撤销刚才的回退**。若需跳回更早的历史版本，直接运行对应旧版解压包里的 `安装或升级` 即可。回退插件不会修改您的 `.aep` 项目文件。 |
 | **`停用`** | `disable` | 将当前启用的 `DoveRust` 完整移出 `Adobe/CEP/extensions/` 扫描目录，暂存于 `DoveRust-Packages` 受管备份中。已保存工程里的效果图层与关键帧仍然保留，适合排查纯净 AE 环境。 |
 | **`恢复`** | `restore` | ① 正常状态下：将上次通过 `停用` 移走的版本原样移回 CEP 扩展目录并复核全部文件哈希；<br>② 异常中断后：核查并收尾或回滚未决的 `Pending` 切换事务（见 6.3 节）。*提示：若已停用且准备换装另一版本，请先运行 `恢复`，再运行目标版本包的 `安装或升级`。* |
@@ -235,7 +235,7 @@ killall cfprefsd 2>/dev/null || true
 
 1. **复制一份测试工程副本**：在您的某个测试 `.aep` 副本中打开一个有运动画面的合成（确认面板底部连接状态圆点变绿，顶部跟随显示当前合成与帧号）；
 2. **点一次普通模式「闪白」**：将时间线指针对准任意画面动作点，保持「普通」模式，点击转场库中的 **`闪白`**，观察点击瞬间是否有进度反馈、播放时底层画面运动是否依然连续无停帧；
-3. **测试 `1%` 微调、`0%` 归零与按住看原片**：在调节页将主强度拉到 `1%` 看微弱增量，再拉到 `0%`（此时画面应与未加效果的原片完全一致），调回 `55%` 后长按预览窗「看原片」对照，按 `Ctrl+Z` / `⌘Z` 验证单步原生撤销；
+3. **测试 `1%` 微调、`0%` 归零与按住看原片**：在调节页将主强度拉到 `1%` 看微弱增量，再拉到 `0%`（104 张转场里有 100 张在 AE 2027 的 8 位测试画面上和原片逐字节相同；另外 4 张主体卡在测试的那个位置会拒绝执行），调回 `55%` 后长按预览窗「看原片」对照，按 `Ctrl+Z` / `⌘Z` 试一次撤销（这一版还没有专门测过撤销，建议在工程副本里试）；
 4. **验证丝滑模式（可选）**：若需使用 Roto 主体抠像或景深/光流丝滑增强（macOS 需 14+），开启「丝滑」开关测试一张 **`主体描边发光`** 或 **`亮部先行`**，确认本机 DirectML / Core ML 推理正常返回。
 
 ---

@@ -1,8 +1,8 @@
 # 第三方开源许可声明、模型溯源与组件致谢（NOTICE）
 
-本项目为 **极致丝滑的AE插件-Dove德芙**（CEP 扩展标识：`com.local.dove.rust`，兼容版本号：`3.4.0`，内容冻结号：`5f5c1dd8`，对应发行标签：`v3.4.0-5f5c1dd8`）。
+本项目为 **极致丝滑的AE插件-Dove德芙**（CEP 扩展标识：`com.local.dove.rust`，兼容版本号：`3.4.0`，内容冻结号：`f8c76876`，对应发行标签：`v3.4.0-f8c76876`）。仓库里的 `source/` 目录和源码包是上一版 `5f5c1dd8`。
 
-本文件依据冻结构建审计档案（`licensing/profiles/5f5c1dd8/profile.json`、`cargo-evidence.json` 及随包附带的 `Notices/` 目录原文）编写，完整说明第一方自研架构与媒体资产、随各平台安装包分发的第三方运行时、人工智能视觉模型、Rust Crates 依赖以及公开学术语料致谢。
+本文件依据冻结构建审计档案（`licensing/profiles/f8c76876/profile.json`、`cargo-evidence.json` 及随包附带的 `Notices/` 目录原文）编写，完整说明第一方自研架构与媒体资产、随各平台安装包分发的第三方运行时、人工智能视觉模型、Rust Crates 依赖以及公开学术语料致谢。
 
 ---
 
@@ -12,13 +12,26 @@
 2. **溯源与授权核对状态披露**：当前构建的内部许可清查标记为 **部分完成（`releaseClearance: incomplete`）**：
    - 第一方 Rust / WebAssembly 内核、CEP 前端、ExtendScript (ES3) 宿主脚本及 121 张巧克力实机演示图集均由项目第一方原创构建；
    - Node.js、Rust 标准库、5 个实际链接的 Cargo Crates、ONNX Runtime 核心库以及 `json2.js` 的官方许可证与第三方通知原文均已随包完整保留；
-   - 由历史开发包继承的部分二进制模型权重（Windows 端 `isnet-general-use.onnx`、`depth-anything-v2-small.onnx`；macOS 端 `DepthAnythingV2SmallF16.mlpackage` 的具体转换链记录）、Windows DirectX / DirectML 图形运行库（`DirectML.dll`、`dxcompiler.dll`、`dxil.dll`）以及 macOS 原生辅助可执行文件（`PeiBaoFlowRoto`）仍存在待补充核实的原始转换记录或独立重分发条款。在就上述特定二进制文件取得明确的独立授权依据前，请将其保留为本地研究与测试材料，勿擅自移除本声明或宣称已获商业转授权。
+   - 2026-12-24 对照官方来源核对过六样随包二进制，结果见下一节。四样找到了官方来源和许可；**主体分割模型的权重条款、macOS 辅助程序 `PeiBaoFlowRoto` 的来源没有找到依据**。在取得依据前，请只把这两样当作本地研究和测试材料。
+
+### 官方来源核对（2026-12-24）
+
+| 随包文件 | 官方来源 | 核对结果 | 许可 |
+|---|---|---|---|
+| `DirectML.dll` | NuGet `Microsoft.AI.DirectML` 1.15.4，`bin/x64-win` | 去掉数字签名后逐字节相同，只有签名不同 | 微软 DirectML 许可条款：第 1(a) 条允许随自己开发的应用分发，仅限 Windows 和 Xbox |
+| `dxcompiler.dll`、`dxil.dll` | NuGet `Microsoft.Direct3D.DXC` 1.8.2502.8，`bin/x64` | 去掉数字签名后逐字节相同，只有签名不同 | 微软 DirectX Shader Compiler 许可条款（`LICENSE-MS.txt`，另附 LLVM 和 MIT 文本）：可分发代码须随自己的应用提供，并要求使用者接受同等保护条款 |
+| `depth-anything-v2-small.onnx` | Hugging Face `onnx-community/depth-anything-v2-small`，`onnx/model.onnx` | SHA-256 相同 | Apache-2.0 |
+| `DepthAnythingV2SmallF16.mlpackage` | Hugging Face `apple/coreml-depth-anything-v2-small` | 模型和权重的 SHA-256 都相同 | Apache-2.0 |
+| `isnet-general-use.onnx` | GitHub `danielgatis/rembg`，Release `v0.0.0` | 与 rembg 源码里登记的 MD5 相同 | **待验**：DIS 仓库写明 Apache-2.0 覆盖代码和评测，没有单独写权重；训练数据 DIS5K 另有使用条款 |
+| `PeiBaoFlowRoto` | 没有找到 | 没有公开来源可以对照 | **待验** |
+
+DirectML 与 DirectX Shader Compiler 的条款适用于使用本安装包的每个人，原文在各自 NuGet 包的 `LICENSE.txt` 和 `LICENSE-MS.txt`。
 
 ---
 
 ## 二、第一方自研组件架构与自制媒体资产
 
-构建内容号 `5f5c1dd8` 的核心交互、曲线几何、时间重映射采样、音画对齐与宿主合成编排均由第一方代码实现：
+构建内容号 `f8c76876` 的核心交互、曲线几何、时间重映射采样、音画对齐与宿主合成编排均由第一方代码实现：
 
 ### 1. Rust + WebAssembly 确定性计算内核（`rustc 1.100.1`，提交 `20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`）
 
@@ -30,21 +43,21 @@
 | ↳ 静态编入 `engine.wasm` | `dove-heritage` (`heritage-core/`) | — | 清单哈希 `d40c0541…` | 历史光效/故障配方规划与逐通道控制生成 |
 | ↳ 静态编入 `engine.wasm` | `dove-shot-clock` (`crates/shot-clock/`) | — | 清单哈希 `9c03844f…` | 独立剪裁域源时间采样与倒放/变速防重影核验（`#![forbid(unsafe_code)]`） |
 | ↳ 静态编入 `engine.wasm` | `dove-preview-size` (`crates/preview-size/`) | — | 清单哈希 `27fea829…` | 降采样预览帧几何边界与内存上限校验（`#![forbid(unsafe_code)]`） |
-| `DoveRust/wasm/vision.wasm` | `dove-vision` (`vision-core/`) | `107,957 B` | `01ba79ced272f6b5b388e317814dae55c265256da0d5a8dbc90e127b4a67cdea` | 主体掩膜形态学、运动场、逆深度归一化、分块采样与有界推理缓存（零第三方 Crate） |
+| `DoveRust/wasm/vision.wasm` | `dove-vision` (`vision-core/`) | `135,835 B` | `2276f858304c2766c2756898fdf8e0ec26d5ecc8ab2294f1273440dc6a4d9b94` | 主体掩膜形态学、运动场、逆深度归一化、分块采样与有界推理缓存（零第三方 Crate） |
 | `DoveRust/wasm/audio.wasm` | `dove-audio` (`audio-core/`) | `86,908 B` | `bfef953f12b32998f081ac91c51b333f0d67227b7a0293ab209b4f2daaf5de59` | PCM 音频能量包络、起音重拍检测与采样时钟分析（零第三方 Crate） |
 | `DoveRust/wasm/audio-hints.wasm` | `dove_audio_hints` (`audio-core/hints/`) | `36,727 B` | `1faa5f15a717b2a3589f1fdf473021dc5023960d87e51c02476522a41a59210a` | 由 `rustc` 直接编译的可选节拍提示线性分类权重模块（零 Cargo 依赖） |
 | `DoveRust/bin/win/dove-headroom.exe` | 第一方 Windows 探针 | `871,936 B` | `7bdd4f08db44344b52e300e2fc68c0ffe46c47983635a8ca7347fbf6fb0a5525` | Windows 本地物理与可用内存余量探针（仅随 Windows 包提供） |
 
-> 注：源码及验收工具包（`DoveRust-5f5c1dd8-.zip`，本地源包名 `德芙DoveRust-5f5c1dd8-源码及验收工具.zip`）内另含不随 CEP 插件安装的离线像素校验器 `dove-pixel-proof`（`qa/pixel-proof/`）与独立菜单驱动的 AEGP 取帧实验工程 `dove-native-preview`（`native-preview/`）。
+> 注：源码及验收工具包（上一版 `5f5c1dd8`，`DoveRust-5f5c1dd8-.zip`，本地源包名 `德芙DoveRust-5f5c1dd8-源码及验收工具.zip`）内另含不随 CEP 插件安装的离线像素校验器 `dove-pixel-proof`（`qa/pixel-proof/`）与独立菜单驱动的 AEGP 取帧实验工程 `dove-native-preview`（`native-preview/`）。
 
 ### 2. CEP Atelier 交互界面与 ExtendScript (ES3) 宿主薄桥
 
-- **跨平台共享面板资产（227 份文件）**：含 `CSXS/manifest.xml`、`index.html`、`camera.html`、6 份 `css/*.css` 样式表、69 份 `js/*.{js,cjs}` 面板与本地 Worker 调度代码、4 份矢量徽标以及 121 张实机预览雪碧图。
+- **跨平台共享面板资产**：含 `CSXS/manifest.xml`、`index.html`、`camera.html`、6 份 `css/*.css` 样式表、69 份 `js/*.{js,cjs}` 面板与本地 Worker 调度代码、4 份矢量徽标以及 121 张实机预览雪碧图。
 - **20 个第一方严格 ES3 宿主脚本（`DoveRust/jsx/*.jsx`）**：运行于 After Effects 主线程，负责时间线剪口探测、单操作人独占锁、32-bit float HDR 原色保护、$R^T$ 3D 摄像机逆运动学关键帧落层、工程世代号防串改与单步原生撤销（Undo Group）。
 
 ### 3. 第一方自制巧克力预览图集（`DoveRust/img/studio/*.png`）
 
-- 包含 104 张效果库预览图集与 17 张 3D 摄像机运镜预览图集，合计 **121 张静音 RGB PNG 雪碧图**（单张尺寸 `1728×324`，按 `6 列 × 2 行` 排列每张卡在 After Effects 中的 `12` 帧 `288×162` 实机输出，总计 `1,452` 帧，批次号 `cocoa4`）。
+- 包含 104 张效果库预览图集与 17 张 3D 摄像机运镜预览图集，合计 **121 张静音 RGB PNG 雪碧图**（单张尺寸 `1728×324`，按 `6 列 × 2 行` 排列每张卡在 After Effects 中的 `12` 帧 `288×162` 实机输出，总计 `1,452` 帧，批次号 `cocoa5`）。
 - 原始三维巧克力流体与块面测试镜头由项目团队自行建模、布光与渲染，不包含任何第三方影视片段、音频或用户工程。
 
 ---
@@ -71,7 +84,7 @@
   - `DirectML.dll`（版本 `1.15.4+241025-1615.1.dml-1.15.fac7597`，`18,527,584 B`，SHA-256：`234e8898778cdec88d3cb0539508273494082812c968699f3de665a018971625`）
   - `dxcompiler.dll`（版本 `1.8.2502.8`，`17,986,360 B`，SHA-256：`593d42df78c7f9cbd97c1374af107cfe20985759f98b77afc1448fe41ee3cc76`）
   - `dxil.dll`（版本 `1.8.2502.8`，`1,508,664 B`，SHA-256：`cf9a3981263f8ec30c9905d136eeaf4b4573209c602198671b958ec86905dea8`）
-  - 合规说明：以上三份 DLL 文件带有 `© Microsoft Corporation. All rights reserved.` 版权标记，系由历史版本包继承；对应的微软独立发行包可再分发清单与附加通知仍在核实，请勿仅凭 ONNX Runtime 的 MIT 许可证推断此三份文件的再分发授权。
+  - 合规说明：三份 DLL 与微软官方 NuGet 包里的同版本文件只差数字签名，分发条款见上面的“官方来源核对”。ONNX Runtime 的 MIT 许可不覆盖这三份文件。
 
 ### 3. macOS 视觉与 Core ML 辅助程序 `PeiBaoFlowRoto`（仅 macOS 包携带）
 
@@ -91,7 +104,7 @@
 
 - **随包文件**：`DoveRust/bin/win/model/isnet-general-use.onnx`（`178,648,008 B`，SHA-256：`60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a`，ONNX IR v7，导出记录 `pytorch 1.13.1` / `opset 13`）。
 - **上游算法与论文致谢**：Xuebin Qin, Hang Dai, Xiaobin Hu, Deng-Ping Fan, Ling Shao, Luc Van Gool, *"Highly Accurate Dichotomous Image Segmentation"* (ECCV 2022)，上游代码仓库：<https://github.com/xuebinqin/DIS>（代码仓库声明 Apache-2.0）。
-- **权重溯源说明**：当前 `.onnx` 文件顶层未内嵌许可证元数据，其与上游原始检查点的字节转换链及权重重分发条件仍处于待核实状态；上游源码许可不单独构成该 ONNX 权重二进制的授权证明。
+- **权重溯源说明**：文件与 `danielgatis/rembg` Release `v0.0.0` 登记的 MD5（`fc16ebd8b0c10d971d3513d564d01e29`）相同。上游没有单独写明权重的再分发条款，仍是待验；源码许可不能单独证明权重可以再分发。
 
 ### 2. Depth Anything V2 Small 单目深度估计模型（Windows & macOS 端景深与空间视差）
 
@@ -102,7 +115,7 @@
   - `Data/com.apple.CoreML/weights/weight.bin`（`49,419,072 B`，SHA-256：`fa60d9b6a155734f59029ebb882fd54e549bfaee3539c1a9cbd2cbbab64a0fed`）
   - Core ML 模型内嵌元数据记录：版本 `2.0`（`2024-06`），署名 `Original Paper: Lihe Yang et al. (Depth Anything V2)`，许可证字段 `Apache 2`（包内随附 `Notices/models/Apache-2.0.txt`）。
 - **上游算法与论文致谢**：Lihe Yang, Bingyi Kang, Zilong Huang, Zhen Zhao, Xiaogang Xu, Jiashi Feng, Hengshuang Zhao, *"Depth Anything V2"* (NeurIPS 2024)，上游项目：<https://github.com/DepthAnything/Depth-Anything-V2>（Depth-Anything-V2-Small 上游声明 Apache-2.0）。
-- **权重溯源说明**：Windows ONNX 与 macOS Core ML FP16 转换包的具体转换脚本、原始发布包对应哈希及修改说明仍在按 `Notices/README.md` 补充核对。
+- **权重溯源说明**：Windows 的 ONNX 与 `onnx-community/depth-anything-v2-small` 的 `onnx/model.onnx` SHA-256 相同；macOS 的模型和权重与 `apple/coreml-depth-anything-v2-small` 的 SHA-256 相同。两个来源都标明 Apache-2.0。
 
 ### 3. 可选节拍提示统计权重与 CC BY 4.0 公开语料署名（`wasm/audio-hints.wasm`）
 
