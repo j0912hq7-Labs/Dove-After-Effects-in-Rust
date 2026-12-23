@@ -1,100 +1,133 @@
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/title-ko-dark.svg"><img width="846" src="docs/readme/title-ko-light.svg" alt="장면은 바뀌고, 움직임은 이어집니다"></picture></h3>
+<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/hero-still.webp"><img width="100%" src="docs/readme/hero.webp" alt="샴페인색 리본이 초콜릿 판을 쓸고 지나가며 효과 121개를 드러낸다"></picture></a></p>
 
-<p align="center">Dove는 After Effects용 전환 및 카메라 플러그인입니다. 효과는 121가지이고 계산 엔진은 Rust로 다시 작성했습니다. 재생 헤드를 세운 프레임에서 변화가 가장 강해지고, 컷 앞뒤에서 자동차는 계속 달립니다.</p>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/title-ko-dark.svg"><img width="846" src="docs/readme/title-ko-light.svg" alt="컷이 녹는다"></picture></h1>
 
-<p align="center"><a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-Windows-x64.zip"><b>Windows용 받기</b></a> &nbsp;·&nbsp; <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-macOS.zip"><b>macOS용 받기</b></a> &nbsp;·&nbsp; <a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#compare">브라우저에서 써 보기</a> &nbsp;·&nbsp; <a href="source/rust-next">소스 보기</a></p>
+<p align="center">After Effects용 전환과 카메라 무브 플러그인입니다. 효과 121개, 계산 코어는 Rust로 만들었습니다.<br>카드를 누르면 효과가 컷 위에 놓이고, 앞뒤 장면은 계속 움직입니다.</p>
 
-<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <b>한국어</b></p>
+<p align="center"><a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-Windows-x64.zip"><img width="49%" src="docs/readme/get-win-ko.svg" alt="Windows용 받기, 392 MB"></a> <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-macOS.zip"><img width="49%" src="docs/readme/get-mac-ko.svg" alt="macOS용 받기, 202 MB"></a></p>
 
-<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#compare"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/pan-still.webp"><img width="100%" src="docs/readme/pan.webp" alt="액체 금속이 화면 속 자동차 장면을 쓸고 지나가면 다른 장면이 나타납니다"></picture></a></p>
+<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#effects"><b>사이트에서 한 조각 떼어 보기</b></a> &nbsp;·&nbsp; <a href="README.md">中文</a> · <a href="README.en.md">English</a> · <b>한국어</b></p>
 
-<p align="center"><sub>이 액체 금속은 페이지를 위해 만든 3D 애니메이션이며 플러그인 효과가 아닙니다. 실제 효과는 바로 아래에서 직접 써 볼 수 있습니다.</sub></p>
 
-<br>
+## 무엇이 바뀌었나
 
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/wall-ko-dark.svg"><img width="846" src="docs/readme/wall-ko-light.svg" alt="효과 121가지를 한 벽에"></picture></h3>
 
-<p align="center">모든 칸은 AE 2027에서 실제로 렌더링한 화면입니다. 칸마다 12프레임, 모두 1,452프레임입니다. 벽을 누르면 웹사이트에서 효과별 이름과 작동 방식을 볼 수 있습니다. 이름과 설명은 플러그인과 같은 중국어입니다.</p>
+<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#new"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/panel-still.webp"><img width="100%" src="docs/readme/panel.webp" alt="금색 선이 이전 패널을 밀어내고 초콜릿색 새 패널이 나타난 뒤 조절, 곡선, 흔들림을 차례로 보여 준다"></picture></a></p>
 
-<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#effects"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/wall-still.webp"><img width="100%" src="docs/readme/wall.webp" alt="효과 121가지를 한 벽에"></picture></a></p>
+- **패널** 금속 회색을 코코아색으로 바꿨습니다. 자주 쓰는 슬라이더를 앞에 두고 나머지는 리듬, 드러남, 빛, 질감으로 묶었습니다
+- **아이콘** 초콜릿 한 조각과 리본 하나 <img height="22" align="top" src="docs/media/ui/icon-old.svg" alt=""> → <img height="22" align="top" src="docs/favicon.svg" alt="">
+- **속도** 클릭에서 조절까지 중앙값 5.2초에서 1.2초로
+- **화면** 카드 27장에서 반투명 픽셀이 더 새지 않습니다
+- **컷** 스마트 매치, 잉크 번짐, 그라데이션 와이프가 더 이상 한 프레임 뒤로 튀지 않습니다
+- **미리보기** 121장을 모두 AE 2027에서 다시 렌더링했습니다
 
-<div align="center">
 
-| 장면 연결 | 영화 조명 | 유체 광학 | AI 피사체 | 글리치와 시간 | 3D 카메라 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| 19 | 20 | 28 | 10 | 27 | 17 |
+## 얼마나 빠른가
 
-</div>
 
-<p align="center"><a href="EFFECTS.md"><b>전체 매개변수</b></a></p>
+<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#speed"><img width="100%" src="docs/readme/race-ko.svg" alt="같은 카드에서 새 버전은 1.2초, 이전 버전은 5.2초 만에 조절할 수 있다. 속도는 이전의 4.3배"></a></p>
 
-<br>
+- **75밀리초** 값을 바꾸고 화면이 안정될 때까지의 중앙값. 이전에는 102밀리초였습니다.
+- **50밀리초 이내** 슬라이더를 30초 동안 끌어도 모든 프레임이 이 안에 듭니다.
+- **1번** 얼마나 오래 끌든 손을 뗄 때 AE에 한 번만 씁니다.
 
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/curve-ko-dark.svg"><img width="846" src="docs/readme/curve-ko-light.svg" alt="컷에서 가장 빠르게"></picture></h3>
+**어디서 줄였나**
 
-<p align="center">자동차 영상과 뮤직비디오 14편을 프레임 단위로 재 봤습니다. 8,894프레임에 컷은 157개였습니다. 전환 길이의 중앙값은 133.3밀리초, 60fps에서 약 8프레임입니다. 기본 곡선 “실크”는 이 값을 따릅니다. 천천히 출발해 컷을 빠르게 지나고 안정적으로 멈춥니다.</p>
+1. 색 600점을 읽을 때 한 점을 세 번 계산하던 것을 한 번으로 줄였습니다. 1.61초가 0.56초가 되었습니다.
+2. 메모리 확인이 앞을 막지 않고 화면을 가져오는 동안 돌아갑니다.
+3. 같은 컷에서 다른 카드를 누르면 앞서 한 분석을 이어 씁니다.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/silk-ko-dark.svg"><img width="846" src="docs/readme/silk-ko-light.svg" alt="실크: 진행률 / 변화 속도"></picture></p>
+<sub>시험 조건: 4K 세로, 8비트, 임시 소재, AE 2027, 제 컴퓨터, 카드 5장, 버전마다 20번 클릭. 새 버전의 수치는 출시 직전 빌드에서 쟀습니다. 출시한 f8c76876은 실제 소재에서 21번 클릭해 중앙값 1.1초, 가장 느릴 때 2.1초였습니다.</sub>
 
-<br>
 
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/panel-ko-dark.svg"><img width="846" src="docs/readme/panel-ko-light.svg" alt="After Effects 안에서 바로"></picture></h3>
+## 얼마나 부드러운가
 
-<p align="center">패널은 타임라인 옆에 붙습니다. 효과를 누르면 컷 위에 조정 레이어를 만들어 줍니다. 레이어는 모두 계속 수정할 수 있고, 필요 없으면 패널에서 삭제하면 됩니다. 미리 보기 중에는 AE를 방해하지 않습니다.</p>
 
-<p align="center"><img width="100%" src="docs/media/ui/ae2027-live-workspace.webp" alt="오른쪽에 Dove 패널이 붙은 After Effects 2027 작업 영역"></p>
+<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#physics"><img width="100%" src="docs/readme/silk-ko.svg" alt="부드러움 곡선: 천천히 시작해 컷에서 빨라지고 안정되게 끝난다. 8프레임이 각각 얼마나 바뀌었는지 보여 준다"></a></p>
 
-| <img src="docs/media/ui/ui-library.webp" alt="전환 라이브러리, 효과 104가지"> | <img src="docs/media/ui/ui-curves.webp" alt="AE 키프레임과 주고받는 속도 곡선"> | <img src="docs/media/ui/ui-camera.webp" alt="3D 카메라 움직임 17가지"> |
-| :---: | :---: | :---: |
-| 전환 라이브러리, 효과 104가지 | AE 키프레임과 주고받는 속도 곡선 | 3D 카메라 움직임 17가지 |
+천천히 시작해 컷에서 빨라지고 안정되게 끝납니다. 곡선 하나에 점을 128개까지 넣을 수 있고 AE의 시간 리매핑도 읽습니다.
 
-<br>
+[**브라우저에서 강도를 조절하고, 곡선을 당기고, 한 프레임씩 넘겨 보세요**](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#physics)
 
-<p align="center">장면 시간, 속도 곡선, 화면 분석, 박자 감지는 Rust로 컴파일한 WebAssembly 모듈 4개가 계산합니다. 이번 빌드 f8c76876은 주로 화면을 고쳤습니다.</p>
 
-| 1.1초 | 100 / 104 | 27 | 121 |
-| :---: | :---: | :---: | :---: |
-| 카드를 누르고 슬라이더가 나올 때까지<br><sub>실제 영상, AE 2027, 제 컴퓨터. 카드 5개를 21번 누른 중앙값</sub> | 강도 0에서 원본과 바이트까지 동일<br><sub>AE 2027, 8비트, 자리표시자 화면, 마지막 수정을 넣기 전에 측정. 나머지 4개는 피사체 카드로, 테스트한 위치에서는 실행을 거부합니다</sub> | 개 카드가 불투명 영상을 투명하게 만들던 문제 해결<br><sub>화이트 플래시, 슬라이스, 액체 등. 원래 투명해야 하는 피사체 분리를 빼면 새 미리 보기에 반투명 픽셀이 없습니다</sub> | 개 미리 보기를 모두 다시 촬영<br><sub>각 12프레임, 모두 이번 빌드가 AE 2027에서 만든 화면입니다</sub> |
+## 무엇을 할 수 있나
 
-<p align="center">스마트 연결, 수묵, 그라데이션 와이프는 컷에서 더 이상 한 프레임 뒤로 튀지 않습니다.</p>
 
-<br>
+<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#effects"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/wall-still.webp"><img width="100%" src="docs/readme/wall.webp" alt="효과 36개가 동시에 재생된다. 모든 화면은 AE 2027에서 렌더링했다"></picture></a></p>
+
+<sub>효과 121개 가운데 36개입니다. 모든 화면은 AE 2027에서 렌더링했습니다.</sub>
+
+내용 연결 **19** · 시네마틱 조명 **20** · 유체 광학 **28** · AI 피사체 **10** · 글리치와 시간 **27** · 3D 카메라 **17**
+
+- **104 + 17** 전환 104개와 3D 카메라 무브 17개를 겹쳐 쓸 수 있습니다.
+- **100 / 104** 강도 0에서 원본과 바이트까지 같습니다. 8비트, 임시 소재, 출시 직전 빌드 기준입니다. 나머지 4장은 피사체 카드로, 시험한 위치에서 피사체를 따라가지 못해 이유를 알리고 원본을 그대로 두었습니다.
+- **32비트** 전환 104개 모두 밝기 3.0의 하이라이트를 지킵니다.
+
+[**효과 121개와 모든 설정 (중국어)**](EFFECTS.md)
+
+
+## 어떻게 업데이트했나
+
+
+<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#how"><img width="100%" src="docs/readme/seal-ko.svg" alt="카드 121장 중 27장에서 반투명 픽셀이 새다가 리본이 지나가면 모두 막힌다"></a></p>
+
+소재는 불투명한데 컷 근처 픽셀이 반투명해졌습니다. 주된 원인은 와이프가 왜곡과 함께 늘어나 다음 장면의 매트와 어긋난 것입니다. 화면이 나가기 전에 관문을 하나 두어, 소재가 불투명했다면 결과도 반드시 불투명하게 했습니다. 그리고 121장을 다시 렌더링해 픽셀마다 확인했습니다.
+
+<p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#how"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/readme/leak-still.webp"><img width="100%" src="docs/readme/leak.webp" alt="같은 프레임. 왼쪽은 고치기 전이라 회색 격자 같은 구멍이 있고, 오른쪽은 고친 후라 온전하다"></picture></a></p>
+
+<sub>가장 심한 프레임, 슬라이스 어긋남 8번째: 고치기 전에는 53,721픽셀이 샜고, 고친 후에는 0개입니다.</sub>
+
+장면 시간, 곡선, 화면 분석, 박자는 Rust 크레이트 6개로 만든 WebAssembly 모듈 4개가 모두 사용자 PC에서 계산합니다.
+
+[어떻게 만들었나 (중국어)](ENGINEERING.md) · [구조 (중국어)](ARCHITECTURE.md)
+
 
 <a id="install"></a>
+## 설치하기
 
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/install-ko-dark.svg"><img width="846" src="docs/readme/install-ko-light.svg" alt="설치는 세 단계"></picture></h3>
 
-1. **AE를 끄고 전부 압축 풀기**\
-   프로젝트를 저장하고 After Effects와 aerender를 모두 종료하세요. 일반 로컬 폴더에 압축을 풉니다. Windows는 1.5 GB, macOS는 1 GB가 필요하고 Mac에서는 Finder로 푸세요. 업그레이드와 되돌리기에 쓰이니 폴더를 지우지 마세요.
+<p align="center"><a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-Windows-x64.zip"><img width="49%" src="docs/readme/get-win-ko.svg" alt="Windows용 받기, 392 MB"></a> <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-macOS.zip"><img width="49%" src="docs/readme/get-mac-ko.svg" alt="macOS용 받기, 202 MB"></a></p>
+
+1. **AE를 끝내고 모두 압축 풀기**\
+   일반 로컬 폴더를 쓰세요. Windows는 1.5 GB, macOS는 1 GB가 필요합니다. 업그레이드와 되돌리기에 쓰이니 지우지 마세요. Mac에서는 Finder로 푸세요.
 2. **확인한 뒤 설치**\
-   校验文件(파일 확인)을 실행하고, 통과하면 安装或升级(설치 또는 업그레이드)를 실행하세요. Windows는 .cmd, macOS는 .command입니다. f8c76876과 安装成功(설치 완료)이 보이면 끝입니다.
-3. **AE에서 열기**\
-   환경 설정 → 스크립팅 및 표현식에서 스크립트의 파일 쓰기와 네트워크 접근을 허용하세요. 그런 다음 창 → 확장 → 德芙 Dove Rust를 누르세요.
+   校验文件(파일 확인)을 실행하고, 통과하면 安装或升级(설치 또는 업그레이드)를 실행하세요. f8c76876과 安装成功(설치 완료)이 보이면 끝입니다.
+3. **패널 열기**\
+   창 → 확장 → 德芙 Dove Rust. 환경설정의 스크립팅 및 표현식에서 스크립트의 파일 쓰기와 네트워크 접근을 허용하세요. AE에서는 둘이 한 스위치입니다. 패널은 미리보기를 쓰는 데만 이용하고 인터넷에 연결하지 않습니다.
 
-Node, Python, 모델을 따로 받을 필요가 없습니다. 이전 버전 Dove와 함께 두어도 충돌하지 않습니다. 플러그인 화면은 중국어입니다.\
-소스 폴더와 소스 ZIP은 아직 이전 빌드인 5f5c1dd8이며 f8c76876이 아닙니다.
+아직 확인하지 않은 것: 내보내기, 저장 후 다시 열기, 실행 취소, 실제 소재에서의 새 버전과 이전 버전 속도 비교. 처음에는 프로젝트를 복사해서 쓰세요.
 
-| | | SHA-256 |
-| :--- | ---: | :--- |
-| **[Windows 10 / 11](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-Windows-x64.zip)**<br><sub>Dove-Windows-x64.zip</sub> | 392 MB | <sub><code>1608d07f4036a8d4f4d65a55248623d1<br>4a4df64b0d6abb11c0a97bc60129e918</code></sub> |
-| **[macOS, Apple 실리콘과 Intel](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-f8c76876/Dove-macOS.zip)**<br><sub>Dove-macOS.zip</sub> | 202 MB | <sub><code>623a10e5e287d92e9286f7fcfbfd6630<br>8c9dab9e07b75cbd479dade8103e7f24</code></sub> |
-| **[소스와 검증 도구, 5f5c1dd8 빌드](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/DoveRust-5f5c1dd8-.zip)**<br><sub>DoveRust-5f5c1dd8-.zip</sub> | 93 MB | <sub><code>01b600f23695bf0b2b0427c38062d6d7<br>a94f8b6d3b1c8a4d6a8144763fa605dc</code></sub> |
+Node, Python, 모델을 따로 받을 필요가 없습니다. 이전 버전은 그대로 두어도 됩니다. Mac에서 피사체 분리와 깊이 효과에는 macOS 14 이상이 필요합니다. 설치 파일은 AE 2022부터 2027까지 지원하며, 위 수치는 Windows의 AE 2027에서 쟀습니다. 패널 화면은 중국어입니다.
 
-> [!IMPORTANT]
-> **macOS 버전은 실제 Mac에서 아직 테스트하지 못했습니다**\
-> 설치 파일은 오프라인 검사를 통과했지만 Apple 실리콘이나 Intel Mac의 AE에서 실행해 보지는 않았습니다. 피사체 분리와 깊이 효과에는 macOS 14 이상이 필요합니다. 써 보실 수 있다면 Issues에 결과를 알려 주세요.\
-> 이번 빌드에서 아직 테스트하지 않은 것: 내보내기, 저장 후 다시 열기, 실행 취소, 그리고 실제 영상에서 이전 빌드와의 속도 비교. 설치 파일은 After Effects 2022부터 2027까지 허용하지만 실제로 테스트한 것은 AE 2027뿐입니다.
+<details>
+<summary>SHA-256 체크섬</summary>
 
-<p align="center"><a href="INSTALL.md">패널이 안 열리거나 이전 버전으로 돌아가려면</a> &nbsp;·&nbsp; <a href="ENGINEERING.md">어떻게 만들었는지</a> &nbsp;·&nbsp; <a href="ARCHITECTURE.md">구조</a> &nbsp;·&nbsp; <a href="SHA256SUMS.txt">체크섬 목록</a></p>
+`Dove-Windows-x64.zip`
 
-<br>
+```text
+1608d07f4036a8d4f4d65a55248623d14a4df64b0d6abb11c0a97bc60129e918
+```
 
-<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/chat-ko-dark.svg"><img width="846" src="docs/readme/chat-ko-light.svg" alt="편집하다 막히면 물어보세요"></picture></h3>
+`Dove-macOS.zip`
 
-<p align="center">WeChat으로 연락하거나 Issues에 글을 남겨 주세요. 중국어, 영어, 한국어 모두 괜찮습니다.</p>
+```text
+623a10e5e287d92e9286f7fcfbfd66308c9dab9e07b75cbd479dade8103e7f24
+```
 
-<p align="center"><a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/issues/new/choose"><b>Issues에 남기기</b></a> &nbsp;·&nbsp; <a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#contact">WeChat · IXX7oqIZ</a></p>
+</details>
+
+소스는 아직 이전 빌드 5f5c1dd8입니다: <a href="source/rust-next">소스 폴더</a>, <a href="https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/releases/download/v3.4.0-5f5c1dd8/DoveRust-5f5c1dd8-.zip">소스 ZIP</a>(93 MB)
+
+[설치가 안 되거나 되돌리고 싶을 때 (중국어)](INSTALL.md) · [체크섬](SHA256SUMS.txt)
+
+
+## 편집하다 막히면 물어보세요
+
+
+WeChat으로 이야기하거나 Issues에 남겨 주세요.
+
+[**Issues에 남기기**](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/issues/new/choose) · [WeChat · IXX7oqIZ](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#contact)
 
 ---
 
-<sub>독립적으로 개발한 서드파티 플러그인이며 Adobe와 관련이 없습니다. <a href="NOTICE.md">저작권과 라이선스</a></sub>
+<sub>독립적으로 개발한 서드파티 플러그인이며 Adobe와 제휴 관계가 없습니다. <a href="NOTICE.md">저작권과 라이선스</a></sub>

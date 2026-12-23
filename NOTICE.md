@@ -10,7 +10,7 @@
 
 1. **按平台独立封装载荷**：`Dove-Windows-x64.zip`（本地源包名 `德芙Dove-Windows-x64.zip`）仅携带并运行 Windows x64 原生组件；`Dove-macOS.zip`（本地源包名 `德芙Dove-macOS.zip`）仅携带并运行 macOS（`arm64` 与 `x86_64`）原生组件。两份安装包均完整保留了 `Notices/` 许可证原文汇编与 `Notices/DEPENDENCIES.json` 技术哈希台账；macOS 压缩包内一并留存 Windows 通知文本仅作跨平台统一档案参考，不代表 macOS 环境加载或运行任何 Windows 组件。
 2. **溯源与授权核对状态披露**：当前构建的内部许可清查标记为 **部分完成（`releaseClearance: incomplete`）**：
-   - 第一方 Rust / WebAssembly 内核、CEP 前端、ExtendScript (ES3) 宿主脚本及 121 张巧克力实机演示图集均由项目第一方原创构建；
+   - 第一方 Rust / WebAssembly 内核、CEP 前端、ExtendScript (ES3) 宿主脚本及 121 张巧克力演示图集均由项目第一方原创构建；
    - Node.js、Rust 标准库、5 个实际链接的 Cargo Crates、ONNX Runtime 核心库以及 `json2.js` 的官方许可证与第三方通知原文均已随包完整保留；
    - 2026-12-24 对照官方来源核对过六样随包二进制，结果见下一节。四样找到了官方来源和许可；**主体分割模型的权重条款、macOS 辅助程序 `PeiBaoFlowRoto` 的来源没有找到依据**。在取得依据前，请只把这两样当作本地研究和测试材料。
 
@@ -52,12 +52,12 @@ DirectML 与 DirectX Shader Compiler 的条款适用于使用本安装包的每�
 
 ### 2. CEP Atelier 交互界面与 ExtendScript (ES3) 宿主薄桥
 
-- **跨平台共享面板资产**：含 `CSXS/manifest.xml`、`index.html`、`camera.html`、6 份 `css/*.css` 样式表、69 份 `js/*.{js,cjs}` 面板与本地 Worker 调度代码、4 份矢量徽标以及 121 张实机预览雪碧图。
-- **20 个第一方严格 ES3 宿主脚本（`DoveRust/jsx/*.jsx`）**：运行于 After Effects 主线程，负责时间线剪口探测、单操作人独占锁、32-bit float HDR 原色保护、$R^T$ 3D 摄像机逆运动学关键帧落层、工程世代号防串改与单步原生撤销（Undo Group）。
+- **跨平台共享面板资产**：含 `CSXS/manifest.xml`、`index.html`、`camera.html`、6 份 `css/*.css` 样式表、69 份 `js/*.{js,cjs}` 面板与本地 Worker 调度代码、4 份矢量徽标以及 121 张预览雪碧图。
+- **20 个第一方严格 ES3 宿主脚本（`DoveRust/jsx/*.jsx`）**：运行于 After Effects 主线程，负责时间线切点探测、单操作人独占锁、32-bit float HDR 原色保护、$R^T$ 3D 摄像机逆运动学关键帧落层、工程世代号防串改与单步原生撤销（Undo Group）。
 
 ### 3. 第一方自制巧克力预览图集（`DoveRust/img/studio/*.png`）
 
-- 包含 104 张效果库预览图集与 17 张 3D 摄像机运镜预览图集，合计 **121 张静音 RGB PNG 雪碧图**（单张尺寸 `1728×324`，按 `6 列 × 2 行` 排列每张卡在 After Effects 中的 `12` 帧 `288×162` 实机输出，总计 `1,452` 帧，批次号 `cocoa5`）。
+- 包含 104 张效果库预览图集与 17 张 3D 摄像机运镜预览图集，合计 **121 张静音 RGB PNG 雪碧图**（单张尺寸 `1728×324`，按 `6 列 × 2 行` 排列每张卡在 After Effects 中的 `12` 帧 `288×162` 输出，总计 `1,452` 帧，批次号 `cocoa5`）。
 - 原始三维巧克力流体与块面测试镜头由项目团队自行建模、布光与渲染，不包含任何第三方影视片段、音频或用户工程。
 
 ---
