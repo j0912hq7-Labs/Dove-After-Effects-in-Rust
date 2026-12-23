@@ -1,10 +1,10 @@
-# 121 款实机效果全量技术名录（`EFFECTS.md`）
+# 121 个效果和参数
 
 > 参数表取自 `5f5c1dd8` 的源码。现在发布的安装包是 `f8c76876`，效果仍是这 121 个；它的源码还没有放进仓库。
 
-本文档直接从 **`极致丝滑的AE插件-Dove德芙`**（`v3.4.0-5f5c1dd8`）真实运行源码（`Dove/js/card-previews.js`、`presets.js`、`heritage.js`、`overlay-50.js`、`finish51.js`、`camera-presets.js` 及 `Dove/jsx/*.jsx`）提取核对，完整收录当前正式开放新建的全部 **121 款效果（104 款转场 / 光效 / 质感 / Roto / 故障 + 17 款 3D 摄像机运镜）**。
+这里收录现在能新建的全部 **121 个效果**：104 个转场、光效、质感、抠像和故障，17 种 3D 运镜。参数从面板和脚本的源码里核对过。
 
-每一款效果均已在 Windows Adobe After Effects 2027（`27.0x78`）中完成 `12` 帧实拍采样（合计 **`1,452` 帧**，`288×162` 6×2 雪碧图封存于 `Dove/img/studio/<id>.png`）。你可以前往 **[互动演示官网 ↗](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/#effects)** 鼠标悬停逐帧预览每一张卡片的真实动态画面。
+每个效果都在 Windows 的 AE 2027（`27.0x78`）里渲染了 12 帧，一共 **1,452 帧**。想看会动的，去 **[网站上的巧克力墙](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/#effects)**，点一块掰下来看。
 
 ---
 
@@ -36,7 +36,7 @@
 | # | 中文名称 | 唯一 ID（及常用搜索别名） | 引擎与拓扑 | 核心机制说明 | 代表可调参数（含范围与默认值） |
 | ---: | :--- | :--- | :--- | :--- | :--- |
 | 001 | **智能衔接** | `smart`<br><sub>别名: `smart-silk` `智能丝滑`</sub> | Live · 双镜头切点 | 综合 A/B 两侧色彩相似度、亮度分布与主体权重（默认 `40%`）自动解算衔接次序；丝滑模式下接入 `vision.wasm` 逐帧主体距离场、光流与深度引导。 | `主强度 master` (0–200%, 默认 100%) · `主体先行 mapSubject` (40%) · `相似先融 mapSimilar` (55%) · `灰度图引导 mapLuma` (30%) · `柔和度 softness` (45%) |
-| 002 | **相似先融** | `similar`<br><sub>别名: `similar-dissolve`</sub> | Live · 双镜头切点 | 纯色彩/亮度相似域优先溶融（`mapSimilar=100%`），彻底剥离扭曲、色散与发光（全部置 `0`），配高柔和度（`88%`）与 `丝滑` C² 曲线，专用于安静叙事切口。 | `相似先融 mapSimilar` (100%) · `柔和度 softness` (88%) · `平滑 smooth` (85%) · `进度曲线` (丝滑 `[0.32,0.07 → 0.68,0.93]`) |
+| 002 | **相似先融** | `similar`<br><sub>别名: `similar-dissolve`</sub> | Live · 双镜头切点 | 纯色彩/亮度相似域优先溶融（`mapSimilar=100%`），彻底剥离扭曲、色散与发光（全部置 `0`），配高柔和度（`88%`）与 `丝滑` C² 曲线，专用于安静叙事切点。 | `相似先融 mapSimilar` (100%) · `柔和度 softness` (88%) · `平滑 smooth` (85%) · `进度曲线` (丝滑 `[0.32,0.07 → 0.68,0.93]`) |
 | 003 | **亮部先行** | `bright`<br><sub>别名: `luma-hi` `luma-reveal`</sub> | Live · 双镜头切点 | 高光区域率先显露后一镜头（`mapLuma=84%, lumaBright=1`），支持切入「原片反光」配方（保留原时间线连续运动，迎光仅改交界前、余光仅改交界后，8 bpc 低档采用 Rust 单调有界增益防死档）。 | `灰度图引导 mapLuma` (84%, 亮部先行) · `迎光 inLight` (65% / 原片反光 20%) · `余光 outLight` (0%) · `衔接起止 levelsLow/High` (20%–80%) · `边缘发光 edgeGlow` (20%, 宽 7px) |
 | 004 | **暗部先行** | `dark`<br><sub>别名: `luma-lo` `luma-reveal`</sub> | Live · 双镜头切点 | 暗部阴影率先渗透（`mapLuma=70%, lumaBright=0`），辅以 `40%` 有机边界蠕动与轻度柔焦（`28%`），配合 `渐出` 曲线在夜景与暗调车戏中自然交接。 | `灰度图引导 mapLuma` (70%, 暗部先行) · `相似先融 mapSimilar` (30%) · `自然蠕动 organic` (40%) · `柔焦 blur` (28%) · `主体先行 mapSubject` (40%) |
 | 005 | **颜色先行** | `color`<br><sub>别名: `color-first` `色彩先融`</sub> | Live · 双镜头切点 | 拾取目标主色相按容差范围优先过渡（`mapColor=70%, colorRange=36%`），叠加双 `LIGHTEN` 空间色彩分离（`34%`）与边缘色散（`24%`），反相下保持满 Alpha 不黑屏。 | `颜色先行 mapColor` (70%) · `颜色范围 colorRange` (36%) · `引导色 bridgeColor` · `色彩分离 rgb` (34%) · `柔光 bloom` (30%) · `边缘色散 lensCA` (24%) |
@@ -44,7 +44,7 @@
 | 007 | **雾化渐显** | `mist`<br><sub>别名: `mist-dissolve`</sub> | Live · 单/双镜通用 | 高平滑（`90%`）大尺度液态雾化扩散（`flowSize=90%, blur=45%, bloom=40%`），零色散零扭动，像水汽漫过镜头完成柔和过渡。 | `平滑 smooth` (90%) · `柔和度 softness` (80%) · `柔焦 blur` (45%) · `液态流动 flow` (45%, 尺度 90%) · `柔光 bloom` (40%) |
 | 008 | **墨染晕开** | `ink`<br><sub>别名: `ink-bloom` `水墨晕染`</sub> | Live · 单/双镜通用 | 高强度域扭曲有机蠕动（`organic=85%, wriggle=55%`）模拟浓墨在宣纸/可可浆中的不规则晕染前缘，配 `渐出` 曲线收尾。 | `自然蠕动 organic` (85%) · `画面扭动 wriggle` (55%) · `相似先融 mapSimilar` (45%) · `液态流动 flow` (38%, 尺度 30%) · `柔和度 softness` (40%) |
 | 009 | **物体匹配** | `match`<br><sub>别名: `object-match` `主体对位`</sub> | Live · 双镜头切点 | 跨镜头几何对位过渡（`match=85%`）：支持手动标定或由 `vision.wasm` 多尺度 NCC 搜索前镜头细节在后镜头中的坐标（`X/Y`）、缩放比与旋转角（`±45°`），校验原图 SHA-256 确认后才落盘。 | `物体匹配 match` (85%) · `A/B 匹配点 matchAX/AY/BX/BY` (0–100%) · `大小比例 matchScale` (40–250%) · `匹配旋转 matchRot` (-45°..45°) · `补边 edgeMode` (镜像/平铺/关) |
-| 010 | **匹配漏光** | `matchleak`<br><sub>别名: `object-match` `智能物体匹配`</sub> | Live · 双镜头切点 | 在跨镜头物体几何锚点对齐（`match=80%`）的同时，沿交接切口注入暖调胶片漏光（`leak=60%`）与轻闪白（`10%`），掩蔽大角度透视跳变。 | `物体匹配 match` (80%) · `漏光 leak` (60%) · `闪白 flash` (10%) · `A/B 匹配点与比例` · `匹配旋转 matchRot` (-45°..45°) |
+| 010 | **匹配漏光** | `matchleak`<br><sub>别名: `object-match` `智能物体匹配`</sub> | Live · 双镜头切点 | 在跨镜头物体几何锚点对齐（`match=80%`）的同时，沿交接切点注入暖调胶片漏光（`leak=60%`）与轻闪白（`10%`），掩蔽大角度透视跳变。 | `物体匹配 match` (80%) · `漏光 leak` (60%) · `闪白 flash` (10%) · `A/B 匹配点与比例` · `匹配旋转 matchRot` (-45°..45°) |
 | 011 | **渐变擦除** | `gradientwipe`<br><sub>别名: `gradient-wipe` `极致渐变擦除`</sub> | Adapter33 · 双镜头切点 | Rust SIMD `grad_wipe_map` 7 通道内容感知渐变擦除旗舰（`540×960` 仅 `7.36–13.50 ms`）：内置经典模式与模式 `0–9`（七通道融合/方向/明暗/轮廓/选色/景深/主体/切片/细胞/风化），扁平 GPU `ADBE Gradient Wipe` + `EdgeFront` 发光前缘 + `Dove_` 前缀护栏（绝不篡改用户自带渐变擦除）。 | `引导模式 gwMode` (-1..9, 11种) · `擦除方向 wipeAngle` (-180°..180°) · `柔和度 softness` (0–100%, 默认 12%) · `七通道权重 gwSimilar/Luma/Edges/Color/Depth/Subject/Slices` · `衔接起止 gwLow/gwHigh` (间隔≥2%) |
 | 012 | **卡片翻转** | `cardflip`<br><sub>别名: `card-flip-3d` `立体翻卡`</sub> | Adapter33 · 双镜头切点 | 双面连续动态视频 3D 透视翻转：正面实时播放前镜头连续帧，翻过 `90°` 切面无缝交接后镜头连续帧（要求双侧均为完整连续色彩输入，支持 8/16/32 bpc）。 | `主强度 amount` (0–100%, 默认 60%) · `翻转角度 turn` (30°–360°, 默认 180°) · `时长 durationFrames` · `进度曲线 curve` |
 | 013 | **细胞融合** | `cells`<br><sub>别名: `细胞融合（机制原型）` `cell-fusion`</sub> | Adapter33 · 双镜头切点（机制原型） | 基于连续几何密度场的两团有机细胞接触、形变与互补 Alpha 融合过渡（标注为机制原型 `prototype`）。 | `主强度 amount` (0–100%, 默认 60%) · `形态种子 seed` (0–1000, 默认 7) · `融合柔和度 radius` (1–100, 默认 35) |
@@ -61,7 +61,7 @@
 
 | # | 中文名称 | 唯一 ID（及常用搜索别名） | 引擎与拓扑 | 核心机制说明 | 代表可调参数（含范围与默认值） |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 020 | **超跑剪辑** | `supercar`<br><sub>别名: `supercar-whip` `超跑瞬切`</sub> | Live · 单/双镜通用 | 针对汽车与金属反光调校的复合光影切口：暗部基底托底（`mapLuma=55%, lumaBright=0`），在峰值叠加锐利边缘发光（`35%`）、瞬时闪白（`30%`）、镜头边缘色散（`35%`）与柔光（`30%`）。 | `边缘发光 edgeGlow` (35%) · `闪白 flash` (30%) · `边缘色散 lensCA` (35%) · `柔光 bloom` (30%) · `液态流动 flow` (20%) · `画面扭动 wriggle` (12%) |
+| 020 | **超跑剪辑** | `supercar`<br><sub>别名: `supercar-whip` `超跑瞬切`</sub> | Live · 单/双镜通用 | 针对汽车与金属反光调校的复合光影切点：暗部基底托底（`mapLuma=55%, lumaBright=0`），在峰值叠加锐利边缘发光（`35%`）、瞬时闪白（`30%`）、镜头边缘色散（`35%`）与柔光（`30%`）。 | `边缘发光 edgeGlow` (35%) · `闪白 flash` (30%) · `边缘色散 lensCA` (35%) · `柔光 bloom` (30%) · `液态流动 flow` (20%) · `画面扭动 wriggle` (12%) |
 | 021 | **边缘发光** | `burn`<br><sub>别名: `edge-glow-burn` `炽焰边缘发光`</sub> | Live · 单/双镜通用 | 高光引导的胶片灼烧发光前缘（`edgeGlow=70%, mapLuma=60%`），配合 `30%` 柔光扩散，能量集中于画面明暗交界线而非全屏铺白。 | `边缘发光 edgeGlow` (70%) · `发光宽度 edgeWidth` (2–40px, 默认 12px) · `灰度图引导 mapLuma` (60%) · `柔光 bloom` (30%) · `光色 lightColor` |
 | 022 | **剪影先行** | `silhouette`<br><sub>别名: `silhouette-first`</sub> | Live · 单/双镜通用 | 先抽离高对比亮部剪影（`silhouette=80%, mapLuma=70%`）并勾勒 `25%` 边缘辉光，再在峰值后还原完整色彩层次。 | `剪影先行 silhouette` (80%) · `灰度图引导 mapLuma` (70%, 亮部) · `边缘发光 edgeGlow` (25%) · `光色 lightColor` |
 | 023 | **闪白** | `flash`<br><sub>别名: `flash-burn` `白光过曝柔闪`</sub> | Live · 单/双镜通用 | 最常用的鼓点卡点白闪：默认仅含纯净闪白（`55%`）与柔光（`30%`），零多余色散与扭曲；单镜头无前驱时走四层原生可编辑光效快路径，支持切换「保留高光」模式与 Rust 分通道零扩展双卷积实时拖动草图。 | `主强度 master` (0–200%) · `闪白 flash` (55%) · `柔光 bloom` (30%) · `保留高光 highlightSafe` (0/1 切换) · `光色 lightColor` |
@@ -80,7 +80,7 @@
 | 036 | **+ 胶片微粒光晕** | `fx-ov-film-halftone`<br><sub>别名: `ov-film-halftone`</sub> | Stack · 电影氛围叠层 | 模拟胶片银盐微粒跳动与暖色乳剂柔光漫射（Halftone & Film Grain Bloom），颗粒尺度与刷新帧率可调。 | `强度 amount` (默认 58%) · `微粒尺寸 grainSize` (1–100%, 默认 14%) · `颗粒密度 grainNoise` (28%) · `光晕 filmBloom` (55%) · `变化频率 signalRate` (24 Hz) |
 | 037 | **+ 暖调闪白脉冲** | `fx-ov-flash-pulse`<br><sub>别名: `ov-flash-pulse` `闪白叠加`</sub> | Stack · 电影氛围叠层 | 暖奶油色泽（`[1, 0.94, 0.84]`）径向柔光脉冲叠层，中心柔和过曝并伴随全画幅柔光泛起，比冷白直闪更温润耐看。 | `强度 amount` (默认 66%) · `脉冲半径 pulseRadius` (5–150%, 默认 75%) · `泛光 pulseGlow` (0–100%, 默认 60%) · `光色 color` |
 | 038 | **+ 高光柔焦** | `fx-ov-soft-focus`<br><sub>别名: `ov-soft-focus` `柔焦叠加`</sub> | Stack · 电影氛围叠层 | 模拟古典柔焦滤镜（Pro-Mist / Soft-FX）：在保持画面主体结构清晰的前提下，让高光区向外晕开一层细腻朦胧雾光，已通过 8/16/32 bpc 跨位深回归核验。 | `强度 amount` (默认 64%) · `失焦半径 softRadius` (0–80px, 默认 18px) · `柔光阈值 softThreshold` (0–100%, 默认 70%) · `柔光 softGlow` (52%) |
-| 039 | **+ 光栅切片横移** | `fx-ov-slice-band`<br><sub>别名: `ov-slice-band` `切片叠加`</sub> | Stack · 电影氛围叠层 | 等间距水平光栅切片镜像横移叠层：奇偶条带沿切口反向滑移并附带可控动态模糊拖尾，边缘自动镜像补齐。 | `强度 amount` (默认 68%) · `条带宽度 bandWidth` (2–200px, 默认 52px) · `条带横移 bandShift` (-100%..100%, 默认 42%) · `拖尾 bandTrail` (24%) |
+| 039 | **+ 光栅切片横移** | `fx-ov-slice-band`<br><sub>别名: `ov-slice-band` `切片叠加`</sub> | Stack · 电影氛围叠层 | 等间距水平光栅切片镜像横移叠层：奇偶条带沿切点反向滑移并附带可控动态模糊拖尾，边缘自动镜像补齐。 | `强度 amount` (默认 68%) · `条带宽度 bandWidth` (2–200px, 默认 52px) · `条带横移 bandShift` (-100%..100%, 默认 42%) · `拖尾 bandTrail` (24%) |
 
 ## 三、流体光学与变形（28 款）
 
@@ -106,9 +106,9 @@
 | 055 | **弹性滑入** | `elastic-slide` | Heritage Live · 单/双镜通用 | 带二阶阻尼超调回弹的线性高速滑入过渡，单次变换唯一运动画面基底（绝不叠出静态底图重影），镜像无缝补齐滑移边界。 | `主强度 master` (默认 70%) · `运动方向 moveAngle` (-180°..180°, 默认 0°) · `行程 moveTravel` (0–100%, 默认 70%) · `回弹 moveBounce` (0–100%, 默认 42%) |
 | 056 | **融流模糊** | `meltflow-blur` | Heritage Live · 单/双镜通用 | 沿任意设定角度（默认 `120°`）施加流变位移场，并将流体形变深度与方向性动态模糊完全解耦，可调出「微流重拖影」或「深流清脆切」两种质感。 | `主强度 master` (默认 70%) · `运动方向 moveAngle` (-180°..180°, 默认 120°) · `流动幅度 meltDepth` (0–100%, 默认 55%) · `运动模糊 moveBlur` (0–300%, 默认 55%) |
 | 057 | **极速左甩** | `whip-pan-l`<br><sub>别名: `甩镜 · 左` `极速甩镜·左`</sub> | Heritage Live · 单/双镜通用 | 1× 控制层纯 GPU 极速向左水平甩镜（`180°`），修复了历史双重负号反向 Bug，配 `70%` 方向拉丝模糊与 `35%` 边缘红青色散。 | `主强度 master` (默认 75%) · `运动方向 moveAngle` (180°) · `行程 moveTravel` (74%) · `运动模糊 moveBlur` (70%) · `色散 moveChroma` (35%) |
-| 058 | **极速上甩** | `whip-tilt-u`<br><sub>别名: `甩镜 · 上` `冲刺上甩`</sub> | Heritage Live · 单/双镜通用 | 垂直向上（`-90°`）极速仰甩冲刺，切口峰值帧伴随轻微曝光提亮与纵向拉丝动态模糊。 | `主强度 master` (默认 75%) · `运动方向 moveAngle` (-90°) · `行程 moveTravel` (74%) · `运动模糊 moveBlur` (70%) · `色散 moveChroma` (35%) |
+| 058 | **极速上甩** | `whip-tilt-u`<br><sub>别名: `甩镜 · 上` `冲刺上甩`</sub> | Heritage Live · 单/双镜通用 | 垂直向上（`-90°`）极速仰甩冲刺，切点峰值帧伴随轻微曝光提亮与纵向拉丝动态模糊。 | `主强度 master` (默认 75%) · `运动方向 moveAngle` (-90°) · `行程 moveTravel` (74%) · `运动模糊 moveBlur` (70%) · `色散 moveChroma` (35%) |
 | 059 | **极速下坠** | `whip-tilt-d`<br><sub>别名: `手持冲入 · 下`</sub> | Heritage Live · 单/双镜通用 | 垂直向下（`+90°`）重力加速坠落转场，落地后衔接高频（默认 `9 Hz`）阻尼微震动收尾，极具物理砸地重量感。 | `主强度 master` (默认 100%) · `运动方向 moveAngle` (90°) · `行程 moveTravel` (74%) · `运动模糊 moveBlur` (70%) · `色散 moveChroma` (35%) · `收尾频率 moveHz` (1–20 Hz, 默认 9 Hz) |
-| 060 | **极速拉远** | `zoom-pull`<br><sub>别名: `hyper-zoom-out` `指数拉远`</sub> | Heritage Live · 单/双镜通用 | 由近至远指数级极速拉远穿过切口（1× 控制层纯 GPU 优化后单帧渲染从 `558 ms` 降至 `119 ms`，提速 `4.7×`），四周由 `ADBE Tile` 镜像无缝补边，焦点坐标可自由偏移。 | `主强度 master` (默认 72%) · `镜头幅度 moveZoom` (0–160%, 默认 54%) · `运动模糊 moveBlur` (58%) · `焦点 lensX / lensY` (50%, 50%) |
+| 060 | **极速拉远** | `zoom-pull`<br><sub>别名: `hyper-zoom-out` `指数拉远`</sub> | Heritage Live · 单/双镜通用 | 由近至远指数级极速拉远穿过切点（1× 控制层纯 GPU 优化后单帧渲染从 `558 ms` 降至 `119 ms`，提速 `4.7×`），四周由 `ADBE Tile` 镜像无缝补边，焦点坐标可自由偏移。 | `主强度 master` (默认 72%) · `镜头幅度 moveZoom` (0–160%, 默认 54%) · `运动模糊 moveBlur` (58%) · `焦点 lensX / lensY` (50%, 50%) |
 | 061 | **焦点深潜** | `superzoom-dive` | Heritage Live · 单/双镜通用 | 向指定焦点坐标（`lensX/lensY`）做 `120%` 大倍率深潜俯冲，同步叠加微滚转角（默认 `8°`）与径向动态模糊，12 帧短促爆发。 | `主强度 master` (默认 75%) · `镜头幅度 moveZoom` (0–160%, 默认 120%) · `滚转 moveRoll` (-45°..45°, 默认 8°) · `运动模糊 moveBlur` (50%) · `焦点 lensX / lensY` |
 | 062 | **旋涡飞转** | `spin-vortex`<br><sub>别名: `spin-warp` `旋转甩切`</sub> | Heritage Live · 单/双镜通用 | 沿同一旋向连续旋转越过切点（彻底消除切点处 `+peak` 跳 `-peak` 的折返反号 Bug；1× 控制层优化后单帧渲染从 `933 ms` 降至 `158 ms`，提速 `5.9×`），正负角度一键切换顺/逆时针。 | `主强度 master` (默认 70%) · `旋切总角度 spinTurn` (-180°..180°, 默认 180°) · `运动模糊 moveBlur` (70%) · `涡旋弯曲 moveBend` (24%) |
 | 063 | **鱼眼广角脉冲** | `optics-fisheye`<br><sub>别名: `鱼眼广角弹射`</sub> | Heritage Live · 单/双镜通用 | 超广角桶形畸变与中心凸透镜放大相互光学补偿，切点处产生富有张力的球面脉冲弹射，畸变中心可随画面主体自由移动。 | `主强度 master` (默认 68%) · `广角畸变 moveBend` (0–100%, 默认 74%) · `运动模糊 moveBlur` (32%) · `色散 moveChroma` (35%) · `焦点 lensX / lensY` (50%, 50%) |
