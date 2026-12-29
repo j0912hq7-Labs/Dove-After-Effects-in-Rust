@@ -8,6 +8,8 @@
 
 <p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/#effects"><b>打开网站，掰一块看看</b></a> &nbsp;·&nbsp; <b>中文</b> · <a href="README.en.md">English</a> · <a href="README.ko.md">한국어</a></p>
 
+<p align="center"><sub><a href="LICENSE">MIT（仅限作者原创部分）</a> · <a href="NOTICE.md">许可范围与第三方声明</a></sub></p>
+
 
 ## 更新了什么
 
@@ -127,6 +129,10 @@
 微信上聊，或者去 Issues 留言。
 
 [**去 Issues 留言**](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/issues/new/choose) · [WeChat · IXX7oqIZ](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/#contact)
+
+## 版权与许可
+
+[MIT 许可证](LICENSE) 仅适用于 j0912hq7-Labs 享有版权且可单独授权的原创部分，包括自研代码、文档、网站和演示图中的原创内容。第三方运行库、脚本、模型、字体和数据集沿用各自条款。安装包整体以及来源或许可尚待核实的组件均不在本次授权范围内。详见 [许可范围与第三方声明](NOTICE.md)。
 
 ---
 

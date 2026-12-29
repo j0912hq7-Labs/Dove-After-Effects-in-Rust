@@ -8,6 +8,8 @@
 
 <p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#effects"><b>사이트에서 한 조각 떼어 보기</b></a> &nbsp;·&nbsp; <a href="README.md">中文</a> · <a href="README.en.md">English</a> · <b>한국어</b></p>
 
+<p align="center"><sub><a href="LICENSE">저자 창작물에만 MIT 적용</a> · <a href="NOTICE.md">적용 범위 및 제3자 고지</a></sub></p>
+
 
 ## 무엇이 바뀌었나
 
@@ -127,6 +129,10 @@ Node, Python, 모델을 따로 받을 필요가 없습니다. 이전 버전은 �
 WeChat으로 이야기하거나 Issues에 남겨 주세요.
 
 [**Issues에 남기기**](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/issues/new/choose) · [WeChat · IXX7oqIZ](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/ko.html#contact)
+
+## 저작권과 라이선스
+
+[MIT 라이선스](LICENSE)는 코드, 문서, 웹사이트, 시연 이미지 중 j0912hq7-Labs가 저작권을 보유하고 별도로 허가할 수 있는 창작 부분에만 적용됩니다. 제3자 런타임, 스크립트, 모델, 글꼴과 데이터셋에는 원래의 조건이 유지됩니다. 설치 패키지 전체와 출처 또는 라이선스가 확인되지 않은 구성 요소는 적용 대상에서 제외됩니다. 자세한 내용은 [적용 범위와 제3자 고지](NOTICE.md)를 참고하세요.
 
 ---
 

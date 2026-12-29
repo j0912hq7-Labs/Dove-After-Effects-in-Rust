@@ -8,6 +8,8 @@
 
 <p align="center"><a href="https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/en.html#effects"><b>Open the site and break off a piece</b></a> &nbsp;·&nbsp; <a href="README.md">中文</a> · <b>English</b> · <a href="README.ko.md">한국어</a></p>
 
+<p align="center"><sub><a href="LICENSE">MIT (author’s work only)</a> · <a href="NOTICE.md">Scope and third-party notices</a></sub></p>
+
 
 ## What’s new
 
@@ -127,6 +129,10 @@ The source is still the previous build, 5f5c1dd8: <a href="source/rust-next">fol
 Chat on WeChat or leave a note in Issues.
 
 [**Open an issue**](https://github.com/j0912hq7-Labs/Dove-After-Effects-in-Rust/issues/new/choose) · [WeChat · IXX7oqIZ](https://j0912hq7-labs.github.io/Dove-After-Effects-in-Rust/en.html#contact)
+
+## Copyright and licences
+
+The [MIT licence](LICENSE) covers only the original parts of the code, documentation, website and demo artwork that j0912hq7-Labs owns and can license separately. Third-party runtimes, scripts, models, fonts and datasets retain their own terms. This grant excludes the installers as a whole and components with unresolved provenance or licensing. See [licence scope and third-party notices](NOTICE.md).
 
 ---
 

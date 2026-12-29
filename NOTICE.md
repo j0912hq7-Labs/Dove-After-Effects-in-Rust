@@ -1,8 +1,18 @@
-# 第三方开源许可声明、模型溯源与组件致谢（NOTICE）
+# 原创部分的许可、第三方声明、模型溯源与组件致谢（NOTICE）
 
 本项目为 **极致丝滑的AE插件-Dove德芙**（CEP 扩展标识：`com.local.dove.rust`，兼容版本号：`3.4.0`，内容冻结号：`f8c76876`，对应发行标签：`v3.4.0-f8c76876`）。仓库里的 `source/` 目录和源码包是上一版 `5f5c1dd8`。
 
 本文件依据冻结构建审计档案（`licensing/profiles/f8c76876/profile.json`、`cargo-evidence.json` 及随包附带的 `Notices/` 目录原文）编写，完整说明第一方自研架构与媒体资产、随各平台安装包分发的第三方运行时、人工智能视觉模型、Rust Crates 依赖以及公开学术语料致谢。
+
+## 原创部分的 MIT 授权范围
+
+j0912hq7-Labs 仅将自己享有版权且可单独授权的原创部分按 [MIT 许可证](LICENSE) 发布。范围包括 Rust / WebAssembly 内核、CEP 面板、宿主脚本、文档、官网和 121 张巧克力演示图中由作者原创的部分。
+
+这项授权不涵盖整个安装包，也不改变第三方代码、运行库、模型及权重、[官网字体](docs/fonts/OFL.txt)或数据集的许可和署名要求。来源或许可尚待核实的组件不在授权范围内，包括 `isnet-general-use.onnx` 权重和 `PeiBaoFlowRoto`。随包的 `Notices/` 和下列核对记录仍然适用。
+
+The [MIT licence](LICENSE) covers only original work owned and separately licensable by j0912hq7-Labs. Third-party materials, components with unresolved rights and the installers as a whole are excluded. Existing terms and notices remain in force.
+
+[MIT 라이선스](LICENSE)는 j0912hq7-Labs가 저작권을 보유하고 별도로 허가할 수 있는 창작물에만 적용됩니다. 제3자 자료, 권리 관계가 확인되지 않은 구성 요소 및 설치 패키지 전체는 제외되며 기존 조건과 고지는 유지됩니다.
 
 ---
 
